@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import Icon from './Icon';
+import MathText from './MathText';
 import QuestionField, { FieldKey } from './QuestionField';
 import QuestionMaterial, { Passage } from './QuestionMaterial';
 import { assetUrl } from '../utils/assetUrl';
 import { marksText } from '../utils/practiceScore';
 import { durationText, guessAdvice, outcomeOf, resultOf } from '../utils/examResult';
+import { rankOf, sampleMarks } from '../utils/examRank';
 import './ExamResult.css';
 
 const FILTERS = {
@@ -31,9 +33,9 @@ const GuessCard = ({ tone, title, group, text }) => (
 // An answer in words: an option, several options, a number with its unit, or a picture
 function AnswerText({ question, value }) {
   if (value == null) return 'Not answered';
-  if (question.type === 'number') return `${value}${question.unit === '%' ? '%' : ` ${question.unit ?? ''}`}`;
+  if (question.type === 'number') return <MathText>{`${value}${question.unit === '%' ? '%' : ` ${question.unit ?? ''}`}`}</MathText>;
   const chosen = [].concat(value).map((i) => question.options[i]);
-  return chosen[0].picture ? <img src={assetUrl(chosen[0].picture)} alt={chosen[0].alt} /> : chosen.join(', ');
+  return chosen[0].picture ? <img src={assetUrl(chosen[0].picture)} alt={chosen[0].alt} /> : chosen.map((option, i) => <React.Fragment key={option}>{i > 0 && ', '}<MathText>{option}</MathText></React.Fragment>);
 }
 
 function Answer({ item, question, subject }) {
@@ -42,13 +44,13 @@ function Answer({ item, question, subject }) {
     <li id={`al-result-q${index + 1}`} tabIndex={-1} className={`al-result-answer al-tone-${subject.tone}`}>
       <p className="al-result-place"><b>{index + 1}</b>{subject.name}{marked && <span>Marked for review</span>}</p>
       <Passage passage={question.passage} />
-      <h3>{question.text}</h3>
+      <h3><MathText>{question.text}</MathText></h3>
       <QuestionMaterial question={question} />
       <dl>
         {outcome !== 'right' && <div className={`al-result-line-${outcome}`}><dt>Your answer</dt><dd><AnswerText question={question} value={pick} /></dd></div>}
         <div className="al-result-line-right"><dt>{outcome === 'right' ? 'Your answer is right' : 'Right answer'}</dt><dd><AnswerText question={question} value={question.answer} /></dd></div>
       </dl>
-      <p>{question.why}</p>
+      <p><MathText>{question.why}</MathText></p>
     </li>
   );
 }
@@ -57,6 +59,7 @@ function Answer({ item, question, subject }) {
 export default function ExamResult({ paper, session, onAgain }) {
   const [filter, setFilter] = useState('all');
   const result = useMemo(() => resultOf(paper, session), [paper, session]);
+  const place = useMemo(() => rankOf(result.marks, sampleMarks(result.max)), [result]);
   const items = paper.questions.map((_, index) => ({ index, outcome: outcomeOf(paper, session, index), pick: session.picks[index], marked: !!session.marked[index] }));
   const states = items.map((x) => x.outcome);
 
@@ -78,7 +81,16 @@ export default function ExamResult({ paper, session, onAgain }) {
         <div>
           <p>{paper.title}</p>
           <h1>You scored <em>{marksText(result.marks)}</em> of {result.max}</h1>
-          <p>{result.right} right, {result.wrong} wrong, {result.skipped} not answered. You took {durationText(result.seconds)}.{session.away > 0 && ` You left the page ${session.away} ${session.away === 1 ? 'time' : 'times'}.`}</p>
+          <p>{result.right} right, {result.wrong} wrong, {result.skipped} not answered. You took {durationText(result.seconds)}.{session.away > 0 && ` Tab switches: ${session.away}.`}{session.exits > 0 && ` Full screen exits: ${session.exits}.`}</p>
+        </div>
+        <div className="al-result-rank">
+          <Icon name="trophy" />
+          <div>
+            <p>Your rank</p>
+            <p className="al-result-place-big"><b>{place.rank}</b> of {place.total}</p>
+            <p>{place.betterThan > 0 ? `Better than ${place.betterThan}% of students` : 'Try again to move up'}</p>
+            <small>Sample rank</small>
+          </div>
         </div>
         <div className="al-result-acts"><a className="al-btn" href="#al-result-answers">See answers</a><button type="button" className="al-btn al-result-again" onClick={onAgain}><Icon name="arrow-counter-clockwise" />Try again</button></div>
       </div>

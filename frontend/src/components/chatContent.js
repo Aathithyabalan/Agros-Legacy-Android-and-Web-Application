@@ -7,7 +7,7 @@ const ANSWERS = [
   { question: 'Which exams are covered?', words: /tnpsc|icar|ibps|nabard|\bexams?\b|course|afo|jrf|\bnet\b/i, answer: 'TNPSC (AO, HO and AAO), ICAR (JRF, SRF and NET), IBPS AFO and NABARD. Each one has its own test series.' },
   { question: 'How do I pay?', words: /pay|price|cost|fee|upi|card|refund/i, answer: 'You can pay by UPI, card, net banking or wallet. See the prices in the Test series and courses section.' },
   { question: 'Is there negative marking?', words: /negative|mark|score/i, answer: 'Yes, if the real exam has it. You can read the marking rules before each test.' },
-  { words: /rank|leaderboard|private|other students/i, answer: 'There are no public ranks. Other students cannot see your marks.' },
+  { words: /rank|leaderboard|private|other students/i, answer: 'You see your rank as soon as you submit a test. Other students cannot see your marks.' },
   { words: /offline|internet|network|signal/i, answer: 'If you lose signal during a test, your answers stay on your device and sync when you reconnect.' },
   { words: /nitrogen|urea|fertili[sz]er/i, answer: 'Urea has 46% nitrogen, the most of the common solid fertilisers. Yellowing that starts on older leaves often points to a nitrogen shortage.' },
   { words: /zinc|khaira/i, answer: 'Khaira disease of rice is caused by zinc deficiency. Zinc sulphate is the usual correction.' },

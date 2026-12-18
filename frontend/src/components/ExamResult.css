@@ -45,6 +45,43 @@
   color: var(--al-sun);
 }
 
+.al-result-rank {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+  padding: 18px 26px 18px 20px;
+  border-radius: 24px;
+  background: var(--al-sun);
+  color: var(--al-ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.al-result-rank .al-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.al-result-hero .al-result-rank p {
+  color: var(--al-ink);
+}
+
+.al-result-rank .al-result-place-big {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.al-result-rank .al-result-place-big b {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.al-result-rank small {
+  font-size: 13px;
+}
+
 .al-result-acts {
   display: flex;
   flex-wrap: wrap;
@@ -302,6 +339,7 @@
     columns: 1;
   }
 
+  .al-result-rank,
   .al-result-acts {
     width: 100%;
   }
