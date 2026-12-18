@@ -233,3 +233,24 @@ html:has(.al-root) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The four card colours: the element and everything in it reads --al-tone */
+.al-tone-sun {
+  --al-tone: var(--al-sun);
+  --al-tone-pale: #fff3cd;
+}
+
+.al-tone-green {
+  --al-tone: var(--al-green-soft);
+  --al-tone-pale: #e2f6ea;
+}
+
+.al-tone-blue {
+  --al-tone: var(--al-blue);
+  --al-tone-pale: #e5f4fb;
+}
+
+.al-tone-peach {
+  --al-tone: var(--al-peach);
+  --al-tone-pale: #ffebe6;
+}

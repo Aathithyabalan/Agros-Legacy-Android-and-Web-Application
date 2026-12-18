@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
+import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import { OFFER_CODE } from '../utils/money';
 import './OffersSection.css';
 
@@ -52,7 +53,7 @@ export default function OffersSection({ onShowCourses }) {
     <section id="al-offers" aria-label="Offers">
       <div className="al-offer-slides" ref={rowRef} tabIndex={0} aria-label="Offers" onScroll={() => setCurrent(nearest())}>
         <article className="al-offer al-offer-first">
-          <div><span>New students</span><h2>Write your first test free</h2><p>No payment and no sign in. See how it feels.</p><a className="al-btn" href="#al-try">Try free test</a></div>
+          <div><span>New students</span><h2>Write your first test free</h2><p>No payment and no sign in. See how it feels.</p><a className="al-btn" href={examLink(SAMPLE_EXAM_ID)}>Try free test</a></div>
           <img className="al-offer-img-write" src={assetUrl('images/write.jpg')} alt="Student writing a test at a desk" />
         </article>
         <article className="al-offer al-offer-code-card">

@@ -31,13 +31,15 @@ The server will live in `backend/` beside `frontend/`, and the Android app in `a
 ```bash
 cd frontend
 npm install
-npm run dev        # http://localhost:3010
+npm run dev        # http://localhost:3011
 npm test           # tests
 npm run build      # lint, then build into dist/
 ```
+
+The sample test is at `/?exam=agriculture-sample`. It has every type of question; `frontend/src/components/examPapers.js` describes them.
 
 ## Conventions
 
 - Scoped styles: each component has its own stylesheet with its own class prefix, and never an inline style. See [DESIGN.md](DESIGN.md).
 - Rules without a screen (prices, marks) go into `src/utils` with a test.
-- Prices, ranks, reviews and study material are samples for now. They are in the `*Content.js` files until the server provides them.
+- Prices, ranks, reviews and study material are samples for now. They are in the `*Content.js` files, and the sample test in `examPapers.js`, until the server provides them.

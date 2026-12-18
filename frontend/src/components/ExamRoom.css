@@ -1,0 +1,211 @@
+/* ExamRoom.css: scoped to .al-test-* (the frame around a running test). Colours and sizes come from styles/theme.css. */
+
+.al-test {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  padding-inline: clamp(10px, 2vw, 32px);
+  overflow: hidden;
+}
+
+.al-test-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+}
+
+.al-test-title {
+  margin-right: auto;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.al-test-size {
+  display: flex;
+  flex: none;
+}
+
+.al-test-size button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 600;
+  text-align: center;
+}
+
+.al-test-size button:first-child {
+  font-size: 15px;
+}
+
+.al-test-size button:last-child {
+  font-size: 23px;
+}
+
+.al-test-size button:hover {
+  background: var(--al-mist);
+}
+
+.al-test-size button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.al-test-time,
+.al-test-finish {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.al-test-time {
+  background: #fff1c4;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-test-time b {
+  font-weight: 700;
+}
+
+.al-test-finish {
+  box-shadow: inset 0 0 0 1.5px var(--al-deep);
+  color: var(--al-deep);
+  font-weight: 600;
+}
+
+.al-test-finish:hover {
+  background: var(--al-deep);
+  color: #fff;
+}
+
+/* The sky: the part of the line behind the sun is the time that has passed */
+.al-test-sky {
+  position: relative;
+  height: 8px;
+  margin: 6px 14px 20px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--al-sun) var(--al-pct), var(--al-sky) var(--al-pct));
+}
+
+.al-test-sky i {
+  position: absolute;
+  top: 50%;
+  left: var(--al-pct);
+  width: 26px;
+  height: 26px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--al-sun);
+  box-shadow: 0 0 0 2px #e9b700;
+  translate: -50% -50%;
+}
+
+/* The last five minutes */
+.al-test-ending .al-test-time {
+  background: var(--al-red);
+  color: #fff;
+}
+
+.al-test-ending .al-test-sky {
+  background: linear-gradient(90deg, var(--al-peach) var(--al-pct), var(--al-sky) var(--al-pct));
+}
+
+.al-test-ending .al-test-sky i {
+  background: var(--al-red);
+  box-shadow: 0 0 0 2px var(--al-red);
+}
+
+.al-test-main {
+  display: grid;
+  min-height: 0;
+}
+
+.al-test-field {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 12px;
+}
+
+.al-test-note {
+  position: fixed;
+  z-index: 5;
+  top: 84px;
+  left: 50%;
+  padding: 11px 22px;
+  border-radius: 24px;
+  background: var(--al-ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  translate: -50% 0;
+}
+
+.al-test-note:empty,
+.al-test-note:not(.al-is-on) {
+  visibility: hidden;
+}
+
+@media (max-height: 740px) {
+  .al-test-top {
+    min-height: 54px;
+  }
+
+  .al-test-sky {
+    margin-block: 4px 14px;
+  }
+
+  .al-test-field {
+    gap: 5px;
+    padding: 8px 0 6px;
+  }
+}
+
+@media (max-width: 860px) {
+  .al-test-top {
+    min-height: 58px;
+    gap: 6px;
+  }
+
+  .al-test-title {
+    font-size: 17px;
+  }
+
+  .al-test-sky {
+    margin-block: 4px 16px;
+  }
+
+  .al-test-field {
+    gap: 6px;
+    margin-inline: calc(-1 * clamp(10px, 2vw, 32px));
+    padding: 8px clamp(10px, 2vw, 32px) 10px;
+    border-top: 1px solid var(--al-line);
+  }
+}
+
+@media (max-width: 600px) {
+  .al-test-title {
+    display: none;
+  }
+
+  .al-test-size {
+    margin-right: auto;
+  }
+
+  .al-test-time,
+  .al-test-finish {
+    padding-inline: 15px;
+  }
+
+  /* The shapes keep their names for screen readers; on a phone the room goes to the question */
+  .al-test-field > ul {
+    display: none;
+  }
+}

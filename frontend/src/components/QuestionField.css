@@ -1,0 +1,176 @@
+/* QuestionField.css: scoped to .al-field-* (all questions of a test as a field). Colours and sizes come from styles/theme.css. */
+
+.al-field {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.al-field::-webkit-scrollbar {
+  display: none;
+}
+
+/* A bed: the subject's own colour, very pale, with a solid line of soil under it */
+.al-field-bed {
+  flex: 1 0 auto;
+  padding: 8px 12px 6px;
+  border-radius: 18px;
+  background: var(--al-tone-pale);
+  box-shadow: inset 0 -5px var(--al-tone);
+}
+
+.al-field-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.al-field-bed > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.al-field-bed button {
+  flex: none;
+  width: 46px;
+  height: 48px;
+  margin-bottom: 4px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.al-field-shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transition: scale .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+.al-field-shape svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--al-field-fill);
+  stroke: var(--al-field-edge);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.al-field-shape > * {
+  grid-area: 1 / 1;
+}
+
+.al-field-shape b {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--al-field-ink, var(--al-ink));
+}
+
+.al-field button:hover .al-field-shape {
+  scale: 1.12;
+}
+
+/* The open question stands on a white plate with a dark edge, so its shape and colour stay as they are */
+.al-field [aria-current] {
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2.5px var(--al-ink);
+}
+
+.al-field-new,
+.al-field-skipped {
+  --al-field-fill: #fff;
+  --al-field-edge: #8ba398;
+}
+
+.al-field-seen {
+  --al-field-fill: var(--al-blue);
+  --al-field-edge: var(--al-navy);
+}
+
+.al-field-seen b {
+  padding-top: 8px;
+}
+
+.al-field-answered,
+.al-field-right {
+  --al-field-fill: var(--al-leaf);
+  --al-field-edge: var(--al-leaf);
+  --al-field-ink: #fff;
+}
+
+.al-field-unsure {
+  --al-field-fill: var(--al-sun);
+  --al-field-edge: #9a6a00;
+}
+
+.al-field-later {
+  --al-field-fill: var(--al-peach);
+  --al-field-edge: var(--al-maroon);
+}
+
+.al-field-wrong {
+  --al-field-fill: var(--al-red);
+  --al-field-edge: var(--al-red);
+  --al-field-ink: #fff;
+}
+
+.al-field-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--al-soft);
+}
+
+.al-field-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.al-field-key li > b {
+  color: var(--al-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-field-key .al-field-shape {
+  width: 18px;
+  height: 18px;
+}
+
+.al-field-key .al-field-shape svg {
+  stroke-width: 3.5;
+}
+
+@media (max-width: 700px) {
+  .al-field {
+    gap: 8px;
+  }
+
+  .al-field-bed {
+    padding: 5px 8px;
+    border-radius: 14px;
+  }
+
+  .al-field-bed button {
+    width: 44px;
+    height: 46px;
+  }
+
+  .al-field-name {
+    font-size: 13px;
+  }
+}

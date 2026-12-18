@@ -33,6 +33,6 @@ export default defineConfig(({ mode }) => ({
   },
   // The public build drops debug logging and debugger statements; console.error and console.warn stay
   esbuild: mode === 'production' ? { legalComments: 'none', drop: ['debugger'], pure: ['console.log', 'console.info', 'console.debug'] } : {},
-  server: { port: 3010, strictPort: true, open: true },
-  preview: { port: 3010, strictPort: true },
+  server: { port: 3011, strictPort: true, open: true },
+  preview: { port: 3011, strictPort: true },
 }));

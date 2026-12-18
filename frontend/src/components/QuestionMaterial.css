@@ -1,0 +1,131 @@
+/* QuestionMaterial.css: scoped to .al-mat-* (statements, lists, tables, pictures and passages of a question).
+   White sheets on the subject's colour. Text follows the student's text size (--al-ask-size, ExamQuestion.css). */
+
+.al-mat-says,
+.al-mat-match,
+.al-mat-table,
+.al-mat-passage {
+  font-size: calc(18px * var(--al-ask-size, 1));
+  line-height: 1.45;
+}
+
+.al-mat-says,
+.al-mat-match ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.al-mat-says {
+  display: grid;
+  gap: 8px;
+}
+
+.al-mat-says li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: #ffffffa6;
+}
+
+.al-mat-says .al-mat-long {
+  display: block;
+}
+
+.al-mat-says b {
+  font-weight: 700;
+}
+
+.al-mat-long b {
+  display: block;
+  font-size: 15px;
+}
+
+.al-mat-match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.al-mat-match > div {
+  padding: 12px 18px 14px;
+  border-radius: 18px;
+  background: #ffffffa6;
+}
+
+.al-mat-match b {
+  font-size: 15px;
+}
+
+.al-mat-match li {
+  display: flex;
+  gap: 12px;
+  padding-top: 7px;
+}
+
+.al-mat-match i {
+  flex: none;
+  width: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.al-mat-table {
+  width: 100%;
+  overflow: hidden;
+  border-collapse: collapse;
+  border-radius: 18px;
+  background: #ffffffa6;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-mat-table th,
+.al-mat-table td {
+  padding: 9px 18px;
+  text-align: left;
+}
+
+.al-mat-table th {
+  background: #ffffff80;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.al-mat-table tbody tr + tr {
+  border-top: 1px solid #0b2e231f;
+}
+
+.al-mat-picture {
+  display: block;
+  max-width: 100%;
+  max-height: min(42vh, 400px);
+  border-radius: 18px;
+}
+
+.al-mat-passage {
+  padding: 16px 20px 18px;
+  border-radius: 18px;
+  background: #ffffffa6;
+}
+
+.al-mat-passage b {
+  font-size: 15px;
+}
+
+.al-mat-passage p {
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .al-mat-says,
+  .al-mat-match,
+  .al-mat-table,
+  .al-mat-passage {
+    font-size: calc(16px * var(--al-ask-size, 1));
+  }
+
+  .al-mat-picture {
+    max-height: 240px;
+  }
+}

@@ -1,0 +1,50 @@
+import { useCallback, useEffect, useState } from 'react';
+import { examReducer, readSession, secondsLeft, startSession } from '../utils/examSession';
+
+const keyOf = (paper) => `al-exam-${paper.id}`;
+
+// Private windows and full devices can refuse storage: the test then still works, but a reload starts it again
+const load = (paper) => {
+  try { return readSession(localStorage.getItem(keyOf(paper)), paper); } catch { return null; }
+};
+const save = (paper, session) => {
+  try {
+    if (session) localStorage.setItem(keyOf(paper), JSON.stringify(session));
+    else localStorage.removeItem(keyOf(paper));
+  } catch { /* see above */ }
+};
+
+// An attempt at a test, kept on this device: a reload carries on where it stopped and the clock keeps running meanwhile.
+// When the server exists, it must keep the clock and the answers; this hook is the place to connect it.
+export function useExamSession(paper) {
+  const [session, setSession] = useState(() => {
+    const saved = load(paper);
+    return saved && examReducer(saved, { type: 'tick' }, Date.now());
+  });
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => { save(paper, session); }, [paper, session]);
+
+  const act = useCallback((action) => setSession((s) => s && examReducer(s, action, Date.now())), []);
+  const running = !!session && !session.finishedAt;
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const tick = () => {
+      setNow(Date.now());
+      act({ type: 'tick' });
+    };
+    tick();
+    const timer = setInterval(tick, 500);
+    return () => clearInterval(timer);
+  }, [running, act]);
+
+  const start = useCallback(() => {
+    const time = Date.now();
+    setNow(time);
+    setSession(startSession(paper, time));
+  }, [paper]);
+  const reset = useCallback(() => setSession(null), []);
+
+  return { session, running, left: running ? secondsLeft(session, now) : 0, act, start, reset };
+}
