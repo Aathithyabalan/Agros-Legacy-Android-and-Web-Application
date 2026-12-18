@@ -16,6 +16,17 @@
   list-style: none;
 }
 
+.al-mat-formula {
+  padding: 16px 20px;
+  overflow-x: auto;
+  border-radius: 18px;
+  background: var(--al-mat-ground, #ffffffa6);
+  font-size: calc(22px * var(--al-ask-size, 1));
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .al-mat-says {
   display: grid;
   gap: 8px;
