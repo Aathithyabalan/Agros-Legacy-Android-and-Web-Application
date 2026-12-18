@@ -1,0 +1,239 @@
+/* OffersSection.css: scoped to .al-offer-* (the offers). Colours and sizes come from styles/theme.css. */
+
+.al-offer-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.al-offer-shots img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.al-offer-slides {
+  display: flex;
+  gap: var(--al-pad);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1*var(--al-pad));
+  padding-inline: var(--al-pad);
+  scroll-padding-inline: var(--al-pad);
+  position: relative;
+}
+
+.al-offer-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.al-offer {
+  flex: 0 0 min(88%,1180px);
+  scroll-snap-align: start;
+  min-height: clamp(204px,38svh,250px);
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  background: var(--al-sun);
+}
+
+.al-offer>div {
+  padding: 20px clamp(20px,2.8vw,42px);
+  align-self: center;
+}
+
+.al-offer span {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.al-offer h2 {
+  margin: 3px 0 4px;
+  font-size: clamp(28px,2.65vw,42px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.al-offer p {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+
+.al-offer .al-btn {
+  min-height: 48px;
+}
+
+.al-offer img {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  clip-path: polygon(16% 0,100% 0,100% 100%,0 100%);
+}
+
+.al-offer-shots {
+  position: relative;
+  padding: 0 !important;
+  align-self: stretch !important;
+  overflow: hidden;
+}
+
+.al-offer .al-offer-shots img {
+  position: absolute;
+  width: 198px;
+  height: auto;
+  min-height: 0;
+  clip-path: none;
+  border: 6px solid #0c1512;
+  border-radius: 26px;
+  top: 26px;
+  left: 34%;
+  rotate: -7deg;
+}
+
+.al-offer .al-offer-shots img+img {
+  top: 58px;
+  left: calc(34% + 176px);
+  rotate: 6deg;
+}
+
+.al-offer-first .al-btn {
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-offer-first .al-btn:hover {
+  background: var(--al-leaf);
+}
+
+.al-offer-code-card {
+  background: #0a6e49;
+  color: #fff;
+}
+
+.al-offer-course {
+  background: var(--al-blue);
+}
+
+.al-offer-course .al-btn {
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-offer-course .al-btn:hover {
+  background: var(--al-leaf);
+}
+
+.al-offer-code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border: 2px dashed #fff;
+  border-radius: 10px;
+  font-size: 18px;
+  padding: 0;
+}
+
+.al-offer-code b {
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: .04em;
+  padding: 0 20px;
+}
+
+.al-offer-code em {
+  font-style: normal;
+  font-weight: 600;
+  background: var(--al-sun);
+  color: var(--al-ink);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-radius: 0 7px 7px 0;
+}
+
+.al-offer-code-card :focus-visible {
+  outline-color: #fff;
+}
+
+.al-offer-ctl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px clamp(8px,1.4vw,22px) 0;
+}
+
+#al-offer-pips {
+  display: flex;
+}
+
+#al-offer-pips button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+#al-offer-pips button::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: #b9cfc4;
+  transition: width .25s;
+}
+
+#al-offer-pips [aria-current]::before {
+  width: 32px;
+  background: var(--al-leaf);
+}
+
+@media (max-width: 700px) {
+  .al-offer {
+    flex-basis: 90%;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: 118px auto;
+  }
+  .al-offer-shots {
+    order: -1;
+  }
+  .al-offer .al-offer-shots img {
+    width: 150px;
+    left: 16%;
+    top: 16px;
+  }
+  .al-offer .al-offer-shots img+img {
+    left: 56%;
+    top: 30px;
+  }
+  .al-offer img {
+    order: -1;
+    clip-path: polygon(0 0,100% 0,100% 100%,0 84%);
+  }
+  .al-offer>div {
+    padding: 12px 20px 20px;
+    align-self: start;
+  }
+  .al-offer-ctl .al-arrows {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-offer-slides {
+    scroll-behavior: smooth;
+  }
+}
+
+.al-offer .al-offer-img-write {
+  object-position: 60% 45%;
+}
+
+.al-offer .al-offer-img-study {
+  object-position: 50% 70%;
+}

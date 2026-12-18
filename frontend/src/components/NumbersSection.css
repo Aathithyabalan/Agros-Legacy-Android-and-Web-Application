@@ -1,0 +1,176 @@
+/* NumbersSection.css: scoped to .al-fact-* (the four big numbers). Colours and sizes come from styles/theme.css. */
+
+.al-fact-section {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(20px,2.4vw,32px);
+}
+
+.al-fact-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-left: clamp(8px,1.4vw,22px);
+}
+
+.al-fact-head p {
+  max-width: 22em;
+  color: var(--al-soft);
+}
+
+.al-fact-list {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(12px,1.6vw,24px);
+}
+
+.al-fact-list>div {
+  min-height: clamp(200px,18vw,260px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-fact-list>div:nth-child(2) {
+  background: var(--al-blue);
+  color: var(--al-ink);
+}
+
+.al-fact-list>div:nth-child(4) {
+  background: var(--al-peach);
+  color: var(--al-ink);
+}
+
+.al-fact-list strong {
+  display: block;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: .8;
+  letter-spacing: -.05em;
+}
+
+.al-fact-num {
+  display: contents;
+}
+
+.al-fact-list>div:nth-child(odd) strong {
+  color: var(--al-sun);
+}
+
+.al-fact-list strong small {
+  font-size: .42em;
+  letter-spacing: -.02em;
+  margin-left: .12em;
+}
+
+.al-fact-list p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.3;
+  margin-bottom: -4px;
+}
+
+.al-fact-list b {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.al-fact-list>div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.al-fact-art {
+  position: absolute;
+  z-index: -1;
+  right: 20px;
+  top: 20px;
+  width: clamp(84px,7.6vw,108px);
+  height: clamp(84px,7.6vw,108px);
+  overflow: visible;
+}
+
+.al-fact-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  margin-bottom: auto;
+  border-radius: 15px;
+  border: 1.500px solid #ffffffb3;
+  background: #ffffff40;
+}
+
+.al-fact-badge svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.700;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.al-fact-list>div:nth-child(odd) .al-fact-badge {
+  border-color: #4f9d7c;
+  background: #ffffff14;
+}
+
+.al-fact-list>div:nth-child(2) .al-fact-badge {
+  color: var(--al-navy);
+}
+
+.al-fact-list>div:nth-child(4) .al-fact-badge {
+  color: var(--al-maroon);
+}
+
+@media (max-width: 1120px) {
+  .al-fact-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .al-fact-list>div {
+    padding: 16px;
+  }
+  .al-fact-list .al-fact-badge {
+    display: none;
+  }
+  .al-fact-list strong {
+    font-size: 40px;
+    margin-top: auto;
+  }
+  .al-fact-list .al-fact-art {
+    width: 68px;
+    height: 68px;
+    right: 16px;
+    top: 16px;
+  }
+  .al-fact-list b {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  .al-fact-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+  .al-fact-list b {
+    font-size: 16px;
+    letter-spacing: -.015em;
+    white-space: nowrap;
+  }
+  .al-fact-list p {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,298 @@
+/* StudyMaterialSection.css: scoped to .al-study-* (the row of folders, videos, PDFs and pictures). Colours and sizes come from styles/theme.css. */
+
+.al-study-rail::-webkit-scrollbar,
+.al-study-kinds::-webkit-scrollbar {
+  display: none;
+}
+
+.al-study-kinds {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px clamp(8px,1.4vw,22px);
+  margin-bottom: 16px;
+}
+
+.al-study-kinds button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  background: var(--al-mist);
+  font-weight: 500;
+  font-size: 16px;
+  flex: none;
+}
+
+.al-study-kinds [aria-pressed=true] {
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-study-rail {
+  display: flex;
+  gap: var(--al-pad);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-inline: calc(-1*var(--al-pad));
+  padding: 4px var(--al-pad);
+  scroll-padding-inline: var(--al-pad);
+  position: relative;
+}
+
+.al-study-card {
+  flex: 0 0 clamp(220px,20vw,270px);
+  height: 290px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  background: var(--al-mint);
+}
+
+.al-study-card small {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.al-study-card>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.al-study-card:hover>img {
+  transform: scale(1.04);
+}
+
+.al-study-card.al-study-pic {
+  color: #fff;
+}
+
+.al-study-card.al-study-pic::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(#04291e00,#04291ee6);
+}
+
+.al-study-card>span {
+  position: relative;
+  z-index: 1;
+}
+
+.al-study-card>.al-icon {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 64px;
+  height: 64px;
+}
+
+.al-study-card.al-study-pic>.al-icon {
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  color: #fff;
+}
+
+.al-study-card.al-study-pdf {
+  background: #fdeae5;
+}
+
+.al-study-card.al-study-pdf>.al-icon {
+  color: var(--al-red);
+}
+
+.al-study-card.al-study-folder>.al-icon {
+  color: var(--al-leaf);
+}
+
+.al-study-card:focus-visible {
+  outline-offset: -5px;
+}
+
+.al-study-rail {
+  align-items: end;
+  gap: 26px;
+  padding-block: 14px 10px;
+}
+
+.al-study-card.al-study-folder {
+  background: none !important;
+  overflow: visible;
+  flex-basis: 250px;
+  height: 236px;
+  margin-top: 30px;
+  padding: 20px 22px;
+}
+
+.al-study-card.al-study-folder::before {
+  content: "";
+  position: absolute;
+  inset: -26px 46% auto 0;
+  height: 52px;
+  background: var(--al-fc);
+  filter: brightness(.88);
+  border-radius: 14px 22px 0 0;
+}
+
+.al-study-card.al-study-folder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--al-fc);
+  border-radius: 0 18px 18px 18px;
+  z-index: 0;
+}
+
+.al-study-card.al-study-folder .al-study-sheet {
+  position: absolute;
+  z-index: 0;
+  inset: -14px 18px auto 24px;
+  height: 80px;
+  background: #fff;
+  border: 1px solid #d5e2da;
+  border-radius: 6px;
+  transition: translate .25s;
+}
+
+.al-study-card.al-study-folder:hover .al-study-sheet {
+  translate: 0 -10px;
+}
+
+.al-study-card.al-study-folder>.al-icon {
+  display: none;
+}
+
+.al-study-card.al-study-pdf {
+  background: #fff;
+  border: 1px solid #cfdcd4;
+  border-radius: 4px;
+  flex-basis: 208px;
+  height: 282px;
+  overflow: visible;
+  padding: 18px;
+  clip-path: polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%);
+}
+
+.al-study-card.al-study-pdf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 19px solid;
+  border-color: #0000 #0000 #c8d6ce #c8d6ce;
+}
+
+.al-study-card.al-study-pdf>.al-icon {
+  width: 48px;
+  height: 48px;
+  top: 14px;
+  left: 14px;
+}
+
+.al-study-card.al-study-pdf .al-study-lines {
+  position: absolute;
+  inset: 76px 18px auto;
+  height: 104px;
+  background: repeating-linear-gradient(#dfe9e3 0 5px,#0000 5px 15px);
+  clip-path: polygon(0 0,100% 0,100% 38px,82% 38px,82% 52px,100% 52px,100% 82px,56% 82px,56% 100%,0 100%);
+}
+
+.al-study-card.al-study-video {
+  flex-basis: 430px;
+  height: 262px;
+  border-radius: 14px;
+}
+
+.al-study-card.al-study-video>.al-icon {
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  translate: -50% -58%;
+  transition: scale .25s;
+}
+
+.al-study-card.al-study-video:hover>.al-icon {
+  scale: 1.1;
+}
+
+.al-study-card.al-study-image {
+  background: #fff;
+  border: 1px solid #d5e2da;
+  border-radius: 4px;
+  color: var(--al-ink);
+  flex-basis: 236px;
+  height: 282px;
+  padding: 12px 14px;
+}
+
+.al-study-card.al-study-image::after {
+  display: none;
+}
+
+.al-study-card.al-study-image>img {
+  inset: 10px 10px auto;
+  width: calc(100% - 20px);
+  height: 200px;
+}
+
+.al-study-card.al-study-image {
+  overflow: hidden;
+}
+
+.al-study-card.al-study-image:hover>img {
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .al-study-card {
+    flex-basis: 72vw;
+    height: 260px;
+  }
+  .al-study-card.al-study-video {
+    flex-basis: 80vw;
+    height: 220px;
+  }
+  .al-study-card.al-study-folder {
+    height: 226px;
+  }
+  .al-study-card.al-study-pdf,
+  .al-study-card.al-study-image {
+    height: 270px;
+  }
+}
+
+.al-study-folder-green {
+  --al-fc: var(--al-green-soft);
+}
+
+.al-study-folder-peach {
+  --al-fc: var(--al-peach);
+}
+
+.al-study-folder-sun {
+  --al-fc: var(--al-sun);
+}
+
+.al-study-folder-blue {
+  --al-fc: var(--al-blue);
+}

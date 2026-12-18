@@ -1,0 +1,41 @@
+/* theme.css: the colours and sizes of the whole application. The rules for using them are in DESIGN.md.
+   Use these names in every new stylesheet; do not write a colour of your own where one of these fits. */
+:root {
+  color-scheme: light;
+
+  /* Text and lines */
+  --al-ink: #0b2e23;        /* headings and text */
+  --al-soft: #4b655b;       /* quieter text */
+  --al-line: #e0eae4;       /* borders */
+
+  /* Green: the main colour. Dark green for buttons and selected items, leaf for hover, links and ticks */
+  --al-deep: #06402f;
+  --al-leaf: #0a7d52;
+  --al-on-deep: #bfe0d1;    /* quieter text on dark green */
+  --al-glow-mint: #6ff0a8;
+
+  /* Card colours: one flat colour for each card, with ink text */
+  --al-sun: #ffcf3f;
+  --al-green-soft: #8fdcb0;
+  --al-blue: #9ad3ef;
+  --al-peach: #ffb3a0;
+
+  /* Pale backgrounds */
+  --al-mint: #d9f5e3;
+  --al-sky: #cfeaf7;
+  --al-mist: #eef4f0;
+
+  /* Orange: only the main button of the first screen and the discount badges */
+  --al-orange: #d1470b;
+  --al-orange-dark: #b53b06;
+
+  /* Small accents */
+  --al-navy: #0d4a78;
+  --al-maroon: #7a1f12;
+  --al-red: #c8452f;
+
+  /* Space and corners */
+  --al-pad: clamp(10px, 1.2vw, 18px);   /* page edge */
+  --al-gap: clamp(32px, 3vw, 48px);     /* between sections */
+  --al-r: clamp(24px, 2.4vw, 36px);     /* large cards */
+}

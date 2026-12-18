@@ -1,0 +1,235 @@
+/* index.css: the base look shared by every page (al-root, al-btn, al-icon, al-section-head ...).
+   The element rules are inside :where(.al-root), so they are weak: any class of a component wins over them. */
+
+:where(.al-root, .al-root *) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html:has(.al-root)::-webkit-scrollbar {
+  display: none;
+}
+
+html:has(.al-root) {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+.al-root {
+  margin: 0;
+  background: #fff;
+  color: var(--al-ink);
+  font: 400 18px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;
+  overflow-x: clip;
+}
+
+:where(.al-root) h1,
+:where(.al-root) h2,
+:where(.al-root) h3,
+:where(.al-root) p {
+  margin: 0;
+}
+
+:where(.al-root) h1,
+:where(.al-root) h2,
+:where(.al-root) h3 {
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:where(.al-root) h1 {
+  font-size: clamp(40px,4.5vw,68px);
+}
+
+:where(.al-root) h2 {
+  font-size: clamp(30px,2.9vw,44px);
+}
+
+:where(.al-root) h3 {
+  font-size: clamp(22px,1.7vw,27px);
+  line-height: 1.12;
+}
+
+:where(.al-root) p {
+  text-wrap: pretty;
+}
+
+:where(.al-root) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.al-root) button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+:where(.al-root) canvas,
+:where(.al-root) img {
+  display: block;
+}
+
+:where(.al-root) :focus-visible {
+  outline: 3px solid var(--al-leaf);
+  outline-offset: 3px;
+}
+
+.al-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 27px;
+  background: var(--al-sun);
+  color: var(--al-ink);
+  font-weight: 600;
+  transition: background .2s;
+}
+
+.al-btn:hover {
+  background: #ffdc70;
+}
+
+.al-main {
+  padding-inline: var(--al-pad);
+}
+
+.al-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: block;
+  fill: currentColor;
+}
+
+.al-clock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  background: #fff1c4;
+  border-radius: 17px;
+  padding: 5px 11px 5px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-clock .al-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.al-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.al-arrows button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--al-mist);
+  display: grid;
+  place-items: center;
+}
+
+.al-arrows button:hover {
+  background: var(--al-mint);
+}
+
+.al-note {
+  font-size: 15px;
+  color: var(--al-soft);
+  padding: 14px clamp(8px,1.4vw,22px) 0;
+}
+
+:where(.al-root) section {
+  margin-top: var(--al-gap);
+}
+
+.al-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 48px;
+  padding-inline: clamp(8px,1.4vw,22px);
+  margin-bottom: clamp(18px,1.8vw,28px);
+}
+
+.al-section-head h2 {
+  max-width: 13em;
+}
+
+.al-underline::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  border-radius: 3px;
+  background: #e9b700;
+  margin-top: 14px;
+}
+
+.al-section-head p {
+  color: var(--al-soft);
+  max-width: 24em;
+  font-size: 18px;
+}
+
+.al-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 3px solid #fff;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  :where(.al-root) h2 {
+    font-size: 34px;
+  }
+  .al-arrows {
+    display: none;
+  }
+  .al-section-head p {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.al-root, .al-root *) {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .al-twin {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes al-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+.al-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,168 @@
+/* ContentViewer.css: scoped to .al-view-* (the pop-up for files, articles and payment). Colours and sizes come from styles/theme.css. */
+
+#al-view {
+  border: 0;
+  border-radius: 26px;
+  padding: 0;
+  width: min(860px,calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  color: var(--al-ink);
+  overflow: hidden;
+}
+
+#al-view[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#al-view::backdrop {
+  background: #04291ed9;
+}
+
+.al-view-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 12px 22px;
+  font-size: 20px;
+}
+
+.al-view-head b {
+  font-weight: 600;
+}
+
+.al-view-head button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--al-mist);
+  display: grid;
+  place-items: center;
+}
+
+#al-view-body {
+  overflow: auto;
+  min-height: 0;
+}
+
+#al-view-body>img,
+#al-view-body>video {
+  width: 100%;
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+  background: #04291e;
+  display: block;
+}
+
+#al-view-body .al-view-list {
+  padding: 0 22px 18px;
+}
+
+.al-view-read {
+  padding: 8px clamp(22px,6vw,90px) 48px;
+  font-size: 19px;
+  line-height: 1.62;
+}
+
+.al-view-read h2 {
+  font-size: clamp(30px,3.4vw,44px);
+  margin-bottom: 18px;
+}
+
+.al-view-read h3 {
+  font-size: 23px;
+  margin: 28px 0 6px;
+}
+
+.al-view-read p {
+  margin: 0 0 12px;
+  max-width: 36em;
+}
+
+.al-view-read>img {
+  width: 100%;
+  height: clamp(150px,30svh,270px);
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0 0 26px;
+}
+
+.al-view-buy {
+  padding: 4px 22px 24px;
+}
+
+.al-view-buy dl {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  font-size: 18px;
+}
+
+.al-view-buy dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--al-line);
+}
+
+.al-view-buy dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-view-buy dl div:last-child {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.al-view-coupon {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px 10px;
+  margin: 10px 0 16px;
+}
+
+.al-view-coupon label {
+  grid-column: 1/-1;
+  font-weight: 500;
+}
+
+.al-view-coupon input {
+  font: inherit;
+  height: 50px;
+  border: 1.5px solid #8fae9f;
+  border-radius: 12px;
+  padding: 0 16px;
+  width: 100%;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.al-view-coupon .al-btn {
+  min-height: 50px;
+  border-radius: 12px;
+  background: #e4f3ea;
+}
+
+.al-view-coupon p {
+  grid-column: 1/-1;
+  font-size: 16px;
+  min-height: 25px;
+}
+
+.al-view-buy>.al-btn {
+  width: 100%;
+}
+
+.al-view-buy>p {
+  font-size: 15px;
+  color: var(--al-soft);
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .al-view-read {
+    font-size: 18px;
+  }
+}

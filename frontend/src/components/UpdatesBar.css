@@ -1,0 +1,154 @@
+/* UpdatesBar.css: scoped to .al-news-* (the rolling line of updates). Colours and sizes come from styles/theme.css. */
+
+.al-news {
+  margin: var(--al-pad) calc(-1*var(--al-pad)) 0;
+  background: var(--al-sun);
+  display: flex;
+  align-items: center;
+  height: 54px;
+  font-size: 17px;
+}
+
+.al-news>b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--al-ink);
+  color: #fff;
+  height: 100%;
+  padding: 0 22px 0 calc(var(--al-pad) + clamp(8px,1.4vw,22px));
+  font-weight: 600;
+  flex: none;
+}
+
+.al-news>b .al-icon {
+  color: var(--al-sun);
+}
+
+#al-news-hold {
+  order: 1;
+}
+
+.al-news-roll {
+  order: 2;
+}
+
+.al-news-roll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.al-news-roll ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  width: max-content;
+  animation: al-roll 46s linear infinite;
+}
+
+.al-news-roll li {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.al-news-roll a,
+.al-news-roll button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 28px;
+  font-weight: 500;
+}
+
+.al-news-roll li:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--al-leaf);
+}
+
+.al-news-roll a:hover,
+.al-news-roll button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.al-news-roll .al-icon {
+  width: 17px;
+  height: 17px;
+}
+
+@keyframes al-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+#al-news-hold {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+}
+
+#al-news-hold {
+  margin: 0 4px;
+}
+
+#al-news-hold:hover {
+  background: #ffffff66;
+}
+
+#al-news-hold .al-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.al-news-roll:hover ul,
+.al-news-roll:focus-within ul,
+:where(.al-root) .al-is-still .al-news-roll ul {
+  animation-play-state: paused;
+}
+
+@media (min-width: 861px) and (max-height: 620px) {
+  .al-news {
+    height: 46px;
+  }
+  .al-news-roll a,
+  .al-news-roll button {
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .al-news>b {
+    padding-right: 14px;
+    font-size: 16px;
+  }
+  .al-news>b .al-icon {
+    display: none;
+  }
+  .al-news-roll a,
+  .al-news-roll button {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-news-roll {
+    overflow-x: auto;
+  }
+  .al-news-roll ul {
+    animation: none !important;
+  }
+  .al-news-roll .al-twin,
+  #al-news-hold {
+    display: none !important;
+  }
+}

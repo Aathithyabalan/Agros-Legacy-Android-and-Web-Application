@@ -1,0 +1,184 @@
+/* Navbar.css: scoped to .al-nav-* (the bar at the top). Colours and sizes come from styles/theme.css. */
+
+.al-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 72px;
+  padding-inline: calc(var(--al-pad) + clamp(8px,1.4vw,22px)) var(--al-pad);
+}
+
+.al-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -.02em;
+  margin-right: auto;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.al-nav-logo img {
+  height: 46px;
+  width: auto;
+  flex: none;
+}
+
+.al-nav-links {
+  display: flex;
+  gap: 24px;
+  font-weight: 500;
+  font-size: 15.5px;
+}
+
+.al-nav-links a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.al-nav-login {
+  display: none !important;
+}
+
+.al-nav-links a:hover {
+  color: var(--al-leaf);
+}
+
+#al-nav-menu {
+  display: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--al-mist);
+  flex: none;
+}
+
+.al-nav .al-nav-auth {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.al-nav .al-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 15.5px;
+  background: var(--al-deep);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.al-nav .al-btn:hover {
+  background: var(--al-leaf);
+}
+
+.al-nav .al-btn.al-nav-ghost {
+  background: #fff;
+  color: var(--al-deep);
+  box-shadow: inset 0 0 0 1.5px var(--al-deep);
+}
+
+.al-nav .al-btn.al-nav-ghost:hover {
+  background: var(--al-mist);
+  color: var(--al-deep);
+}
+
+.al-nav {
+  transition: background .25s;
+}
+
+@media (min-width: 861px) and (max-height: 620px) {
+  .al-nav {
+    height: 64px;
+  }
+}
+
+@media (max-width: 860px) {
+  .al-nav {
+    gap: 10px;
+    height: 68px;
+  }
+  #al-nav-menu {
+    display: grid;
+  }
+  .al-nav-links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #fff;
+    border-bottom: 1px solid var(--al-line);
+    padding: 4px 22px 20px;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 20px 30px #04291e14;
+  }
+  .al-nav-links.al-is-open {
+    display: flex;
+  }
+  .al-nav-links a {
+    min-height: 56px;
+    font-size: 20px;
+    border-bottom: 1px solid var(--al-line);
+  }
+  .al-nav-links a:last-child {
+    border: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .al-nav {
+    gap: 8px;
+  }
+  .al-nav-logo img {
+    height: auto;
+    width: clamp(120px,36vw,150px);
+  }
+  .al-nav .al-btn {
+    padding: 0 15px;
+    font-size: 15px;
+  }
+  .al-nav .al-btn.al-nav-ghost {
+    display: none;
+  }
+  .al-nav-login {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .al-nav {
+    gap: 10px;
+  }
+  #al-nav-menu {
+    display: grid;
+  }
+  .al-nav-links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #fff;
+    border-bottom: 1px solid var(--al-line);
+    padding: 4px 22px 20px;
+    flex-direction: column;
+    gap: 0;
+  }
+  .al-nav-links.al-is-open {
+    display: flex;
+  }
+  .al-nav-links a {
+    min-height: 54px;
+    font-size: 20px;
+    border-bottom: 1px solid var(--al-line);
+  }
+  .al-nav-links a:last-child {
+    border: 0;
+  }
+}

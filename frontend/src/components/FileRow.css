@@ -1,0 +1,44 @@
+/* FileRow.css: scoped to .al-file-* (one file as a line). Colours and sizes come from styles/theme.css. */
+
+.al-file-row small {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: #2d4b40;
+  margin-top: 2px;
+}
+
+.al-file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 0;
+  min-height: 64px;
+  border-bottom: 1px solid var(--al-line);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.al-file-row .al-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--al-red);
+}
+
+.al-file-row .al-icon.al-file-folder {
+  color: var(--al-leaf);
+}
+
+.al-file-row img {
+  width: 88px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 11px;
+  flex: none;
+}
+
+.al-file-row:hover {
+  color: var(--al-leaf);
+}

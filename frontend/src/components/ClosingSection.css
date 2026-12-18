@@ -1,0 +1,72 @@
+/* ClosingSection.css: scoped to .al-end-* (the last word before the questions). Colours and sizes come from styles/theme.css. */
+
+.al-end {
+  padding-inline: var(--al-pad);
+}
+
+.al-end {
+  padding-bottom: var(--al-pad);
+}
+
+.al-end>div {
+  border-radius: var(--al-r);
+  padding: clamp(32px,3.6vw,56px) clamp(24px,4vw,64px) 22px;
+  color: var(--al-ink);
+  text-align: center;
+  background: #fff url(/images/footer-field.webp) 50% 100%/max(100%,760px) auto no-repeat;
+}
+
+.al-end>div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  padding-bottom: calc(max(13.75vw,105px) + 16px);
+}
+
+.al-end h2 {
+  font-size: clamp(32px,3.6vw,54px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.al-end h2 em {
+  font-style: normal;
+  color: var(--al-leaf);
+}
+
+.al-end .al-end-sub {
+  margin-top: 12px;
+  max-width: 42em;
+  font-size: clamp(17px,1.4vw,20px);
+  color: var(--al-soft);
+}
+
+.al-end .al-btn {
+  margin-top: 22px;
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-end .al-btn:hover {
+  background: var(--al-leaf);
+}
+
+.al-end :focus-visible {
+  outline-color: var(--al-deep);
+}
+
+.al-end {
+  padding: 0;
+  margin-inline: calc(-1*var(--al-pad));
+}
+
+.al-end>div {
+  border-radius: 0;
+}
+
+@media (max-width: 600px) {
+  .al-end h2 {
+    font-size: 34px;
+  }
+}

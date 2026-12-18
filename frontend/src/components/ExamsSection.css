@@ -1,0 +1,173 @@
+/* ExamsSection.css: scoped to .al-exam-* (the four exams). Colours and sizes come from styles/theme.css. */
+
+.al-exam-list {
+  display: flex;
+  gap: var(--al-pad);
+  height: clamp(250px,21vw,340px);
+}
+
+.al-exam-card {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: var(--al-r);
+  color: #0b3d20;
+  box-shadow: 0 10px 26px #04291e1f;
+  transition: flex-grow .6s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+}
+
+.al-exam-card[data-on=true] {
+  flex-grow: 2.7;
+  box-shadow: 0 18px 36px #04291e2e;
+}
+
+.al-exam-card img {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  height: 100%;
+  transition: scale .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-exam-card .al-exam-blur {
+  left: 0;
+  width: 100%;
+  object-fit: fill;
+  filter: blur(10px) saturate(1.08);
+  scale: 1.06;
+}
+
+.al-exam-card[data-on=false] .al-exam-core {
+  -webkit-mask: none;
+  mask: none;
+}
+
+.al-exam-card .al-exam-core {
+  z-index: -1;
+  left: 50%;
+  translate: -50% 0;
+  width: auto;
+  max-width: none;
+  -webkit-mask: linear-gradient(90deg,#0000,#000 38%,#000 62%,#0000);
+  mask: linear-gradient(90deg,#0000,#000 38%,#000 62%,#0000);
+}
+
+.al-exam-card.al-exam-wide .al-exam-core {
+  left: 0;
+  translate: none;
+  width: 100%;
+  object-fit: cover;
+  object-position: 0 50%;
+  -webkit-mask: none;
+  mask: none;
+  transition: object-position .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-exam-card.al-exam-wide[data-on=true] .al-exam-core {
+  object-position: 50% 50%;
+}
+
+.al-exam-card:hover .al-exam-core,
+.al-exam-card[data-on=true] .al-exam-core {
+  scale: 1.04;
+}
+
+.al-exam-card b {
+  position: absolute;
+  left: var(--al-tx,50%);
+  top: 35%;
+  translate: -50% 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(26px,2.6vw,40px);
+  letter-spacing: -.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: left .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-exam-card.al-exam-wide[data-on=true] b,
+.al-exam-card.al-exam-wide[data-on=true] em {
+  --al-tx: 19.5%;
+}
+
+.al-exam-card.al-exam-wide em {
+  max-width: 34%;
+}
+
+.al-exam-card b::after {
+  content: "";
+  display: block;
+  width: clamp(56px,4.600vw,72px);
+  height: 5px;
+  border-radius: 3px;
+  background: #e9b700;
+  margin: 14px auto 0;
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-exam-card[data-on=true] b::after {
+  width: clamp(72px,6vw,100px);
+}
+
+.al-exam-card em {
+  position: absolute;
+  left: var(--al-tx,50%);
+  top: calc(35% + clamp(62px,5vw,80px));
+  translate: -50% 8px;
+  width: max-content;
+  max-width: min(80%,26em);
+  text-align: center;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity .3s,translate .45s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-exam-card[data-on=true] em {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: .18s;
+}
+
+.al-exam-card:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-exam-card,
+  .al-exam-card * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .al-exam-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+  .al-exam-card {
+    height: 300px;
+  }
+  .al-exam-card.al-exam-wide .al-exam-core {
+    object-position: 0 50%;
+  }
+  .al-exam-card.al-exam-wide b {
+    --al-tx: 50% !important;
+  }
+  .al-exam-card em {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .al-exam-card {
+    height: 236px;
+  }
+  .al-exam-card b {
+    font-size: 24px;
+  }
+}

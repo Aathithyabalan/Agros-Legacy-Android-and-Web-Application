@@ -1,0 +1,5 @@
+/* IconSprite.css: the sprite itself takes no room on the page */
+
+.al-icon-sprite {
+  position: absolute;
+}

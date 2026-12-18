@@ -1,0 +1,387 @@
+/* HowToStartSection.css: scoped to .al-how-* (the three steps). Colours and sizes come from styles/theme.css. */
+
+.al-how {
+  display: grid;
+  grid-template-columns: minmax(0,4fr) minmax(0,8fr);
+  gap: clamp(20px,3vw,48px);
+  align-items: stretch;
+}
+
+.al-how-steps {
+  display: grid;
+  grid-template-rows: repeat(3,1fr);
+  padding-left: clamp(8px,1.4vw,22px);
+}
+
+.al-how-steps button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px minmax(0,1fr);
+  gap: 0 20px;
+  align-content: start;
+  padding: 0 0 28px;
+}
+
+.al-how-steps i {
+  position: relative;
+  z-index: 1;
+  grid-row: 1/3;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e6f0ea;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 26px;
+  transition: background .3s,color .3s,scale .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-how-steps i svg {
+  display: none;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.600;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.al-how-steps b {
+  font-weight: 600;
+  font-size: clamp(22px,1.7vw,27px);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  padding-top: 15px;
+}
+
+.al-how-steps em {
+  font-style: normal;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--al-soft);
+  margin-top: 8px;
+}
+
+.al-how-steps button:not(:last-child)::before,
+.al-how-steps button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 68px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 2px;
+  background: #e0eae4;
+}
+
+.al-how-steps button:not(:last-child)::after {
+  background: var(--al-leaf);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-how-steps button:hover i {
+  scale: 1.07;
+}
+
+.al-how-steps [aria-selected=true] i {
+  background: var(--al-sun);
+}
+
+.al-how-steps .al-is-done i {
+  background: var(--al-leaf);
+  color: #fff;
+}
+
+.al-how-steps .al-is-done i span {
+  display: none;
+}
+
+.al-how-steps .al-is-done i svg {
+  display: block;
+}
+
+.al-how-steps button.al-is-done::after {
+  transform: none !important;
+}
+
+.al-how-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--al-r);
+  height: clamp(500px,40vw,580px);
+  background: var(--al-green-soft);
+}
+
+.al-how-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(18px,2.6vw,40px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s,visibility .45s;
+}
+
+.al-how-pane.al-is-on {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity .45s;
+}
+
+.al-how-pane:nth-child(3) {
+  justify-content: flex-end;
+}
+
+.al-how-pane:focus {
+  outline: 0;
+}
+
+.al-how-pane>img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+  transition: scale 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-how-pane.al-is-on>img {
+  scale: 1;
+}
+
+.al-how-pane>.al-how-cutout {
+  inset: auto 0 0 auto;
+  width: auto;
+  height: 92%;
+  max-width: 66%;
+  object-fit: contain;
+  object-position: 100% 100%;
+  transform-origin: 70% 100%;
+}
+
+.al-how-sheet {
+  width: min(100%,350px);
+  background: #fff;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 14px 40px #04291e2e;
+  translate: 0 26px;
+  transition: translate .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.al-how-pane.al-is-on .al-how-sheet {
+  translate: 0 0;
+}
+
+.al-how-sheet h3 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.al-how-sheet .al-how-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--al-soft);
+}
+
+.al-how-sheet .al-clock {
+  color: var(--al-ink);
+}
+
+.al-how-hopts {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.al-how-hopts button,
+.al-how-res {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--al-mist);
+  font-size: 17px;
+  font-weight: 600;
+  transition: background .2s,color .2s,translate .2s;
+}
+
+.al-how-hopts button:hover {
+  background: var(--al-mint);
+  translate: 4px 0;
+}
+
+.al-how-hopts [aria-pressed=true] {
+  background: var(--al-leaf) !important;
+  color: #fff;
+}
+
+.al-how-hopts button::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #9db8ab;
+  transition: border-width .2s,border-color .2s;
+}
+
+.al-how-hopts [aria-pressed=true]::after {
+  border-width: 6px;
+  border-color: #fff;
+}
+
+.al-how-res {
+  margin-top: 8px;
+}
+
+.al-how-res span {
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.al-how-res.al-tone-y {
+  background: var(--al-sun);
+}
+
+.al-how-res.al-tone-g {
+  background: var(--al-leaf);
+  color: #fff;
+}
+
+.al-how-sheet h3+.al-how-res {
+  margin-top: 16px;
+}
+
+.al-how-why {
+  margin: 14px 0 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.al-how-acts {
+  display: flex;
+  gap: 8px;
+}
+
+.al-how-acts .al-btn {
+  flex: 1;
+  padding: 0 14px;
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.al-how-acts button.al-btn {
+  background: var(--al-mist);
+}
+
+.al-how-acts button.al-btn:hover {
+  background: var(--al-mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-how-pane.al-is-on .al-how-hopts button,
+  .al-how-pane.al-is-on .al-how-res,
+  .al-how-pane.al-is-on .al-how-why,
+  .al-how-pane.al-is-on .al-how-acts {
+    animation: al-rise .5s .18s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  .al-how-pane.al-is-on :is(.al-how-hopts button:nth-child(2),.al-how-res.al-tone-g) {
+    animation-delay: .26s;
+  }
+  .al-how-pane.al-is-on :is(.al-how-hopts button:nth-child(3),.al-how-why) {
+    animation-delay: .34s;
+  }
+  .al-how-pane.al-is-on :is(.al-how-hopts button:nth-child(4),.al-how-acts) {
+    animation-delay: .42s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-how-pane>img,
+  .al-how-sheet {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .al-how {
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+  }
+  .al-how-steps {
+    grid-template-rows: none;
+    padding-right: 8px;
+  }
+  .al-how-steps button {
+    padding-bottom: 22px;
+    min-height: 82px;
+  }
+}
+
+@media (max-width: 600px) {
+  .al-how-steps button {
+    grid-template-columns: 48px minmax(0,1fr);
+    gap: 0 14px;
+  }
+  .al-how-steps i {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+  .al-how-steps b {
+    padding-top: 11px;
+  }
+  .al-how-steps button:not(:last-child)::before,
+  .al-how-steps button:not(:last-child)::after {
+    left: 22px;
+    top: 54px;
+    bottom: 6px;
+  }
+  .al-how-stage {
+    height: 640px;
+  }
+  .al-how-pane,
+  .al-how-pane:nth-child(3) {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .al-how-pane>img {
+    height: 330px;
+  }
+  .al-how-pane>.al-how-cutout {
+    height: 335px;
+    top: 14px;
+    right: 50%;
+    translate: 50% 0;
+    max-width: none;
+  }
+  .al-how-sheet {
+    width: 100%;
+    padding: 18px;
+  }
+}
+
+.al-how-pane > .al-how-img-study {
+  object-position: 20% 50%;
+}

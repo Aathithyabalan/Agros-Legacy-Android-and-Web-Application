@@ -436,7 +436,7 @@ header{gap:8px}.logo img{height:auto;width:clamp(120px,36vw,150px)}header .btn{p
 .fnum span{padding-right:.07em}.fnum small{margin-left:4px!important}
 /* old price, saving and discount badge on the price cards */
 .tk header{position:relative}
-.cut{position:absolute;top:18px;right:18px;padding:5px 11px;border-radius:20px;background:#d1470b;color:#fff;font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap}
+.off{position:absolute;top:18px;right:18px;padding:5px 11px;border-radius:20px;background:#d1470b;color:#fff;font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap}
 .tk .cost{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:2px 10px}
 .tk .cost s{font-size:19px;color:var(--soft);text-decoration-thickness:1.5px}
 .tk .cost .per{flex:1 0 100%;display:flex;justify-content:space-between;margin:0}
@@ -851,7 +851,7 @@ holder('hold','.news','updates');holder('rhold','#reviews','reviews');
 const EX=[['TNPSC','AO, HO and AAO','#ffcf3f',[40,1499,4999,1999,6999]],['ICAR','JRF, SRF and NET','#8fdcb0',[35,1299,4499,1799,5999]],['IBPS AFO','Agriculture Field Officer','#9ad3ef',[25,999,3499,1499,4999]],['NABARD','Agriculture papers','#ffb3a0',[30,1199,3999,1499,4999]]];
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');let plan='t';
 function tickets(){
-  $('tickets').innerHTML=EX.map(([n,d,c,[t,p,q,op,oq]],i)=>{const now=plan==='t'?p:q,old=plan==='t'?op:oq,sale=old>now;return `<article class="tk" style="--c:${c}"><div><header><h3>${n}</h3><small>${d}</small>${sale?`<span class="cut">${Math.round((1-now/old)*100)}% off</span>`:''}</header><ul>${(plan==='t'?[`${t} full tests`,'Every answer explained','See your weak subjects']:[`${t} full tests`,'Video classes','PDF notes for each chapter','Ask your doubts in chat']).map(x=>`<li>${icon('check-circle')}${x}</li>`).join('')}</ul></div><footer><div class="cost"><b>${inr(now)}</b>${sale?`<s><span class="sr">Old price </span>${inr(old)}</s>`:''}<span class="per">for ${plan==='t'?'6':'12'} months${sale?`<em>Save ${inr(old-now)}</em>`:''}</span></div><button class="btn" data-buy="${i}" aria-label="Buy ${n} ${plan==='t'?'test series':'course'}">Buy ${plan==='t'?'test series':'course'}</button></footer></article>`}).join('');
+  $('tickets').innerHTML=EX.map(([n,d,c,[t,p,q,op,oq]],i)=>{const now=plan==='t'?p:q,old=plan==='t'?op:oq,sale=old>now;return `<article class="tk" style="--c:${c}"><div><header><h3>${n}</h3><small>${d}</small>${sale?`<span class="off">${Math.round((1-now/old)*100)}% off</span>`:''}</header><ul>${(plan==='t'?[`${t} full tests`,'Every answer explained','See your weak subjects']:[`${t} full tests`,'Video classes','PDF notes for each chapter','Ask your doubts in chat']).map(x=>`<li>${icon('check-circle')}${x}</li>`).join('')}</ul></div><footer><div class="cost"><b>${inr(now)}</b>${sale?`<s><span class="sr">Old price </span>${inr(old)}</s>`:''}<span class="per">for ${plan==='t'?'6':'12'} months${sale?`<em>Save ${inr(old-now)}</em>`:''}</span></div><button class="btn" data-buy="${i}" aria-label="Buy ${n} ${plan==='t'?'test series':'course'}">Buy ${plan==='t'?'test series':'course'}</button></footer></article>`}).join('');
   for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.p===plan);
 }
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){plan=b.dataset.p;tickets()}});tickets();
