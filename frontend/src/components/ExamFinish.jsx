@@ -16,14 +16,16 @@ export default function ExamFinish({ paper, states, time, onFinish, onClose }) {
     <dialog className="al-finish" aria-labelledby="al-finish-title" ref={dialogRef} onClose={onClose}>
       <h2 id="al-finish-title">Submit the test?</h2>
       <p>You still have <b>{time}</b>. You cannot change your answers after you submit.</p>
-      <table>
-        <thead><tr><th scope="col">Section</th>{COLUMNS.map(([key, label]) => <th key={key} scope="col">{label}</th>)}</tr></thead>
-        <tbody>
-          {rows.map(({ id, name, counts }) => <tr key={id}><th scope="row">{name}</th>{COLUMNS.map(([key]) => <td key={key}>{counts[key]}</td>)}</tr>)}
-        </tbody>
-        <tfoot><tr><th scope="row">Total</th>{COLUMNS.map(([key]) => <td key={key}>{total[key]}</td>)}</tr></tfoot>
-      </table>
-      <p>Answers that are marked for review are counted too.</p>
+      <div className="al-finish-body">
+        <table>
+          <thead><tr><th scope="col">Section</th>{COLUMNS.map(([key, label]) => <th key={key} scope="col">{label}</th>)}</tr></thead>
+          <tbody>
+            {rows.map(({ id, name, counts }) => <tr key={id}><th scope="row">{name}</th>{COLUMNS.map(([key]) => <td key={key}>{counts[key]}</td>)}</tr>)}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th>{COLUMNS.map(([key]) => <td key={key}>{total[key]}</td>)}</tr></tfoot>
+        </table>
+        <p>Answers that are marked for review are counted too.</p>
+      </div>
       <div className="al-finish-acts">
         <button type="button" className="al-btn al-finish-back" onClick={onClose}>Go back to test</button>
         <button type="button" className="al-btn al-finish-end" onClick={onFinish}>Submit test</button>

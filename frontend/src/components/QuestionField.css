@@ -1,19 +1,13 @@
 /* QuestionField.css: scoped to .al-field-* (all questions of a test as a field). Colours and sizes come from styles/theme.css. */
 
 .al-field {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.al-field::-webkit-scrollbar {
-  display: none;
 }
 
 /* A bed: the subject's own colour, very pale, with a solid line of soil under it */
 .al-field-bed {
-  flex: 1 0 auto;
   padding: 8px 12px 6px;
   border-radius: 18px;
   background: var(--al-tone-pale);
@@ -29,7 +23,7 @@
 
 .al-field-bed > div {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 2px;
 }
 
@@ -69,7 +63,7 @@
 
 .al-field-shape b {
   font-size: calc(var(--al-field-size, 36px) * .4);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--al-field-ink, var(--al-ink));
@@ -79,17 +73,11 @@
   scale: 1.12;
 }
 
-/* The open question stands on a white plate with a dark edge, so its shape and colour stay as they are */
-.al-field [aria-current] {
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: inset 0 0 0 2.5px var(--al-ink);
-}
-
 .al-field-new,
 .al-field-skipped {
   --al-field-fill: #fff;
   --al-field-edge: #a9bdb3;
+  --al-field-ink: var(--al-soft);
 }
 
 .al-field-answered,
@@ -149,10 +137,34 @@
   gap: 7px;
 }
 
-.al-field-key li > b {
+.al-field-only {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 3px 6px;
+  border-radius: 14px;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  transition: background .2s;
+}
+
+.al-field-only:hover {
+  background: var(--al-mist);
+}
+
+.al-field-only[aria-pressed=true] {
+  background: var(--al-mint);
+  box-shadow: inset 0 0 0 1.5px var(--al-leaf);
   color: var(--al-ink);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+}
+
+.al-field-counts {
+  --al-field-size: 36px;
 }
 
 .al-field-key .al-field-shape svg {

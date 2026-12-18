@@ -3,49 +3,119 @@
 .al-pal {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   height: 100%;
   min-height: 0;
+}
+
+.al-pal-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.al-pal-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 .al-pal-size {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: -6px;
+  margin-block: -10px -6px;
   font-size: 16px;
   color: var(--al-soft);
+}
+
+.al-pal-size > :nth-child(1) {
+  margin-left: auto;
+}
+
+.al-pal-title .al-pal-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--al-mist);
+}
+
+.al-pal-title .al-pal-close:hover {
+  background: var(--al-mint);
+}
+
+.al-pal-close .al-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .al-pal-list {
   flex: 1;
   display: grid;
   align-content: start;
-  gap: 20px;
+  gap: 8px;
   min-height: 0;
   overflow-y: auto;
+  margin-right: -14px; /* the scrollbar stands at the edge of the card */
+  padding-right: 2px;
+  scrollbar-gutter: stable;
 }
 
-.al-pal-list h2 {
-  font-size: 18px;
+.al-pal-only {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 20px;
+  background: var(--al-mint);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.al-pal-only button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.al-pal-only button:hover {
+  background: var(--al-green-soft);
+}
+
+.al-pal-list h3 {
+  font-size: 16px;
   letter-spacing: 0;
   line-height: 1.3;
 }
 
 .al-pal-grid {
-  --al-field-size: 40px;
+  --al-field-size: 34px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(44px, 1fr));
-  gap: 6px 2px;
-  padding-top: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  padding-top: 4px;
 }
 
 .al-pal-grid button {
   display: grid;
   place-items: center;
-  height: 52px;
+  height: 38px;
   padding: 0;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 
 .al-pal-grid [aria-current] {
@@ -53,22 +123,24 @@
 }
 
 .al-pal > ul {
-  flex-direction: column;
-  gap: 8px;
-  line-height: 1.3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--al-line);
+  font-size: 14px;
+  line-height: 1.2;
 }
 
-.al-pal > ul li > b {
-  margin-left: auto;
+/* The longest name has a row of its own */
+.al-pal > ul li:last-child {
+  grid-column: 1 / -1;
 }
 
-.al-pal .al-pal-submit {
-  flex: none;
-  width: 100%;
-  background: var(--al-deep);
-  color: #fff;
-}
-
-.al-pal .al-pal-submit:hover {
-  background: var(--al-leaf);
+/* Larger buttons for fingers */
+@media (max-width: 960px) {
+  .al-pal-grid button {
+    height: 46px;
+  }
 }

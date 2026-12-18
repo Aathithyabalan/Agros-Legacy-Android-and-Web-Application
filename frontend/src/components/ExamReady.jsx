@@ -22,28 +22,34 @@ export default function ExamReady({ paper, onStart }) {
         {facts.map(({ tone, value, text }) => <li key={text} className={`al-tone-${tone}`}><b>{value}</b>{text}</li>)}
       </ul>
       <div className="al-ready-cols">
-        <section>
+        <section className="al-ready-box">
           <h2>Instructions</h2>
           <ol className="al-ready-rules">
             <li>The clock starts when you press Start test. It keeps running if you close or leave the page.</li>
+            <li>The test opens in full screen. Tab switches (<b>TS</b>) and full screen exits (<b>FSE</b>) are counted and shown at the top.</li>
             <li>When the time is over, the test is submitted by itself.</li>
             <li>Choose an answer, then press <b>Save &amp; Next</b>.</li>
-            <li>Press <b>Mark for Review &amp; Next</b> to look at a question again later. If it has an answer, the answer is counted.</li>
+            <li>Press <b>Mark for Review</b> to look at a question again later. You stay on the question. If it has an answer, the answer is counted.</li>
             <li>Press <b>Clear Response</b> to remove your answer.</li>
+            <li><b>Finish section</b> takes you to the next section. <b>Submit test</b> ends the test.</li>
             <li>You can open any section or question at any time.</li>
           </ol>
         </section>
-        <section>
-          <h2>Sections</h2>
-          <ul className="al-ready-sections">
-            {subjects.map(({ id, name }) => <li key={id}>{name}<span>{questions.filter((q) => q.subject === id).length} questions</span></li>)}
-          </ul>
-          <h2>Question palette</h2>
-          <FieldKey show={RUNNING_SHAPES} />
-        </section>
+        <div className="al-ready-side">
+          <section className="al-ready-box">
+            <h2>Sections</h2>
+            <ul className="al-ready-sections">
+              {subjects.map(({ id, name }) => <li key={id}>{name}<span>{questions.filter((q) => q.subject === id).length} questions</span></li>)}
+            </ul>
+          </section>
+          <section className="al-ready-box">
+            <h2>Question navigator</h2>
+            <FieldKey show={RUNNING_SHAPES} />
+          </section>
+        </div>
       </div>
       <div className="al-ready-go">
-        <label><input type="checkbox" checked={agreed} onChange={() => setAgreed(!agreed)} />I have read the instructions and I am ready.</label>
+        <label><input type="checkbox" className="al-check" checked={agreed} onChange={() => setAgreed(!agreed)} />I have read the instructions and I am ready.</label>
         <button type="button" className="al-btn al-ready-start" disabled={!agreed} onClick={onStart}>Start test</button>
       </div>
     </main>

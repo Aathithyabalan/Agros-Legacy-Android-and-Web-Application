@@ -4,6 +4,7 @@
 export function startSession(paper, now) {
   return {
     paperId: paper.id,
+    count: paper.questions.length,
     startedAt: now,
     endsAt: now + paper.minutes * 60_000,
     finishedAt: null,
@@ -13,7 +14,8 @@ export function startSession(paper, now) {
     picks: {}, // question -> option, list of options, or typed number
     marked: {}, // question -> true when it is marked for review
     spent: {}, // question -> milliseconds
-    away: 0, // how often the student left the page
+    away: 0, // how often the student switched to another tab or app
+    exits: 0, // how often the student left full screen
   };
 }
 
@@ -41,6 +43,7 @@ const ACTIONS = {
     ? s
     : { ...s, spent: leaveQuestion(s, now), at: index, enteredAt: now, seen: { ...s.seen, [index]: true } }),
   away: (s) => ({ ...s, away: s.away + 1 }),
+  exit: (s) => ({ ...s, exits: (s.exits ?? 0) + 1 }), // attempts saved before this was counted have no exits
   finish: (s, _, now) => finishAt(s, now),
   // Nothing to do while there is time left
   tick: (s) => s,
@@ -69,11 +72,11 @@ export function countsOf(states) {
   return { answered: count('answered', 'both'), left: count('seen', 'marked'), marked: count('marked', 'both'), unseen: count('new') };
 }
 
-// A saved attempt is used only if it is whole and belongs to this test
+// A saved attempt is used only if it is whole and belongs to this test with the same number of questions
 export function readSession(text, paper) {
   try {
     const s = JSON.parse(text);
-    const whole = s && s.paperId === paper.id && Number.isFinite(s.endsAt) && Number.isInteger(s.at) && s.at >= 0 && s.at < paper.questions.length
+    const whole = s && s.paperId === paper.id && s.count === paper.questions.length && Number.isFinite(s.endsAt) && Number.isInteger(s.at) && s.at >= 0 && s.at < paper.questions.length
       && [s.picks, s.marked, s.spent, s.seen].every((part) => part && typeof part === 'object');
     return whole ? s : null;
   } catch {

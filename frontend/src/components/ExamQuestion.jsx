@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import MathText from './MathText';
 import QuestionMaterial, { Passage } from './QuestionMaterial';
 import { isPicked } from '../utils/examSession';
 import { assetUrl } from '../utils/assetUrl';
@@ -18,7 +19,7 @@ function Options({ question, pick, act }) {
           <label key={option.picture ?? option} className={`al-ask-option${chosen ? ' al-ask-chosen' : ''}`}>
             <input type={many ? 'checkbox' : 'radio'} name="al-ask-option" checked={chosen} onChange={() => act({ type: 'pick', option: i, many })} />
             <b>{LETTERS[i]}</b>
-            {pictures ? <img src={assetUrl(option.picture)} alt={option.alt} /> : <span>{option}</span>}
+            {pictures ? <img src={assetUrl(option.picture)} alt={option.alt} /> : <span><MathText>{option}</MathText></span>}
           </label>
         );
       })}
@@ -31,17 +32,23 @@ const NumberAnswer = ({ question, pick, act, onEnter }) => (
     <label htmlFor="al-ask-input">Your answer</label>
     <div>
       <input id="al-ask-input" inputMode="decimal" autoComplete="off" value={pick ?? ''} onChange={(e) => act({ type: 'type', text: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') onEnter(); }} />
-      <span>{question.unit}</span>
+      <span><MathText>{question.unit ?? ''}</MathText></span>
     </div>
   </div>
 );
 
-// The open question with its answers and the four buttons of every government computer exam (al-ask-*)
-export default function ExamQuestion({ paper, session, act, onEnd }) {
+// Drawn here and not taken from the sprite, so that it is always there. It is filled when the question is marked
+const Bookmark = () => <svg className="al-ask-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5H18.5V20.5L12 16L5.5 20.5Z" /></svg>;
+
+// The open question in one card (children, the section tabs, on top of it) and the buttons in another:
+// the open question with its answers and the four buttons of every government computer exam (al-ask-*)
+export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFinishSection, navigator, textSize, children }) {
   const index = session.at;
   const count = paper.questions.length;
   const question = paper.questions[index];
   const pick = session.picks[index];
+  const marked = !!session.marked[index];
+  const both = marked && pick != null ? ' al-ask-both' : ''; // yellow, as in the navigator
   const titleRef = useRef(null);
   const bodyRef = useRef(null);
   const shown = useRef(index);
@@ -54,40 +61,50 @@ export default function ExamQuestion({ paper, session, act, onEnd }) {
     bodyRef.current.scrollTop = 0;
   }, [index]);
 
-  // Answers are kept as soon as they are chosen. These two buttons set or remove the review mark and move on.
-  const leave = (marked) => {
-    act({ type: 'mark', on: marked });
+  // Answers are kept as soon as they are chosen, so Save & Next only moves on
+  const next = () => {
     if (index === count - 1) onEnd();
     else act({ type: 'go', index: index + 1, count });
   };
-
-  // A passage, table, list or picture stands beside the answers, so that both can be seen together
-  const { passage, statements, match, table, picture } = question;
-  const material = !passage && (statements || match || table || picture);
-  const text = <p className="al-ask-text" id="al-ask-text">{question.text}</p>;
+  // The student stays on the question
+  const toggleMark = () => {
+    act({ type: 'mark', on: !marked });
+    if (!marked) onMark(index);
+  };
 
   return (
     <section className="al-ask" aria-label="Question">
-      <header className="al-ask-head">
-        <h1 ref={titleRef} tabIndex={-1}>Question {index + 1}</h1>
-        <p>{KINDS[question.type] ?? 'Choose one answer'}</p>
-        <p className="al-ask-marks"><span>+{paper.marks.right}</span><span>−{paper.marks.wrong}</span></p>
-      </header>
-      <div className={`al-ask-body${passage || material ? ' al-ask-split' : ''}`} ref={bodyRef}>
-        <Passage passage={passage} />
-        {material && <div className="al-ask-main">{text}<QuestionMaterial question={question} /></div>}
-        <div className="al-ask-main">
-          {!material && text}
-          {question.type === 'number'
-            ? <NumberAnswer key={index} question={question} pick={pick} act={act} onEnter={() => leave(false)} />
-            : <Options key={index} question={question} pick={pick} act={act} />}
+      <div className="al-ask-card">
+        <div className="al-ask-tabs">
+          {children}
+          <button type="button" className="al-ask-section" onClick={onFinishSection}>Finish section</button>
+        </div>
+        <header className="al-ask-head">
+          <h1 ref={titleRef} tabIndex={-1}>Question {index + 1}</h1>
+          <p>{KINDS[question.type] ?? 'Choose one answer'}</p>
+          {marked && <p className={`al-ask-flag${both}`}>{both ? 'Answered and marked for review' : 'Marked for review'}</p>}
+          {textSize}
+          <p className="al-ask-marks"><span>+{paper.marks.right}</span><span>−{paper.marks.wrong}</span></p>
+        </header>
+        <div className="al-ask-body" ref={bodyRef}>
+          {/* Always one column, from top to bottom: passage, question, table or picture, answers */}
+          <div className="al-ask-main">
+            <Passage passage={question.passage} />
+            <p className="al-ask-text" id="al-ask-text"><MathText>{question.text}</MathText></p>
+            <QuestionMaterial question={question} />
+            {question.type === 'number'
+              ? <NumberAnswer key={index} question={question} pick={pick} act={act} onEnter={next} />
+              : <Options key={index} question={question} pick={pick} act={act} />}
+          </div>
         </div>
       </div>
       <footer className="al-ask-bar">
-        <button type="button" className="al-ask-mark" onClick={() => leave(true)}>Mark for Review &amp; Next</button>
-        <button type="button" className="al-ask-clear" disabled={pick == null} onClick={() => act({ type: 'clear' })}>Clear Response</button>
         <button type="button" className="al-ask-prev" disabled={index === 0} onClick={() => act({ type: 'go', index: index - 1, count })}>Previous</button>
-        <button type="button" className="al-ask-next" onClick={() => leave(false)}>Save &amp; Next</button>
+        <button type="button" className={`al-ask-mark${marked ? ' al-ask-marked' : ''}${both}`} onClick={toggleMark}><Bookmark />{marked ? 'Remove review mark' : 'Mark for Review'}</button>
+        <button type="button" className="al-ask-clear" disabled={pick == null} onClick={() => act({ type: 'clear' })}>Clear Response</button>
+        {navigator}
+        <button type="button" className="al-ask-next" onClick={next}>Save &amp; Next</button>
+        <button type="button" className="al-ask-submit" onClick={onEnd}>Submit test</button>
       </footer>
     </section>
   );

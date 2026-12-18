@@ -1,16 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import './QuestionField.css';
 
 const LEAF = 'M5 5H24C34 5 39 12 39 22V39H20C10 39 5 32 5 22Z';
 const CIRCLE = 'M22 4a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z';
+const SQUARE = 'M14 5H30a9 9 0 0 1 9 9V30a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9Z';
 
 // Every state has its own shape and its own colour, so that they can be told apart without seeing colours
 const SHAPES = {
   answered: { label: 'Answered', d: LEAF },
-  seen: { label: 'Not answered', d: 'M6 5H38V22C38 32 31 40 22 40S6 32 6 22Z' }, // flat top, round below
-  marked: { label: 'Marked for review', d: CIRCLE },
+  seen: { label: 'Not answered', d: 'M22 3L41 22L22 41L3 22Z' }, // diamond
+  marked: { label: 'Marked for review', d: 'M8 4H36V40L22 33L8 40Z' },
   both: { label: 'Answered and marked for review', d: CIRCLE, tick: true },
-  new: { label: 'Not visited', d: 'M14 5H30a9 9 0 0 1 9 9V30a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9Z' },
+  new: { label: 'Not visited', d: SQUARE },
   right: { label: 'Right', d: LEAF },
   wrong: { label: 'Wrong', d: 'M14 5H30L39 14V30L30 39H14L5 30V14Z' }, // eight sides
   skipped: { label: 'Not answered', d: CIRCLE },
@@ -25,11 +26,15 @@ export const Shape = ({ state, children }) => (
   </span>
 );
 
-// What the shapes mean, with how many there are of each when states is given
-export function FieldKey({ states, show }) {
+// What the shapes mean. When states is given, each shape has its count inside.
+// With onOnly, each one is a button that shows only those questions; only is the pressed one, or null
+export function FieldKey({ states, show, only, onOnly }) {
   return (
-    <ul className="al-field-key" aria-label="What the shapes mean">
-      {show.map((state) => <li key={state}><Shape state={state} />{SHAPES[state].label}{states && <b>{states.filter((s) => s === state).length}</b>}</li>)}
+    <ul className={`al-field-key${states ? ' al-field-counts' : ''}`} aria-label="What the shapes mean">
+      {show.map((state) => {
+        const item = <><Shape state={state}>{states?.filter((s) => s === state).length}</Shape>{SHAPES[state].label}</>;
+        return <li key={state}>{onOnly ? <button type="button" className="al-field-only" aria-pressed={only === state} onClick={() => onOnly(only === state ? null : state)}>{item}</button> : item}</li>;
+      })}
     </ul>
   );
 }
@@ -38,19 +43,9 @@ export const RUNNING_SHAPES = ['answered', 'seen', 'new', 'marked', 'both'];
 
 // All questions as a field (al-field-*): one bed for each subject, one shape for each question. Pressing one opens it.
 //   states   one state for each question
-//   current  the open question, or null
-export default function QuestionField({ paper, states, current = null, onPick, label }) {
-  const rowRef = useRef(null);
-
-  // On a small screen the field is wider than the screen: keep the open question in the middle of it
-  useEffect(() => {
-    const row = rowRef.current;
-    const open = row.querySelector('[aria-current]');
-    if (open) row.scrollTo({ left: open.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - (row.clientWidth - open.offsetWidth) / 2 });
-  }, [current]);
-
+export default function QuestionField({ paper, states, onPick, label }) {
   return (
-    <nav className="al-field" ref={rowRef} aria-label={label}>
+    <nav className="al-field" aria-label={label}>
       {paper.subjects.map(({ id, name, tone }) => {
         const numbers = paper.questions.flatMap((q, i) => (q.subject === id ? [i] : []));
         return (
@@ -58,7 +53,7 @@ export default function QuestionField({ paper, states, current = null, onPick, l
             <span className="al-field-name">{name}</span>
             <div>
               {numbers.map((i) => (
-                <button key={i} type="button" aria-current={i === current ? 'true' : undefined} aria-label={`Question ${i + 1}, ${SHAPES[states[i]].label.toLowerCase()}`} onClick={() => onPick(i)}>
+                <button key={i} type="button" aria-label={`Question ${i + 1}, ${SHAPES[states[i]].label.toLowerCase()}`} onClick={() => onPick(i)}>
                   <Shape state={states[i]}>{i + 1}</Shape>
                 </button>
               ))}

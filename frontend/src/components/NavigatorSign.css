@@ -1,0 +1,25 @@
+/* NavigatorSign.css: scoped to .al-sign-* (the sign of the question navigator). The colours are those of the states. */
+
+.al-sign {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.al-sign-answered {
+  fill: #2fb37c; /* lighter than --al-leaf, to be seen on dark blue too */
+}
+
+.al-sign-seen {
+  fill: var(--al-peach);
+}
+
+.al-sign-new {
+  fill: #fff;
+  stroke: #a9bdb3;
+  stroke-width: 1.6;
+}
+
+.al-sign-marked {
+  fill: var(--al-blue);
+}
