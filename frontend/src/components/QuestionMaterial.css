@@ -26,7 +26,7 @@
   gap: 14px;
   padding: 12px 18px;
   border-radius: 18px;
-  background: #ffffffa6;
+  background: var(--al-mat-ground, #ffffffa6);
 }
 
 .al-mat-says .al-mat-long {
@@ -51,7 +51,7 @@
 .al-mat-match > div {
   padding: 12px 18px 14px;
   border-radius: 18px;
-  background: #ffffffa6;
+  background: var(--al-mat-ground, #ffffffa6);
 }
 
 .al-mat-match b {
@@ -76,7 +76,7 @@
   overflow: hidden;
   border-collapse: collapse;
   border-radius: 18px;
-  background: #ffffffa6;
+  background: var(--al-mat-ground, #ffffffa6);
   font-variant-numeric: tabular-nums;
 }
 
@@ -99,14 +99,14 @@
 .al-mat-picture {
   display: block;
   max-width: 100%;
-  max-height: min(42vh, 400px);
+  max-height: min(38vh, 340px);
   border-radius: 18px;
 }
 
 .al-mat-passage {
   padding: 16px 20px 18px;
   border-radius: 18px;
-  background: #ffffffa6;
+  background: var(--al-mat-ground, #ffffffa6);
 }
 
 .al-mat-passage b {

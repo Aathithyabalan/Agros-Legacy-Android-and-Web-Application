@@ -29,7 +29,8 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 
 - The page and the footer are white.
 - Cards in one row each take a different card colour. A button on a coloured card uses that card's colour.
-- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (leaf, sunflower, diamond, drop, circle), so nobody has to rely on colour alone.
+- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (green leaf: answered, peach with a round base: not answered, blue circle: marked for review, the same with a tick: answered and marked, white square: not visited), so nobody has to rely on colour alone.
+- The test screen has the **layout of real government computer exams**, because students must feel at home: section tabs on top, options with a round button, the palette on the right, and the buttons Save & Next, Mark for Review & Next, Clear Response and Previous. Only the look is ours: white, calm, few lines.
 - Do not use the bright green of the logo for buttons or large areas, and do not mix black into the greens.
 
 ## Type and shape
@@ -45,7 +46,7 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 1. **Never inline.** No `style=` anywhere; ESLint stops the build. For a value that changes, use a class (`al-pct-64` in `styles/utilities.css` for a 64% bar).
 2. **One stylesheet for each component**, next to it: `FaqSection.jsx` and `FaqSection.css`.
 3. **Every name starts with `al-`, then the component's own short name**: `al-faq-panel`, `al-plan-card`. This covers classes, ids, CSS variables and animations.
-4. **A name belongs to one stylesheet.** Check that a short name is free before using it. Taken: `nav` `hero` `phone` `file` `news` `offer` `exam` `plan` `study` `how` `prep` `prog` `fact` `rev` `article` `end` `faq` `foot` `chat` `view` `test` `ready` `ask` `field` `mat` `finish` `result`.
+4. **A name belongs to one stylesheet.** Check that a short name is free before using it. Taken: `nav` `hero` `phone` `file` `news` `offer` `exam` `plan` `study` `how` `prep` `prog` `fact` `rev` `article` `end` `faq` `foot` `chat` `view` `test` `ready` `ask` `field` `mat` `pal` `finish` `result`.
 5. **Shared pieces** are only in `src/index.css`: `al-root`, `al-main`, `al-btn`, `al-icon`, `al-avatar`, `al-clock`, `al-arrows`, `al-note`, `al-section-head`, `al-underline`, `al-sr-only`, and the card colours `al-tone-sun`, `al-tone-green`, `al-tone-blue`, `al-tone-peach` (the component reads `--al-tone` and `--al-tone-pale`).
 6. **States** are `al-is-*` (`al-is-open`) and always written together with the component's own class.
 7. **No bare element rules** (`button { }`, `h2 { }`). Start from a class.

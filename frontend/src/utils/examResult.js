@@ -1,4 +1,4 @@
-// The result of a finished attempt: marks, subjects, and what the answers marked "Not sure" were worth.
+// The result of a finished attempt: marks, subjects, and what the answers marked for review were worth.
 
 const group = () => ({ right: 0, wrong: 0, marks: 0 });
 
@@ -18,8 +18,8 @@ export function outcomeOf(paper, session, i) {
 export function resultOf(paper, session) {
   const { right: plus, wrong: minus } = paper.marks;
   const total = { ...group(), skipped: 0 };
-  const sure = group();
-  const unsure = group();
+  const direct = group();
+  const marked = group();
   const subjects = paper.subjects.map((s) => ({ ...s, ...group(), skipped: 0, count: 0, seconds: 0 }));
 
   paper.questions.forEach((q, i) => {
@@ -33,21 +33,21 @@ export function resultOf(paper, session) {
       return;
     }
     const marks = outcome === 'right' ? plus : -minus;
-    for (const g of [total, subject, session.unsure[i] ? unsure : sure]) {
+    for (const g of [total, subject, session.marked[i] ? marked : direct]) {
       g[outcome] += 1;
       g.marks += marks;
     }
   });
 
-  return { ...total, max: paper.questions.length * plus, sure, unsure, subjects, seconds: Math.round((session.finishedAt - session.startedAt) / 1000) };
+  return { ...total, max: paper.questions.length * plus, direct, marked, subjects, seconds: Math.round((session.finishedAt - session.startedAt) / 1000) };
 }
 
-// What the student can learn from the answers marked "Not sure"
+// What the student can learn from the answers marked for review
 export function guessAdvice({ right, wrong, marks }) {
-  if (!right && !wrong) return 'You did not mark any answer as not sure.';
+  if (!right && !wrong) return 'You did not mark any answer for review.';
   const size = `${Math.abs(marks)} ${Math.abs(marks) === 1 ? 'mark' : 'marks'}`;
   if (marks > 0) return `Answering these gained you ${size}.`;
-  if (marks < 0) return `Answering these cost you ${size}. Rule out more options before you guess.`;
+  if (marks < 0) return `Answering these cost you ${size}. Study these topics again.`;
   return 'Answering these did not change your marks.';
 }
 

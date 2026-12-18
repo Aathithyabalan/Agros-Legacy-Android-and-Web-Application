@@ -1,4 +1,4 @@
-// One attempt at a test, as plain data: what was answered, ruled out and left unsure, and when the time ends.
+// One attempt at a test, as plain data: what was answered and marked for review, and when the time ends.
 // No browser code here: hooks/useExamSession.js keeps it on the device, tests/examSession.test.mjs checks the rules.
 
 export function startSession(paper, now) {
@@ -11,8 +11,7 @@ export function startSession(paper, now) {
     enteredAt: now, // when the open question was opened
     seen: { 0: true },
     picks: {}, // question -> option, list of options, or typed number
-    unsure: {}, // question -> true
-    ruledOut: {}, // question -> [options]
+    marked: {}, // question -> true when it is marked for review
     spent: {}, // question -> milliseconds
     away: 0, // how often the student left the page
   };
@@ -32,23 +31,12 @@ const toggled = (list, option) => {
 };
 
 const ACTIONS = {
-  // Pressing the chosen option again clears it. Choosing a ruled out option puts it back first.
-  // With many, more than one option can be chosen.
-  pick: (s, { option, many }) => ({
-    ...s,
-    picks: { ...s.picks, [s.at]: many ? toggled(s.picks[s.at], option) : s.picks[s.at] === option ? null : option },
-    ruledOut: { ...s.ruledOut, [s.at]: (s.ruledOut[s.at] ?? []).filter((o) => o !== option) },
-  }),
-  ruleOut: (s, { option }) => {
-    const list = s.ruledOut[s.at] ?? [];
-    const next = list.includes(option) ? list.filter((o) => o !== option) : [...list, option];
-    const pick = s.picks[s.at];
-    const picks = isPicked(pick, option) ? { ...s.picks, [s.at]: Array.isArray(pick) ? toggled(pick, option) : null } : s.picks;
-    return { ...s, picks, ruledOut: { ...s.ruledOut, [s.at]: next } };
-  },
+  // With many, more than one option can be chosen
+  pick: (s, { option, many }) => ({ ...s, picks: { ...s.picks, [s.at]: many ? toggled(s.picks[s.at], option) : option } }),
+  clear: (s) => ({ ...s, picks: { ...s.picks, [s.at]: null } }),
   // A typed number is kept as it was typed. Other characters are refused.
   type: (s, { text }) => (/^\d*\.?\d*$/.test(text) && text.length <= 12 ? { ...s, picks: { ...s.picks, [s.at]: /\d/.test(text) ? text : null } } : s),
-  unsure: (s) => ({ ...s, unsure: { ...s.unsure, [s.at]: !s.unsure[s.at] } }),
+  mark: (s, { on }) => ({ ...s, marked: { ...s.marked, [s.at]: on } }),
   go: (s, { index, count }, now) => (index < 0 || index >= count || index === s.at
     ? s
     : { ...s, spent: leaveQuestion(s, now), at: index, enteredAt: now, seen: { ...s.seen, [index]: true } }),
@@ -67,21 +55,18 @@ export function examReducer(session, action, now) {
 
 export const secondsLeft = (session, now) => Math.max(0, Math.ceil((session.endsAt - now) / 1000));
 
-// How a question stands: 'new', 'seen', 'answered', 'unsure' (answered, not sure) or 'later' (not sure and no answer yet)
+// How a question stands: 'new' (not visited), 'seen' (not answered), 'answered', 'marked' (for review, no answer) or 'both'
 export function stateOf(session, i) {
   const answered = session.picks[i] != null;
-  if (session.unsure[i]) return answered ? 'unsure' : 'later';
+  if (session.marked[i]) return answered ? 'both' : 'marked';
   if (answered) return 'answered';
   return session.seen[i] ? 'seen' : 'new';
 }
 
-export function countsOf(session, count) {
-  const all = Array.from({ length: count }, (_, i) => i);
-  return {
-    answered: all.filter((i) => session.picks[i] != null).length,
-    unsure: all.filter((i) => session.unsure[i]).length,
-    left: all.filter((i) => session.picks[i] == null).length,
-  };
+// The summary before the test is submitted. Every question is in exactly one of answered, left and unseen.
+export function countsOf(states) {
+  const count = (...which) => states.filter((s) => which.includes(s)).length;
+  return { answered: count('answered', 'both'), left: count('seen', 'marked'), marked: count('marked', 'both'), unseen: count('new') };
 }
 
 // A saved attempt is used only if it is whole and belongs to this test
@@ -89,16 +74,13 @@ export function readSession(text, paper) {
   try {
     const s = JSON.parse(text);
     const whole = s && s.paperId === paper.id && Number.isFinite(s.endsAt) && Number.isInteger(s.at) && s.at >= 0 && s.at < paper.questions.length
-      && [s.picks, s.unsure, s.ruledOut, s.spent, s.seen].every((part) => part && typeof part === 'object');
+      && [s.picks, s.marked, s.spent, s.seen].every((part) => part && typeof part === 'object');
     return whole ? s : null;
   } catch {
     return null;
   }
 }
 
-// "14 min" while there is plenty of time, "4:59" in the last five minutes
+// 00:14:32
 export const LAST_MINUTES = 300;
-export function timeText(seconds) {
-  if (seconds > LAST_MINUTES) return `${Math.ceil(seconds / 60)} min`;
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
+export const timeText = (seconds) => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((n) => String(n).padStart(2, '0')).join(':');

@@ -1,0 +1,66 @@
+/* ExamPalette.css: scoped to .al-pal-* (the question palette of a test). Colours and sizes come from styles/theme.css. */
+
+.al-pal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  min-height: 0;
+}
+
+.al-pal-list {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.al-pal-list h2 {
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.al-pal-grid {
+  --al-field-size: 40px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  gap: 6px 2px;
+  padding-top: 10px;
+}
+
+.al-pal-grid button {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 0;
+  border-radius: 16px;
+}
+
+.al-pal-grid [aria-current] {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--al-ink);
+}
+
+.al-pal > ul {
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.3;
+}
+
+.al-pal > ul li > b {
+  margin-left: auto;
+}
+
+.al-pal .al-pal-submit {
+  flex: none;
+  width: 100%;
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-pal .al-pal-submit:hover {
+  background: var(--al-leaf);
+}

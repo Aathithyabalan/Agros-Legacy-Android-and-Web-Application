@@ -46,9 +46,10 @@
 .al-field-shape {
   position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--al-field-size, 36px);
+  height: var(--al-field-size, 36px);
   transition: scale .25s cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -67,7 +68,7 @@
 }
 
 .al-field-shape b {
-  font-size: 14px;
+  font-size: calc(var(--al-field-size, 36px) * .4);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -88,16 +89,7 @@
 .al-field-new,
 .al-field-skipped {
   --al-field-fill: #fff;
-  --al-field-edge: #8ba398;
-}
-
-.al-field-seen {
-  --al-field-fill: var(--al-blue);
-  --al-field-edge: var(--al-navy);
-}
-
-.al-field-seen b {
-  padding-top: 8px;
+  --al-field-edge: #a9bdb3;
 }
 
 .al-field-answered,
@@ -107,14 +99,26 @@
   --al-field-ink: #fff;
 }
 
-.al-field-unsure {
-  --al-field-fill: var(--al-sun);
-  --al-field-edge: #9a6a00;
+.al-field-seen {
+  --al-field-fill: var(--al-peach);
+  --al-field-edge: var(--al-peach);
 }
 
-.al-field-later {
-  --al-field-fill: var(--al-peach);
-  --al-field-edge: var(--al-maroon);
+.al-field-marked,
+.al-field-both {
+  --al-field-fill: var(--al-blue);
+  --al-field-edge: var(--al-blue);
+}
+
+.al-field-shape .al-field-tick {
+  fill: var(--al-leaf);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.al-field-tick path {
+  fill: none;
+  stroke-width: 3;
 }
 
 .al-field-wrong {
@@ -124,6 +128,7 @@
 }
 
 .al-field-key {
+  --al-field-size: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
@@ -144,11 +149,6 @@
   color: var(--al-ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.al-field-key .al-field-shape {
-  width: 18px;
-  height: 18px;
 }
 
 .al-field-key .al-field-shape svg {

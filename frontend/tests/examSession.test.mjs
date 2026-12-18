@@ -11,32 +11,23 @@ const T = 1_000_000;
 const run = (actions, session = startSession(paper, T)) => actions.reduce((s, [action, after = 1000]) => examReducer(s, action, T + after), session);
 
 test('choosing, changing and clearing an answer', () => {
-  let s = run([[{ type: 'pick', option: 2 }]]);
-  assert.equal(s.picks[0], 2);
-  s = run([[{ type: 'pick', option: 1 }]], s);
+  let s = run([[{ type: 'pick', option: 2 }], [{ type: 'pick', option: 1 }]]);
   assert.equal(s.picks[0], 1);
-  s = run([[{ type: 'pick', option: 1 }]], s);
+  s = run([[{ type: 'clear' }]], s);
   assert.equal(s.picks[0], null);
   assert.equal(stateOf(s, 0), 'seen');
-});
-
-test('ruling out the chosen option clears it, and choosing a ruled out option puts it back', () => {
-  let s = run([[{ type: 'pick', option: 2 }], [{ type: 'ruleOut', option: 2 }]]);
-  assert.equal(s.picks[0], null);
-  assert.deepEqual(s.ruledOut[0], [2]);
-  s = run([[{ type: 'pick', option: 2 }]], s);
-  assert.equal(s.picks[0], 2);
-  assert.deepEqual(s.ruledOut[0], []);
 });
 
 test('the five states of a question, and the counts', () => {
   const s = run([
     [{ type: 'pick', option: 0 }], [{ type: 'go', index: 1, count }],
-    [{ type: 'pick', option: 0 }], [{ type: 'unsure' }], [{ type: 'go', index: 2, count }],
-    [{ type: 'unsure' }], [{ type: 'go', index: 3, count }],
+    [{ type: 'pick', option: 0 }], [{ type: 'mark', on: true }], [{ type: 'go', index: 2, count }],
+    [{ type: 'mark', on: true }], [{ type: 'go', index: 3, count }],
   ]);
-  assert.deepEqual([0, 1, 2, 3, 4].map((i) => stateOf(s, i)), ['answered', 'unsure', 'later', 'seen', 'new']);
-  assert.deepEqual(countsOf(s, count), { answered: 2, unsure: 2, left: count - 2 });
+  const states = paper.questions.map((_, i) => stateOf(s, i));
+  assert.deepEqual(states.slice(0, 5), ['answered', 'both', 'marked', 'seen', 'new']);
+  assert.deepEqual(countsOf(states), { answered: 2, left: 2, marked: 2, unseen: count - 4 });
+  assert.equal(stateOf(run([[{ type: 'go', index: 1, count }], [{ type: 'mark', on: false }]], s), 1), 'answered');
 });
 
 test('moving stays inside the test and counts the time on each question', () => {
@@ -60,30 +51,27 @@ test('a saved attempt is read back; a broken or foreign one is not', () => {
   for (const bad of [null, '', '{', '{}', 'null', JSON.stringify({ ...s, paperId: 'x' }), JSON.stringify({ ...s, at: 99 }), JSON.stringify({ ...s, picks: null })]) assert.equal(readSession(bad, paper), null);
 });
 
-test('the time is calm in minutes, then exact at the end', () => {
-  assert.equal(timeText(900), '15 min');
-  assert.equal(timeText(301), '6 min');
-  assert.equal(timeText(300), '5:00');
-  assert.equal(timeText(9), '0:09');
+test('the clock shows hours, minutes and seconds', () => {
+  assert.deepEqual([900, 9, 7325].map(timeText), ['00:15:00', '00:00:09', '02:02:05']);
 });
 
 const plain = { ...paper, questions: paper.questions.map((q) => ({ subject: q.subject, answer: 1 })) };
-test('marks, subjects and the worth of unsure answers', () => {
-  const s = { ...startSession(plain, T), picks: { 0: 1, 1: 2, 5: 1, 6: 2, 7: null }, unsure: { 1: true, 5: true, 6: true, 8: true }, finishedAt: T + 125_000 };
+test('marks, subjects and the worth of answers marked for review', () => {
+  const s = { ...startSession(plain, T), picks: { 0: 1, 1: 2, 5: 1, 6: 2, 7: null }, marked: { 1: true, 5: true, 6: true, 8: true }, finishedAt: T + 125_000 };
   const r = resultOf(plain, s);
   assert.deepEqual([r.right, r.wrong, r.skipped, r.marks, r.max, r.seconds], [2, 2, count - 4, 1.5, count, 125]);
-  assert.deepEqual(r.sure, { right: 1, wrong: 0, marks: 1 });
-  assert.deepEqual(r.unsure, { right: 1, wrong: 2, marks: 0.5 });
+  assert.deepEqual(r.direct, { right: 1, wrong: 0, marks: 1 });
+  assert.deepEqual(r.marked, { right: 1, wrong: 2, marks: 0.5 });
   assert.equal(r.subjects.reduce((n, x) => n + x.count, 0), count);
   assert.equal(r.subjects[0].marks, 0.75);
   assert.deepEqual([0, 1, 7].map((i) => outcomeOf(plain, s, i)), ['right', 'wrong', 'skipped']);
 });
 
-test('several answers: add, take away, rule out, and all must be right', () => {
+test('several answers: add, take away, and all must be right', () => {
   const pick = (option) => [{ type: 'pick', option, many: true }];
   let s = run([pick(3), pick(0)]);
   assert.deepEqual(s.picks[0], [0, 3]);
-  s = run([[{ type: 'ruleOut', option: 3 }]], s);
+  s = run([pick(3)], s);
   assert.deepEqual(s.picks[0], [0]);
   s = run([pick(0)], s);
   assert.equal(s.picks[0], null);
@@ -101,7 +89,7 @@ test('a typed number: digits and one point only, and an empty box is no answer',
   assert.ok(isRight({ type: 'number', answer: 2.5, within: 0.1 }, '2.45'));
 });
 
-test('advice about guessing', () => {
+test('advice about answers marked for review', () => {
   assert.match(guessAdvice({ right: 2, wrong: 0, marks: 2 }), /gained you 2 marks/);
   assert.match(guessAdvice({ right: 0, wrong: 4, marks: -1 }), /cost you 1 mark\./);
   assert.match(guessAdvice({ right: 0, wrong: 0, marks: 0 }), /did not mark/);

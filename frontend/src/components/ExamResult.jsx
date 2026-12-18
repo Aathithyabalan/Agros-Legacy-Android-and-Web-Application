@@ -11,8 +11,13 @@ const FILTERS = {
   all: { label: 'All', has: () => true },
   wrong: { label: 'Wrong', has: (x) => x.outcome === 'wrong' },
   skipped: { label: 'Not answered', has: (x) => x.outcome === 'skipped' },
-  unsure: { label: 'Not sure', has: (x) => x.unsure },
+  marked: { label: 'Marked for review', has: (x) => x.marked },
 };
+
+function directText({ right, wrong }) {
+  if (wrong) return 'Read the wrong ones again.';
+  return right ? 'You know these well.' : 'You did not answer any.';
+}
 
 const GuessCard = ({ tone, title, group, text }) => (
   <div className={`al-result-guess al-tone-${tone}`}>
@@ -32,10 +37,10 @@ function AnswerText({ question, value }) {
 }
 
 function Answer({ item, question, subject }) {
-  const { index, outcome, pick, unsure } = item;
+  const { index, outcome, pick, marked } = item;
   return (
     <li id={`al-result-q${index + 1}`} tabIndex={-1} className={`al-result-answer al-tone-${subject.tone}`}>
-      <p className="al-result-place"><b>{index + 1}</b>{subject.name}{unsure && <span>Not sure</span>}</p>
+      <p className="al-result-place"><b>{index + 1}</b>{subject.name}{marked && <span>Marked for review</span>}</p>
       <Passage passage={question.passage} />
       <h3>{question.text}</h3>
       <QuestionMaterial question={question} />
@@ -48,11 +53,11 @@ function Answer({ item, question, subject }) {
   );
 }
 
-// The result (al-result-*): marks, what guessing was worth, subjects, and every answer explained
+// The result (al-result-*): marks, what the answers marked for review were worth, subjects, and every answer explained
 export default function ExamResult({ paper, session, onAgain }) {
   const [filter, setFilter] = useState('all');
   const result = useMemo(() => resultOf(paper, session), [paper, session]);
-  const items = paper.questions.map((_, index) => ({ index, outcome: outcomeOf(paper, session, index), pick: session.picks[index], unsure: !!session.unsure[index] }));
+  const items = paper.questions.map((_, index) => ({ index, outcome: outcomeOf(paper, session, index), pick: session.picks[index], marked: !!session.marked[index] }));
   const states = items.map((x) => x.outcome);
 
   const show = (index) => {
@@ -75,14 +80,14 @@ export default function ExamResult({ paper, session, onAgain }) {
           <h1>You scored <em>{marksText(result.marks)}</em> of {result.max}</h1>
           <p>{result.right} right, {result.wrong} wrong, {result.skipped} not answered. You took {durationText(result.seconds)}.{session.away > 0 && ` You left the page ${session.away} ${session.away === 1 ? 'time' : 'times'}.`}</p>
         </div>
-        <div className="al-result-acts"><a className="al-btn" href="#al-result-answers">See the answers</a><button type="button" className="al-btn al-result-again" onClick={onAgain}><Icon name="arrow-counter-clockwise" />Write again</button></div>
+        <div className="al-result-acts"><a className="al-btn" href="#al-result-answers">See answers</a><button type="button" className="al-btn al-result-again" onClick={onAgain}><Icon name="arrow-counter-clockwise" />Try again</button></div>
       </div>
 
       <div className="al-result-field"><QuestionField paper={paper} states={states} onPick={show} label="Go to an answer" /><FieldKey states={states} show={['right', 'wrong', 'skipped']} /></div>
 
       <div className="al-result-cards">
-        <GuessCard tone="green" title="When you were sure" group={result.sure} text={result.sure.wrong ? 'Read the wrong ones again. You were sure, but they need more study.' : 'You know these well.'} />
-        <GuessCard tone="sun" title="When you were not sure" group={result.unsure} text={guessAdvice(result.unsure)} />
+        <GuessCard tone="green" title="Not marked for review" group={result.direct} text={directText(result.direct)} />
+        <GuessCard tone="sun" title="Marked for review" group={result.marked} text={guessAdvice(result.marked)} />
         <div className="al-result-subjects">
           <h3>Your subjects</h3>
           <dl>

@@ -1,21 +1,26 @@
 import React, { useEffect, useRef } from 'react';
 import './QuestionField.css';
 
+const LEAF = 'M5 5H24C34 5 39 12 39 22V39H20C10 39 5 32 5 22Z';
+const CIRCLE = 'M22 4a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z';
+
 // Every state has its own shape and its own colour, so that they can be told apart without seeing colours
 const SHAPES = {
-  new: { label: 'Not opened', d: 'M22 6a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z' }, // seed
-  seen: { label: 'No answer', d: 'M22 2C29 11 37 18 37 27a15 15 0 0 1-30 0C7 18 15 11 22 2Z' }, // water drop
-  answered: { label: 'Answered', d: 'M5 5H24C34 5 39 12 39 22V39H20C10 39 5 32 5 22Z' }, // leaf
-  unsure: { label: 'Not sure', d: 'M22 2l5.200 5.400 7.300-1.700 2.100 7.200 7.200 2.100-1.800 7.200 1.800 7.200-7.200 2.100-2.100 7.200-7.300-1.700L22 42.400l-5.200-5.400-7.300 1.700-2.100-7.200L.200 29.400 2 22.200.200 15l7.200-2.100 2.100-7.200 7.300 1.700Z' }, // sunflower
-  later: { label: 'Come back', d: 'M19.200 2.800a4 4 0 0 1 5.600 0L41.200 19.200a4 4 0 0 1 0 5.600L24.800 41.200a4 4 0 0 1-5.600 0L2.800 24.800a4 4 0 0 1 0-5.600Z' }, // diamond
-  right: { label: 'Right', d: 'M5 5H24C34 5 39 12 39 22V39H20C10 39 5 32 5 22Z' },
+  answered: { label: 'Answered', d: LEAF },
+  seen: { label: 'Not answered', d: 'M6 5H38V22C38 32 31 40 22 40S6 32 6 22Z' }, // flat top, round below
+  marked: { label: 'Marked for review', d: CIRCLE },
+  both: { label: 'Answered and marked for review', d: CIRCLE, tick: true },
+  new: { label: 'Not visited', d: 'M14 5H30a9 9 0 0 1 9 9V30a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9Z' },
+  right: { label: 'Right', d: LEAF },
   wrong: { label: 'Wrong', d: 'M14 5H30L39 14V30L30 39H14L5 30V14Z' }, // eight sides
-  skipped: { label: 'Not answered', d: 'M22 6a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z' },
+  skipped: { label: 'Not answered', d: CIRCLE },
 };
 
-const Shape = ({ state, children }) => (
+export const labelOf = (state) => SHAPES[state].label;
+
+export const Shape = ({ state, children }) => (
   <span className={`al-field-shape al-field-${state}`}>
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d={SHAPES[state].d} /></svg>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d={SHAPES[state].d} />{SHAPES[state].tick && <g className="al-field-tick"><circle cx="36" cy="35" r="9" /><path d="M32 35l3 3 5-6" /></g>}</svg>
     {children != null && <b>{children}</b>}
   </span>
 );
@@ -29,7 +34,7 @@ export function FieldKey({ states, show }) {
   );
 }
 
-export const RUNNING_SHAPES = ['answered', 'unsure', 'later', 'seen', 'new'];
+export const RUNNING_SHAPES = ['answered', 'seen', 'new', 'marked', 'both'];
 
 // All questions as a field (al-field-*): one bed for each subject, one shape for each question. Pressing one opens it.
 //   states   one state for each question
