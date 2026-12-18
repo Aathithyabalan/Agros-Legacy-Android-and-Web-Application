@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { examReducer, readSession, secondsLeft, startSession } from '../utils/examSession';
+import { examReducer, readSession, secondsLeft, sectionSeconds, startSession, totalSecondsLeft } from '../utils/examSession';
 
 const keyOf = (paper) => `al-exam-${paper.id}`;
 
@@ -47,5 +47,5 @@ export function useExamSession(paper, keep = true) {
   }, [paper]);
   const reset = useCallback(() => setSession(null), []);
 
-  return { session, running, left: running ? secondsLeft(session, now) : 0, act, start, reset };
+  return { session, running, left: running ? secondsLeft(session, now) : 0, total: running ? totalSecondsLeft(session, now) : 0, each: running ? sectionSeconds(session, now) : null, act, start, reset };
 }

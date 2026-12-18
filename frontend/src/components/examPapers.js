@@ -16,6 +16,9 @@
 //   formula     a formula on a line of its own
 // Fractions, roots, integrals, sums, matrices and chemical formulas can be used in every text: see utils/mathText.js.
 // tone is the subject's colour (al-tone-* in index.css).
+//
+// Time: minutes on the test is one time for all of it. When every subject has minutes too, each section has its own time, which
+// runs only while that section is open. The minutes of the test are then those of its sections together.
 
 const numbered = (texts) => texts.map((text, i) => ({ label: String(i + 1), text }));
 
@@ -241,4 +244,15 @@ const SAMPLE = {
   ],
 };
 
-export const EXAM_PAPERS = { [SAMPLE.id]: SAMPLE };
+// The same test, short, with a time for each section
+const SECTION_MINUTES = 10;
+const SECTIONS_SAMPLE = {
+  ...SAMPLE,
+  id: 'agriculture-sections',
+  title: 'Sample test with section times',
+  minutes: SECTION_MINUTES * SAMPLE.subjects.length,
+  subjects: SAMPLE.subjects.map((s) => ({ ...s, minutes: SECTION_MINUTES })),
+  questions: SAMPLE.subjects.flatMap(({ id }) => SAMPLE.questions.filter((q) => q.subject === id).slice(0, 5)),
+};
+
+export const EXAM_PAPERS = { [SAMPLE.id]: SAMPLE, [SECTIONS_SAMPLE.id]: SECTIONS_SAMPLE };

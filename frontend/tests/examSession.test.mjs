@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countsOf, examReducer, readSession, secondsLeft, startSession, stateOf, timeText } from '../src/utils/examSession.js';
+import { canOpen, countsOf, examReducer, nearestOpen, openSection, readSession, secondsLeft, sectionSeconds, startSession, stateOf, timeText, totalSecondsLeft } from '../src/utils/examSession.js';
 import { durationText, guessAdvice, isRight, outcomeOf, resultOf } from '../src/utils/examResult.js';
 import { mathParts } from '../src/utils/mathText.js';
 import { rankOf, sampleMarks } from '../src/utils/examRank.js';
@@ -144,4 +144,60 @@ test('every question is complete', () => {
   assert.equal(new Set(paper.questions.map((q) => q.text)).size, count);
   const order = paper.questions.map((q) => paper.subjects.findIndex((s) => s.id === q.subject));
   assert.deepEqual(order, [...order].sort((a, b) => a - b), 'questions of one subject stay together');
+});
+
+// A test of three sections with 2, 1 and 1 questions and 1, 2 and 1 minutes
+const timedPaper = {
+  id: 'timed', minutes: 4, marks: { right: 1, wrong: 0 },
+  subjects: [{ id: 'a', minutes: 1 }, { id: 'b', minutes: 2 }, { id: 'c', minutes: 1 }],
+  questions: ['a', 'a', 'b', 'c'].map((subject) => ({ subject, answer: 1 })),
+};
+const runTimed = (actions, session = startSession(timedPaper, T)) => run(actions, session);
+const go = (index) => ({ type: 'go', index });
+const tick = { type: 'tick' };
+const MIN = 60_000;
+
+test('section times: the student moves freely, and only the clock of the open section runs', () => {
+  let s = runTimed([[go(2), 20_000], [go(3), 50_000]]);
+  assert.equal(s.at, 3);
+  assert.deepEqual(sectionSeconds(s, T + 60_000), [40, 90, 50]);
+  assert.equal(totalSecondsLeft(s, T + 60_000), 180);
+  s = runTimed([[go(0), 60_000], [go(1), 65_000]], s);
+  assert.deepEqual([s.at, secondsLeft(s, T + 70_000)], [1, 30]);
+  assert.deepEqual(readSession(JSON.stringify(s), timedPaper), s);
+});
+
+test('section times: a section without time closes, and the next one opens', () => {
+  const s = runTimed([[{ type: 'pick', option: 1 }], [tick, MIN]]);
+  assert.deepEqual([s.at, s.picks[0], s.spent[0], sectionSeconds(s, T + MIN)], [2, 1, MIN, [0, 120, 60]]);
+  assert.equal(runTimed([[go(0), MIN + 1000]], s).at, 2);
+  assert.deepEqual([canOpen(s, 1), canOpen(s, 3), nearestOpen(s, -1), nearestOpen(s, 1)], [false, true, -1, 3]);
+});
+
+test('section times: after the last section the test goes back to one that still has time', () => {
+  let s = runTimed([[go(3), 10_000], [tick, 10_000 + MIN]]);
+  assert.deepEqual([s.at, s.finishedAt, secondsLeft(s, T + 10_000 + MIN)], [0, null, 50]);
+  s = runTimed([[tick, 60 * MIN]], s);
+  assert.equal(s.finishedAt, T + 4 * MIN);
+  assert.equal(Object.values(s.spent).reduce((a, b) => a + b, 0), 4 * MIN);
+});
+
+test('section times: a late answer does not land in the next section, but a tab switch is counted', () => {
+  const s = runTimed([[{ type: 'pick', option: 3 }, MIN + 10]]);
+  assert.deepEqual([s.at, s.picks], [2, {}]);
+  assert.equal(runTimed([[{ type: 'away' }, MIN + 10]]).away, 1);
+});
+
+test('section times: a saved attempt must have the sections of its test', () => {
+  const s = startSession(timedPaper, T);
+  const { sections, ...without } = s;
+  for (const bad of [without, { ...s, sections: sections.slice(1) }, { ...s, sections: null }, { ...s, since: null }]) assert.equal(readSession(JSON.stringify(bad), timedPaper), null);
+  assert.equal(openSection(startSession(paper, T)), null);
+  assert.deepEqual([nearestOpen(startSession(paper, T), -1), nearestOpen(startSession(paper, T), 1)], [-1, 1]);
+});
+
+test('the minutes of a test with section times are those of its sections', () => {
+  const sample = EXAM_PAPERS['agriculture-sections'];
+  assert.equal(sample.minutes, sample.subjects.reduce((n, x) => n + x.minutes, 0));
+  assert.ok(sample.subjects.every((x) => sample.questions.filter((q) => q.subject === x.id).length === 5));
 });
