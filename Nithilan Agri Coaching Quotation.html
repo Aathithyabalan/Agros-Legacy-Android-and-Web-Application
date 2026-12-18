@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formal Project Quotation & Detailed Project Report (DPR) – Nithilan Agri Coaching Platform</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      /* Botanical & Forest Emerald Agriculture Palette */
+      --ag-dk: #022c22;
+      --ag-dk2: #064e3b;
+      --ag-dk3: #065f46;
+      --ag-main: #059669;
+      --ag-accent: #10b981;
+      --ag-light: #ecfdf5;
+      --ag-bdr: #a7f3d0;
+      --ag-txt: #064e3b;
+      
+      /* Neutral Base Palette */
+      --d1: #0f172a;
+      --d2: #1e293b;
+      --d3: #334155;
+      --d4: #475569;
+      --d5: #64748b;
+      --txt: #0f172a;
+      --txt2: #1e293b;
+      --txt3: #334155;
+      --txtm: #475569;
+      --bdr: #e2e8f0;
+      --bglt: #f8fafc;
+      --bgwh: #ffffff;
+      --red: #dc2626;
+      --amb: #b45309;
+      --grnbg: #f0fdf4;
+      --grnbdr: #86efac;
+      --grndk: #14532d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 4px; /* Strict 4px border-radius standard */
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 13.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 36px auto;
+      background: #ffffff;
+      box-shadow: 0 8px 40px rgba(6, 78, 59, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* ── HEADER ── */
+    .hdr {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #022c22 100%);
+      padding: 38px 52px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #10b981;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .hdr::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+      border-radius: 4px;
+    }
+
+    .hdr::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 220px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.15) 0%, transparent 70%);
+      border-radius: 4px;
+    }
+
+    .hdr-brand h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .hdr-brand .role {
+      font-size: 12.5px;
+      color: #a7f3d0;
+      margin-top: 4px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .hdr-brand .cblock {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.85;
+    }
+
+    .hdr-brand .cblock strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hdr-meta {
+      text-align: right;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hdr-meta .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+
+    .hdr-meta .val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .hdr-meta .ref-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── BADGE BAR ── */
+    .badge {
+      background: #022c22;
+      color: #a7f3d0;
+      padding: 10px 52px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #064e3b;
+    }
+
+    /* ── PARTIES ── */
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .party {
+      padding: 22px 52px;
+      background: #ffffff;
+    }
+
+    .party:first-child {
+      border-right: 1px solid var(--bdr);
+      background: #f8fafc;
+    }
+
+    .party .plbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--txtm);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .party h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--d1);
+      margin-bottom: 4px;
+    }
+
+    .party p {
+      font-size: 12px;
+      color: var(--txt2);
+      line-height: 1.8;
+    }
+
+    .hl-green {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    /* ── PROJECT SUMMARY ── */
+    .psumm {
+      padding: 26px 52px 24px;
+      background: #f0fdf4;
+      border-bottom: 1px solid #d1fae5;
+      border-left: 4px solid #059669;
+      margin: 0;
+    }
+
+    .psumm h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #064e3b;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .psumm p {
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.85;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .tag.ag {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ── TECH TABLE ── */
+    .tech-wrap {
+      background: #ffffff;
+      padding: 24px 52px;
+      border-bottom: 1px solid var(--bdr);
+    }
+
+    .tt {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .tt th {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+    }
+
+    .tt td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      font-size: 12px;
+    }
+
+    .tt tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tt tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tt tr:hover td {
+      background: #ecfdf5;
+    }
+
+    .tbadge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    /* ── METRICS BAR ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-bottom: 1px solid var(--bdr);
+      background: #ffffff;
+    }
+
+    .metric {
+      padding: 16px 14px;
+      text-align: center;
+      border-right: 1px solid var(--bdr);
+    }
+
+    .metric:last-child {
+      border-right: none;
+    }
+
+    .metric .mv {
+      font-size: 16px;
+      font-weight: 900;
+      color: #064e3b;
+      letter-spacing: -0.3px;
+    }
+
+    .metric .mv.mkt {
+      color: #b45309;
+      text-decoration: line-through;
+    }
+
+    .metric .mv.sav {
+      color: #059669;
+    }
+
+    .metric .ml {
+      font-size: 10px;
+      color: var(--txtm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .stitle {
+      padding: 22px 52px 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #022c22;
+      border-bottom: 2px solid #059669;
+      font-weight: 900;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px; /* Generous breathing room below horizontal line */
+    }
+
+    /* ── MARKET COMPARISON HERO BANNER ── */
+    .mkt-banner {
+      margin: 24px 52px 18px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 4px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .mkt-item {
+      padding: 12px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mkt-item.highlight {
+      background: #064e3b;
+      border-color: #064e3b;
+      color: #ffffff;
+    }
+
+    .mkt-item.savings {
+      background: #022c22;
+      border-color: #022c22;
+      color: #a7f3d0;
+    }
+
+    .mkt-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mkt-item.highlight .mkt-label {
+      color: #a7f3d0;
+    }
+
+    .mkt-item.savings .mkt-label {
+      color: #34d399;
+    }
+
+    .mkt-price {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .mkt-item.regular .mkt-price {
+      color: #b45309;
+      text-decoration: line-through;
+    }
+
+    .mkt-item.highlight .mkt-price {
+      color: #ffffff;
+    }
+
+    .mkt-item.savings .mkt-price {
+      color: #10b981;
+    }
+
+    .mkt-desc {
+      font-size: 11px;
+      margin-top: 4px;
+      line-height: 1.4;
+      color: #475569;
+    }
+
+    .mkt-item.highlight .mkt-desc {
+      color: #e2e8f0;
+    }
+
+    .mkt-item.savings .mkt-desc {
+      color: #a7f3d0;
+    }
+
+    /* ── MARKET BENCHMARK TABLE ── */
+    .mkt-table-wrap {
+      padding: 0 52px 24px;
+      background: #ffffff;
+    }
+
+    .mkt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .mkt-table th {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .mkt-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    .mkt-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .mkt-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 900;
+      background: #f0fdf4;
+      font-size: 13px;
+    }
+
+    .mkt-table td.col-mkt {
+      color: #b45309;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .mkt-table td.col-our {
+      color: #064e3b;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .mkt-table td.col-sav {
+      color: #059669;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* ── SCOPE TABLE ── */
+    .twrap {
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .sc {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0;
+      font-size: 12.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sc th {
+      background: #022c22;
+      color: #ffffff;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .sc th:last-child {
+      text-align: right;
+    }
+
+    .sc td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    .sc tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sc tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .sc td:first-child {
+      font-weight: 900;
+      color: #059669;
+      font-size: 12px;
+      width: 38px;
+    }
+
+    .sc td:last-child {
+      font-weight: 900;
+      color: #064e3b;
+      font-size: 13.5px;
+      text-align: right;
+      white-space: nowrap;
+      width: 90px;
+    }
+
+    .iname {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .idesc {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.75;
+    }
+
+    .sub-card {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-top: 8px;
+      line-height: 1.75;
+    }
+
+    .sub-card strong {
+      color: #064e3b;
+    }
+
+    /* ── TOTALS ── */
+    .totals {
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .trow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      background: #ffffff;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .trow.sub {
+      background: #f8fafc;
+      font-size: 12.5px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .trow.grd {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 900;
+      border: none;
+      padding: 16px 20px;
+      margin-top: 8px;
+    }
+
+    .trow.grd .tv {
+      font-size: 20px;
+      color: #a7f3d0;
+    }
+
+    .trow.host {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #064e3b;
+      margin-top: 8px;
+    }
+
+    .trow.host .tv {
+      color: #064e3b;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    /* ── NOTICE BOX ── */
+    .notice-box {
+      margin: 0 52px 28px;
+      padding: 18px 22px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 4px;
+    }
+
+    .notice-box h4 {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #064e3b;
+      margin-bottom: 6px;
+    }
+
+    .notice-box p {
+      font-size: 12px;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+
+    /* ── USER WORKFLOWS (TABLE FLOWS) ── */
+    .wsec {
+      padding: 0 52px 30px;
+      background: #ffffff;
+    }
+
+    .wtitle {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #064e3b;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wtitle:first-child {
+      margin-top: 0;
+    }
+
+    .wbadge {
+      background: #059669;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .flow-tbl {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .flow-tbl td {
+      padding: 3px 0;
+      vertical-align: middle;
+    }
+
+    .fbox {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #059669;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .fbox.act {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .fbox.sys {
+      background: #064e3b;
+      border-color: #064e3b;
+      color: #ffffff;
+    }
+
+    .fbox.ok {
+      background: #022c22;
+      border-color: #022c22;
+      color: #a7f3d0;
+    }
+
+    .farr {
+      color: #059669;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .farr.dn {
+      color: #064e3b;
+    }
+
+    /* ── STEP TABLE ── */
+    .jtbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .jtbl th {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .jtbl td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .jtbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    .jtbl tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .jtbl td.ph {
+      font-weight: 800;
+      color: #065f46;
+      font-size: 11px;
+      width: 90px;
+    }
+
+    .jtbl td .sn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .jtbl td.ua {
+      font-weight: 700;
+      color: #0f172a;
+      width: 220px;
+    }
+
+    .jtbl td.sr {
+      color: #334155;
+    }
+
+    /* ── ARCHITECTURE & SECURITY CARDS ── */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .arch-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 18px;
+      border-top: 3px solid #059669;
+    }
+
+    .arch-card h3 {
+      font-size: 13px;
+      font-weight: 900;
+      color: #064e3b;
+      margin-bottom: 8px;
+    }
+
+    .arch-card p, .arch-card ul {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.75;
+    }
+
+    .arch-card ul {
+      margin-left: 16px;
+      margin-top: 6px;
+    }
+
+    .arch-card li {
+      margin-bottom: 4px;
+    }
+
+    /* ── DELIVERABLES CHECKLIST ── */
+    .deliv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .ditem {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #059669;
+    }
+
+    .ditem::before {
+      content: "✓";
+      color: #059669;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ── MILESTONE SCHEDULE ── */
+    .milestones {
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .m-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .m-table th {
+      background: #022c22;
+      color: #ffffff;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .m-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+    }
+
+    .m-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* ── TERMS SECTION ── */
+    .terms {
+      padding: 0 52px 28px;
+      background: #ffffff;
+    }
+
+    .term-item {
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.75;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #059669;
+      border-radius: 4px;
+    }
+
+    .term-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-item strong {
+      color: #064e3b;
+    }
+
+    /* ── QCARD (DETAILED TECHNICAL DEEP DIVES) ── */
+    .qasec {
+      padding: 0 52px 36px;
+      background: #ffffff;
+    }
+
+    .qcard {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      margin-top: 18px;
+      overflow: hidden;
+      border-left: 4px solid #059669;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
+    }
+
+    .qcard:first-child {
+      margin-top: 0;
+    }
+
+    .qhead {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid #065f46;
+    }
+
+    .qtag {
+      background: #059669;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .qquery {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.55;
+    }
+
+    .qbody {
+      padding: 18px 22px;
+      background: #f8fafc;
+    }
+
+    .qans {
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.8;
+    }
+
+    .qsubhead {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #065f46;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qlist {
+      margin: 6px 0 0 16px;
+    }
+
+    .qlist li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .qlist li strong {
+      color: #0f172a;
+    }
+
+    /* ── FOOTER ── */
+    .ftr {
+      background: #022c22;
+      color: #a7f3d0;
+      padding: 24px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .ftr strong {
+      color: #ffffff;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; border: none; max-width: 100%; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <h1>Aathithyabalan J</h1>
+      <div class="role">Technical Architect &amp; Full-Stack Engineer</div>
+      <div class="cblock">
+        Kalugumalai, Kovilpatti, Tamil Nadu &bull; aathithya014@gmail.com<br>
+        Formal Project Proposal &bull; Prepared for: <strong>Nithilan Agri Coaching (Pondicherry)</strong>
+      </div>
+    </div>
+    <div class="hdr-meta">
+      <div class="lbl">Date of Issue</div>
+      <div class="val">17 November 2026</div>
+      <div class="ref-tag">QT-2026-NAGC-001</div>
+    </div>
+  </header>
+
+  <!-- BADGE BAR -->
+  <div class="badge">
+    <span>Formal Project Quotation &amp; Detailed Project Report (DPR)</span>
+    <span>Dedicated Single-Tenancy Agricultural Exam PWA &bull; Pondicherry District</span>
+  </div>
+
+  <!-- PARTIES -->
+  <div class="parties">
+    <div class="party">
+      <div class="plbl">Prepared By (Developer &amp; Technical Architect)</div>
+      <h3>Aathithyabalan J</h3>
+      <p>
+        Freelance Full-Stack Engineer &amp; System Architect<br>
+        Kalugumalai, Kovilpatti, Tamil Nadu<br>
+        Email: <span class="hl-green">aathithya014@gmail.com</span>
+      </p>
+    </div>
+    <div class="party">
+      <div class="plbl">Prepared For (Client Organization)</div>
+      <h3>Nithilan Agri Coaching</h3>
+      <p>
+        Agricultural Competitive Exams &amp; E-Learning Platform<br>
+        Pondicherry (Puducherry), India
+      </p>
+    </div>
+  </div>
+
+  <!-- PROJECT SUMMARY -->
+  <div class="psumm">
+    <h2>Nithilan Agri Coaching Platform – Formal Technical Proposal &amp; DPR</h2>
+    <p>
+      A clean, modern, production-grade Progressive Web App (PWA) customized specifically for <strong>Nithilan Agri Coaching</strong> in an earthy, professional <strong>Lush Emerald & Botanical Green theme</strong>. Engineered as a dedicated single-tenancy platform with zero client-side trust, this base-level system delivers seamless student onboarding (Google OAuth + Email OTP + WhatsApp OTP verification), a high-conversion landing page, direct Razorpay course checkout, and an authoritative online exam engine equipped with daily bulk question imports (with pre-upload live preview). Features an AI student help chatbot, a full admin live chat inbox where the admin can reply to any student's chat in real time, and a zero-pressure performance dashboard displaying <strong>instant scores, solution reviews, streaks, and personal progress analytics (deliberately excluding public All-India Rankings)</strong>. Backed by 6 months of comprehensive warranty support, full security coverage, and production cloud deployment.
+    </p>
+    <div class="tags">
+      <span class="tag ag">Agricultural Green Theme</span>
+      <span class="tag">Dedicated Single-Tenancy</span>
+      <span class="tag">PWA Installable</span>
+      <span class="tag">Razorpay Gateway</span>
+      <span class="tag">Exam Proctoring Engine</span>
+      <span class="tag">Daily Bulk XLSX Upload</span>
+      <span class="tag">Live Pre-Import Preview</span>
+      <span class="tag">AI Chatbot</span>
+      <span class="tag">Admin Live Chat Inbox (Reply to Any Student)</span>
+      <span class="tag">WhatsApp OTP Verification</span>
+      <span class="tag">Streaks & Progress Tracking</span>
+      <span class="tag">Zero Public Rankings (Personal Focus)</span>
+      <span class="tag">6 Months Bug Support</span>
+      <span class="tag">Full SEO Suite</span>
+    </div>
+  </div>
+
+  <!-- TECH STACK TABLE -->
+  <div class="tech-wrap">
+    <table class="tt">
+      <thead>
+        <tr>
+          <th style="width: 18%;">Layer</th>
+          <th style="width: 32%;">Technology Stack</th>
+          <th style="width: 50%;">System Purpose & Architectural Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend</strong></td>
+          <td><span class="tbadge">React 18</span> <span class="tbadge">Vite</span> <span class="tbadge">TailwindCSS</span> <span class="tbadge">KaTeX</span></td>
+          <td>Clean botanical green UI; PWA installable shell; zero-CLS layouts; LaTeX botanical/chemistry formula rendering.</td>
+        </tr>
+        <tr>
+          <td><strong>Backend API</strong></td>
+          <td><span class="tbadge">Node.js 20+</span> <span class="tbadge">Express</span></td>
+          <td>RESTful microservices, exam state machine, proctoring locks, webhooks, rate limiters, authoritative clock.</td>
+        </tr>
+        <tr>
+          <td><strong>Database</strong></td>
+          <td><span class="tbadge">MySQL 8.0</span></td>
+          <td>Persistent relational storage: user accounts, course catalogue, question bank, student attempt records, streaks.</td>
+        </tr>
+        <tr>
+          <td><strong>Session & Cache</strong></td>
+          <td><span class="tbadge">Redis 7+</span></td>
+          <td>Single-device active session locks, token rotation tracking, sliding-window rate limiters, live chat presence.</td>
+        </tr>
+        <tr>
+          <td><strong>Auth & Security</strong></td>
+          <td><span class="tbadge">Google OAuth</span> <span class="tbadge">AWS SES</span> <span class="tbadge">WhatsApp Cloud API</span> <span class="tbadge">AES-256</span></td>
+          <td>Google 1-tap sign-in, 6-digit email OTP, WhatsApp OTP phone verification, AES-256-GCM data encryption at rest for student emails and phone numbers.</td>
+        </tr>
+        <tr>
+          <td><strong>Payments</strong></td>
+          <td><span class="tbadge">Razorpay</span></td>
+          <td>Zero-trust 7-step payment verification for test series and agricultural study courses; automated receipt generation.</td>
+        </tr>
+        <tr>
+          <td><strong>Live Chat & AI</strong></td>
+          <td><span class="tbadge">WebSocket / Socket.IO</span> <span class="tbadge">AI Bot</span></td>
+          <td>Real-time admin inbox: admin sees every student conversation and replies to any user live, with unread counters, typing indicators and chat history + automated 24/7 student guidance AI chatbot.</td>
+        </tr>
+        <tr>
+          <td><strong>Cloud Storage</strong></td>
+          <td><span class="tbadge">AWS S3 / S3-Compatible</span></td>
+          <td>Private bucket storage for agricultural study PDFs, notes, diagrams, and payment receipts with expiring pre-signed URL protection.</td>
+        </tr>
+        <tr>
+          <td><strong>Hosting & Cloud</strong></td>
+          <td><span class="tbadge">Single-Tenancy VPS</span> <span class="tbadge">NGINX</span> <span class="tbadge">SSL</span></td>
+          <td>Dedicated cloud server hosting (~$36/mo billed to client); NGINX reverse proxy, automated SSL certificates.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- METRICS BAR WITH MARKET RATE HIGHLIGHT -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="mv">₹ 90,000</div>
+      <div class="ml">Platform Development</div>
+    </div>
+    <div class="metric">
+      <div class="mv">₹ 7,000</div>
+      <div class="ml">DevOps & Cloud Setup</div>
+    </div>
+    <div class="metric">
+      <div class="mv">₹ 97,000</div>
+      <div class="ml">Our Fixed Quoted Price</div>
+    </div>
+    <div class="metric">
+      <div class="mv mkt">₹ 1.7L – 1.9L</div>
+      <div class="ml">Industry Agency Rate</div>
+    </div>
+    <div class="metric">
+      <div class="mv sav">47% Savings</div>
+      <div class="ml">Client Cost Advantage</div>
+    </div>
+    <div class="metric">
+      <div class="mv">6 Months</div>
+      <div class="ml">Free Internal Bug Fixes</div>
+    </div>
+  </div>
+
+  <!-- COMMERCIAL VALUATION HERO BANNER -->
+  <div class="mkt-banner">
+    <div class="mkt-item regular">
+      <div class="mkt-label">Industry Market Benchmark</div>
+      <div class="mkt-price">₹ 1,70,000 – ₹ 1,90,000</div>
+      <div class="mkt-desc">Standard EdTech agency rate for equivalent custom proctored PWA, bulk upload, AI bot, admin live chat & WhatsApp OTP</div>
+    </div>
+    <div class="mkt-item highlight">
+      <div class="mkt-label">Our Direct Architectural Rate</div>
+      <div class="mkt-price">₹ 97,000</div>
+      <div class="mkt-desc">₹ 90,000 Full Platform Dev + ₹ 7,000 Production Cloud DevOps (100% turnkey, all features included)</div>
+    </div>
+    <div class="mkt-item savings">
+      <div class="mkt-label">Direct Client Savings</div>
+      <div class="mkt-price">₹ 85,000</div>
+      <div class="mkt-desc">Direct-to-engineer pricing with zero middleman markups and complete 100% IP code transfer</div>
+    </div>
+  </div>
+
+  <!-- DETAILED MARKET BENCHMARK BREAKDOWN TABLE -->
+  <div class="stitle">
+    <span>Commercial Valuation: Industry Market Benchmark vs. Our Quoted Price</span>
+    <span style="color: #059669; font-size: 10px;">Transparent Cost Comparison</span>
+  </div>
+
+  <div class="mkt-table-wrap">
+    <table class="mkt-table">
+      <thead>
+        <tr>
+          <th style="width: 50%;">Module / System Capability</th>
+          <th style="width: 18%; text-align: right;">Agency Market Rate</th>
+          <th style="width: 16%; text-align: right;">Our Quoted Price</th>
+          <th style="width: 16%; text-align: right;">Client Savings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01. Architecture Discovery, ERDs & Custom Botanical Green UI Styleguide</strong></td>
+          <td class="col-mkt">₹ 15,000</td>
+          <td class="col-our">₹ 8,000</td>
+          <td class="col-sav">₹ 7,000 (47%)</td>
+        </tr>
+        <tr>
+          <td><strong>02. Dynamic Landing Page (100% CMS Manageable) & Habit Streak Student Portal</strong></td>
+          <td class="col-mkt">₹ 20,000</td>
+          <td class="col-our">₹ 12,000</td>
+          <td class="col-sav">₹ 8,000 (40%)</td>
+        </tr>
+        <tr>
+          <td><strong>03. Zero-Trust Passwordless Auth (Google OAuth + Email OTP + WhatsApp OTP Verification) & Single-Device Lock</strong></td>
+          <td class="col-mkt">₹ 20,000</td>
+          <td class="col-our">₹ 12,000</td>
+          <td class="col-sav">₹ 8,000 (40%)</td>
+        </tr>
+        <tr>
+          <td><strong>04. Razorpay Server-Authoritative 7-Step Anti-Fraud Payment Gateway & Webhooks</strong></td>
+          <td class="col-mkt">₹ 12,000</td>
+          <td class="col-our">₹ 7,000</td>
+          <td class="col-sav">₹ 5,000 (42%)</td>
+        </tr>
+        <tr>
+          <td><strong>05. Admin Master Console & Daily XLSX Bulk Question Upload with Live KaTeX Preview</strong></td>
+          <td class="col-mkt">₹ 36,000</td>
+          <td class="col-our">₹ 22,000</td>
+          <td class="col-sav">₹ 14,000 (39%)</td>
+        </tr>
+        <tr>
+          <td><strong>06. Online Exam Engine with 8 Auto-Submission Scenarios & Anti-Cheat Proctoring</strong></td>
+          <td class="col-mkt">₹ 24,000</td>
+          <td class="col-our">₹ 13,000</td>
+          <td class="col-sav">₹ 11,000 (46%)</td>
+        </tr>
+        <tr>
+          <td><strong>07. Results Engine, Step-by-Step Answer Analysis & Daily Practice Streaks (No AIR)</strong></td>
+          <td class="col-mkt">₹ 11,000</td>
+          <td class="col-our">₹ 4,000</td>
+          <td class="col-sav">₹ 7,000 (64%)</td>
+        </tr>
+        <tr>
+          <td><strong>08. 24/7 AI Student Guidance Chatbot & Admin Live Chat Inbox (Reply to Any Student)</strong></td>
+          <td class="col-mkt">₹ 22,000</td>
+          <td class="col-our">₹ 10,000</td>
+          <td class="col-sav">₹ 12,000 (55%)</td>
+        </tr>
+        <tr>
+          <td><strong>09. Pre-Deployment Automated QA Testing, SonarQube Security Audit & Full SEO Suite</strong></td>
+          <td class="col-mkt">₹ 7,000</td>
+          <td class="col-our">₹ 2,000</td>
+          <td class="col-sav">₹ 5,000 (71%)</td>
+        </tr>
+        <tr>
+          <td><strong>10. Dedicated Production Cloud VPS Setup, DevOps, NGINX Reverse Proxy & SSL</strong></td>
+          <td class="col-mkt">₹ 15,000</td>
+          <td class="col-our">₹ 7,000</td>
+          <td class="col-sav">₹ 8,000 (53%)</td>
+        </tr>
+        <tr>
+          <td><strong>Total Project Valuation (Full Turnkey Delivery)</strong></td>
+          <td class="col-mkt" style="font-size: 14px;">₹ 1,82,000<br><span style="font-size: 10px; font-weight: normal; color: #78350f;">(Bracket: ₹1.7L – 1.9L)</span></td>
+          <td class="col-our" style="font-size: 15px; color: #064e3b;">₹ 97,000<br><span style="font-size: 10px; font-weight: normal; color: #047857;">(₹90k Dev + ₹7k DevOps)</span></td>
+          <td class="col-sav" style="font-size: 14px; color: #059669;">₹ 85,000<br><span style="font-size: 10px; font-weight: normal; color: #065f46;">(46.7% Savings)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCOPE OF WORK HEADER -->
+  <div class="stitle">
+    <span>Detailed Scope of Work & Component-Level Cost Breakdown</span>
+    <span style="color: #059669; font-size: 10px;">Base-Level Agri Coaching Specification</span>
+  </div>
+
+  <!-- DETAILED SCOPE TABLE -->
+  <div class="twrap">
+    <table class="sc">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Module / Deliverable</th>
+          <th>Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>
+            <span class="iname">Initial Requirements Discovery, System Architecture & Agri Theme Design</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Agricultural Exam Workflow Alignment</strong> – In-depth requirements discovery for TNPSC Agricultural Officer (AO/HO/AAO), ICAR JRF/SRF/NET, IBPS Agriculture Field Officer (AFO), and NABARD test series structures.
+              </div>
+              <div class="sub-card">
+                <strong>2. Decoupled 3-Layer System Design</strong> – End-to-end relational database ERDs in MySQL 8.0, clean REST API boundaries, Redis caching layers, and high-performance React PWA frontend structure.
+              </div>
+              <div class="sub-card">
+                <strong>3. Botanical Emerald UI Styleguide</strong> – Professional, clean agricultural theme with earth green accents (`#022c22` to `#10b981`), high readability typography, and strict 4px component border radius standards.
+              </div>
+            </div>
+          </td>
+          <td>₹ 8,000</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>
+            <span class="iname">Dynamic Agriculture Landing Page & Student Portal Suite</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Dynamic Marketing Landing Page (100% Admin Manageable)</strong> – Editable hero banner, featured agricultural test series cards, course syllabus highlights, agricultural exam calendar, student testimonials, FAQ accordion, and installable PWA prompts.
+              </div>
+              <div class="sub-card">
+                <strong>2. Dedicated Student Study Portal</strong> – Personalized student dashboard displaying active enrolled courses, upcoming scheduled mock exams, recent test attempts, and daily motivational tips.
+              </div>
+              <div class="sub-card">
+                <strong>3. Habit Streaks & Calendar Heatmap</strong> – Gamified daily practice streak counter and interactive attendance calendar tracking days of continuous test practice, promoting study consistency without toxic peer competition.
+              </div>
+            </div>
+          </td>
+          <td>₹ 12,000</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>
+            <span class="iname">Zero-Trust Authentication, Google OAuth, WhatsApp OTP & Security Infrastructure</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Passwordless Student Sign-In</strong> – Google OAuth 2.0 one-tap sign-in + AWS SES 6-digit email OTP login (no passwords for students to remember or compromise).
+              </div>
+              <div class="sub-card">
+                <strong>1a. WhatsApp OTP Verification</strong> – Students verify their mobile number with a 6-digit one-time code delivered on WhatsApp (Meta WhatsApp Business Cloud API, pre-approved authentication template). Includes 5-minute OTP expiry, resend cooldown, Redis sliding-window rate limiting against brute-force and OTP-spam abuse, phone number stored AES-256-GCM encrypted, and automatic email-OTP fallback if WhatsApp delivery fails.
+              </div>
+              <div class="sub-card">
+                <strong>2. 3-Tier Granular RBAC Permissions</strong> – Strict role enforcement separating Students, Invited Sub-Admins (with scoped view/edit flags), and Super Admin console privileges.
+              </div>
+              <div class="sub-card">
+                <strong>3. Single-Device Session Enforcement & PII Encryption</strong> – Redis-backed active session token validation that automatically logs out stale or secondary devices; AES-256-GCM data encryption at rest for student emails and phone numbers; HMAC-SHA256 blind indexing for O(1) searches.
+              </div>
+            </div>
+          </td>
+          <td>₹ 12,000</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>
+            <span class="iname">Razorpay Payment Gateway & Checkout Suite</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Server-Authoritative 7-Step Anti-Fraud Checkout</strong> – Browser never dictates price; backend validates pricing, generates Razorpay order IDs, and verifies webhooks via HMAC-SHA256 signatures before provisioning course access.
+              </div>
+              <div class="sub-card">
+                <strong>2. Multi-Payment Options</strong> – Supports UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, and Digital Wallets.
+              </div>
+              <div class="sub-card">
+                <strong>3. Automated Invoicing & Enrollment</strong> – Instant database access provisioning upon payment capture; automated PDF tax receipt generation with transaction reference IDs.
+              </div>
+            </div>
+          </td>
+          <td>₹ 7,000</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>
+            <span class="iname">Admin Master Console, Course Configuration & Daily Bulk Question Import</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Test Series & Course Publishing Wizards</strong> – Create agricultural exam courses, configure positive/negative marks (e.g. +1 / -0.25), set exam durations, question counts, and scheduled unlock dates.
+              </div>
+              <div class="sub-card">
+                <strong>2. Daily Question Bulk XLSX/CSV Import Engine</strong> – High-speed spreadsheet upload for daily test uploads; handles English & bilingual questions, options A to D, correct answer keys, and explanations.
+              </div>
+              <div class="sub-card">
+                <strong>3. Interactive Pre-Upload Live Preview Console</strong> – Validates spreadsheet syntax in real time; renders mathematical, chemical, and botanical formulas via KaTeX in a staging table before committing to the live database.
+              </div>
+              <div class="sub-card">
+                <strong>4. Hierarchical Course Folder &amp; S3 PDF Management</strong> – Admin can create nested subject/chapter folder trees (e.g. <em>Agronomy &rarr; Unit 1 &rarr; Kharif Crops.pdf</em>); drag-and-drop PDF uploading directly to AWS S3; private bucket isolation preventing direct URL scraping.
+              </div>
+              <div class="sub-card">
+                <strong>5. Rich Question Editor</strong> – Manual question creator and modifier with botanical image attachments, KaTeX formula tools, and instant preview.
+              </div>
+            </div>
+          </td>
+          <td>₹ 22,000</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>
+            <span class="iname">Online Examination Engine & Anti-Cheat Proctoring Suite</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Server-Authoritative Countdown Clock</strong> – Time is governed strictly by the backend server; student device clocks cannot tamper with test duration.
+              </div>
+              <div class="sub-card">
+                <strong>2. Anti-Cheat & Screen Protection</strong> – Full-screen lock enforcement, tab-switch violation counters, dual-layer screenshot blur shielding on window focus loss, and shortcut disabling (PrintScreen, Ctrl+C/V, F12, right-click).
+              </div>
+              <div class="sub-card">
+                <strong>3. 8 Automated Submission & Termination Scenarios</strong> – Manual submission, timer expiry, student voluntary exit, tab-switch breach, 5 full-screen exits, 3-minute continuous full-screen loss, device eviction, and network auto-save resilience.
+              </div>
+              <div class="sub-card">
+                <strong>4. IndexedDB Offline Resilience</strong> – Local client-side encrypted state caching that automatically resyncs responses upon connection restoration.
+              </div>
+            </div>
+          </td>
+          <td>₹ 13,000</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td>
+            <span class="iname">Results Engine, Answer Analysis & Personal Streaks (No Public Rankings)</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Instant Score & Accuracy Engine</strong> – Immediate calculation of total attempted, correct, incorrect, unattempted, positive marks, negative penalty, and final score.
+              </div>
+              <div class="sub-card">
+                <strong>2. Detailed Step-by-Step Answer Analysis</strong> – Review all questions with correct option highlights, client's chosen response, and in-depth agricultural explanations with botanical references.
+              </div>
+              <div class="sub-card">
+                <strong>3. Habit Streaks & Personal Mastery Dashboard</strong> – Tracks personal performance improvements over time; historical exam calendar; downloadable solution PDF library.
+              </div>
+              <div class="sub-card" style="border-left: 3px solid #059669; background: #ecfdf5;">
+                <strong style="color: #064e3b;">Explicit Architecture Notice:</strong> Public All-India Rankings (AIR) and public leaderboards are <strong>completely excluded</strong>. Focus is 100% on student confidence, personal habit formation, and stress-free mastery.
+              </div>
+            </div>
+          </td>
+          <td>₹ 4,000</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td>
+            <span class="iname">AI Student Guidance Chatbot & Admin Live Chat Inbox (Reply to Any Student)</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. 24/7 AI Student Assistant</strong> – Automated conversational bot answering platform queries, syllabus details, exam schedules, and registration guidance.
+              </div>
+              <div class="sub-card">
+                <strong>2. Direct Admin WebSocket Live Chat</strong> – Real-time bi-directional messaging between students and admin staff; unread counters, online presence indicators, and image/PDF file sharing.
+              </div>
+              <div class="sub-card">
+                <strong>2a. Admin Live Chat Inbox – Reply to Any User</strong> – A dedicated admin console screen listing every student conversation (newest/unread first) with search by student name, phone or email. The admin (or any invited sub-admin with chat permission) can open <em>any</em> student's chat and reply live in real time; includes typing indicators, read receipts, canned quick-replies, conversation assignment between admins, mark-as-resolved, and full searchable chat history.
+              </div>
+              <div class="sub-card">
+                <strong>3. Offline Queueing & Notification Resync</strong> – Ensures messages sent when admin or student is offline are stored securely and delivered immediately upon reconnection.
+              </div>
+            </div>
+          </td>
+          <td>₹ 10,000</td>
+        </tr>
+        <tr>
+          <td>09</td>
+          <td>
+            <span class="iname">Pre-Deployment QA Testing, SonarQube Security & Full SEO Suite</span>
+            <div class="idesc">
+              <div class="sub-card">
+                <strong>1. Automated Unit & Integration Tests</strong> – Jest/Vitest automated test coverage for scoring algorithms, timer auto-submits, payment webhooks, and auth token rotations.
+              </div>
+              <div class="sub-card">
+                <strong>2. SonarQube Code Quality & OWASP Top 10 Hardening</strong> – Static code analysis eliminating security vulnerabilities, SQL injection risks, and XSS attack surfaces.
+              </div>
+              <div class="sub-card">
+                <strong>3. Complete SEO & PWA Suite</strong> – Dynamic `sitemap.xml`, `robots.txt`, JSON-LD structured schemas, Open Graph social cards, and service worker offline asset caching.
+              </div>
+            </div>
+          </td>
+          <td>₹ 2,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMMERCIAL TOTALS -->
+  <div class="totals">
+    <div class="trow sub">
+      <div class="tl">Platform Development Alone (Deliverables 01–09)</div>
+      <div class="tv">₹ 90,000</div>
+    </div>
+    <div class="trow sub">
+      <div class="tl">Production Cloud Deployment, DevOps, NGINX, SSL & Security Hardening</div>
+      <div class="tv">₹ 7,000</div>
+    </div>
+    <div class="trow grd">
+      <div class="tl">Total Fixed Project Investment (All Features + DevOps Setup, Inclusive)</div>
+      <div class="tv">₹ 97,000</div>
+    </div>
+    <div class="trow host">
+      <div class="tl">
+        <strong>Expected Ongoing Cloud Server Hosting (Billed Separately Under Client's Name)</strong><br>
+        <span style="font-size: 11px; color: #047857;">High-performance dedicated single-tenancy cloud server (AWS EC2 / Hetzner / DigitalOcean VPS: 4GB RAM, 2 vCPU, MySQL 8, Redis, SSL)</span>
+      </div>
+      <div class="tv">Minimum $36 USD / month (~₹ 3,000 / mo)</div>
+    </div>
+  </div>
+
+  <!-- SPECIAL ARCHITECTURAL NOTICE -->
+  <div class="notice-box">
+    <h4>🌱 Architecture Note on Rankings & Community Focus</h4>
+    <p>
+      As per the specific client requirements for <strong>Nithilan Agri Coaching</strong>, public competitive leaderboards and All-India Rankings (AIR) are <strong>deliberately omitted</strong>. The platform's evaluation algorithms are dedicated entirely to individual student mastery, question-by-question accuracy, date-wise test completion calendars, and daily practice streaks, eliminating unhealthy peer comparison while maximizing student retention.
+    </p>
+  </div>
+
+  <!-- USER WORKFLOWS & SYSTEM ARCHITECTURE -->
+  <div class="stitle">
+    <span>User Workflows & System Architecture Diagrams</span>
+    <span style="color: #059669; font-size: 10px;">Visual Process Mapping</span>
+  </div>
+
+  <div class="wsec">
+
+    <!-- FLOW 1: STUDENT DISCOVERY & CHECKOUT -->
+    <div class="wtitle">
+      <span class="wbadge">Flow 1</span>
+      Student Journey – Browse to Razorpay Purchase & Immediate Access
+    </div>
+
+    <table class="flow-tbl">
+      <tr>
+        <td><div class="fbox act">Agri Landing<br>Page</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox act">Course / Test<br>Catalogue</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox act">Course Details<br>&amp; Syllabus</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox">Click<br>"Enroll Now"</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox">Checkout<br>Modal</div></td>
+      </tr>
+      <tr>
+        <td colspan="8"></td>
+        <td><div class="farr dn" style="text-align:center;padding:3px 0;">↓</div></td>
+      </tr>
+      <tr>
+        <td><div class="fbox ok">Student Dashboard<br>&amp; Test Series ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox ok">Email Invoice<br>Sent ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox sys">Webhook Auto<br>Enrollment</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox">Razorpay<br>Payment Captured</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox">Auth Check<br>(Google / OTP)</div></td>
+      </tr>
+    </table>
+
+    <table class="jtbl">
+      <thead>
+        <tr><th style="width:90px;">Phase</th><th style="width:26px;">#</th><th>User Action</th><th>System Response</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ph">Discovery</td>
+          <td><div class="sn">1</div></td>
+          <td class="ua">Opens Nithilan Agri Coaching Platform</td>
+          <td class="sr">Dynamic landing page loads in Botanical Green theme. Featured Agricultural Test Series (TNPSC AO, ICAR NET, IBPS AFO), study notes, and syllabus highlights are presented.</td>
+        </tr>
+        <tr>
+          <td class="ph">Selection</td>
+          <td><div class="sn">2</div></td>
+          <td class="ua">Selects an Agricultural Course Card</td>
+          <td class="sr">Course overview opens: detailed syllabus coverage, question counts, scheduled daily test releases, duration, negative marking rules, and clear pricing.</td>
+        </tr>
+        <tr>
+          <td class="ph">Checkout</td>
+          <td><div class="sn">3</div></td>
+          <td class="ua">Clicks "Enroll Now" and pays via Razorpay</td>
+          <td class="sr">Server generates authentic order ID. Razorpay popup opens (UPI, Cards, NetBanking). Upon success, secure webhook auto-enrolls student into the course and dispatches a PDF invoice.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- FLOW 2: DAILY BULK QUESTION IMPORT -->
+    <div class="wtitle">
+      <span class="wbadge">Flow 2</span>
+      Admin Daily Question Bulk Import with Live Preview
+    </div>
+
+    <table class="flow-tbl">
+      <tr>
+        <td><div class="fbox sys">Admin<br>Console</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox sys">Select Test<br>Series Batch</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox sys">Click "Daily<br>Upload (XLSX)"</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox">Upload File<br>(Drag &amp; Drop)</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox act">Parse &amp; Syntax<br>Validation</div></td>
+      </tr>
+      <tr>
+        <td colspan="8"></td>
+        <td><div class="farr dn" style="text-align:center;padding:3px 0;">↓</div></td>
+      </tr>
+      <tr>
+        <td><div class="fbox ok">Test Ready for<br>Scheduled Unlock ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox ok">MySQL Database<br>Batch Insert ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox sys">Admin Clicks<br>"Confirm Import"</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox">KaTeX Formula<br>Review</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox act">Live Pre-Import<br>Preview Modal</div></td>
+      </tr>
+    </table>
+
+    <table class="jtbl">
+      <thead>
+        <tr><th style="width:90px;">Phase</th><th style="width:26px;">#</th><th>Admin Action</th><th>System Response</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ph">File Upload</td>
+          <td><div class="sn">1</div></td>
+          <td class="ua">Uploads daily test spreadsheet (XLSX/CSV)</td>
+          <td class="sr">Client parser reads questions, 4 options (A-D), correct answer key, and detailed botanical explanations. Real-time syntax check highlights missing columns or invalid keys.</td>
+        </tr>
+        <tr>
+          <td class="ph">Preview</td>
+          <td><div class="sn">2</div></td>
+          <td class="ua">Reviews questions in Live Pre-Import Modal</td>
+          <td class="sr">System renders formulas, scientific symbols, and question texts exactly as students will see them. Admin can correct typos or change answer keys directly inside the preview table.</td>
+        </tr>
+        <tr>
+          <td class="ph">Publish</td>
+          <td><div class="sn">3</div></td>
+          <td class="ua">Clicks "Confirm Import &amp; Schedule"</td>
+          <td class="sr">Atomic transaction writes all questions to MySQL database, associates them with the target test day, and sets scheduled unlock timers for students.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- FLOW 3: PROCTORED EXAM ENGINE & ANTI-CHEAT -->
+    <div class="wtitle">
+      <span class="wbadge">Flow 3</span>
+      Online Examination Engine – Proctoring &amp; Auto-Submission
+    </div>
+
+    <table class="flow-tbl">
+      <tr>
+        <td><div class="fbox act">Student Enters<br>Exam Lobby</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox act">Read Rules &amp;<br>Confirm Fullscreen</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox act">Authoritative Clock<br>Starts</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox">Question<br>Palette Active</div></td>
+        <td><div class="farr">→</div></td>
+        <td><div class="fbox">IndexedDB Auto<br>Answer Save</div></td>
+      </tr>
+      <tr>
+        <td colspan="8"></td>
+        <td><div class="farr dn" style="text-align:center;padding:3px 0;">↓</div></td>
+      </tr>
+      <tr>
+        <td><div class="fbox ok">Instant Results &amp;<br>Streaks Updated ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox ok">Score Evaluated<br>on Server ✓</div></td>
+        <td><div class="farr" style="color:#10b981;">←</div></td>
+        <td><div class="fbox sys">8-Scenario Trigger<br>Validation</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox">Violation Check<br>(Tab / Screen)</div></td>
+        <td><div class="farr">←</div></td>
+        <td><div class="fbox">Manual or Auto<br>Submission</div></td>
+      </tr>
+    </table>
+
+  </div>
+
+  <!-- SINGLE-TENANCY PERFORMANCE & SCALABILITY -->
+  <div class="stitle">
+    <span>Dedicated Single-Tenancy Performance & Scalability Architecture</span>
+    <span style="color: #059669; font-size: 10px;">Cloud Infrastructure Specifications</span>
+  </div>
+
+  <div class="arch-grid">
+    <div class="arch-card">
+      <h3>🚀 Dedicated Single-Tenancy Cloud Hosting</h3>
+      <p>
+        Unlike shared SaaS platforms where student data and server resources are co-mingled, <strong>Nithilan Agri Coaching</strong> operates on a 100% private, dedicated Linux VPS:
+      </p>
+      <ul>
+        <li><strong>Infrastructure Sizing:</strong> Dedicated 4GB RAM, 2 vCPU cloud instance with NVMe SSD storage (AWS EC2 / Hetzner / DigitalOcean).</li>
+        <li><strong>Estimated Hosting Cost:</strong> Minimum $36 USD / month (~₹3,000/mo) billed directly to the client's own cloud billing account.</li>
+        <li><strong>Zero Data Contamination:</strong> Isolated MySQL database, dedicated Redis cache, and private domain SSL certificates.</li>
+      </ul>
+    </div>
+    <div class="arch-card">
+      <h3>⚡ High-Concurrency & Database Optimization</h3>
+      <p>
+        Engineered to handle high-traffic exam submissions seamlessly with zero latency:
+      </p>
+      <ul>
+        <li><strong>MySQL 8.0 Connection Pool:</strong> Optimized thread pooling and indexed relational schemas ensuring sub-20ms query response times.</li>
+        <li><strong>Redis In-Memory Session Tier:</strong> Real-time storage of single-device session tokens, OTP cooldowns, and active chat presence.</li>
+        <li><strong>IndexedDB Offline Caching:</strong> Student answers are mirrored client-side, surviving sudden network drops or browser crashes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ZERO-TRUST SECURITY INFRASTRUCTURE -->
+  <div class="stitle">
+    <span>Comprehensive Zero-Trust Security Infrastructure & Defense-in-Depth</span>
+    <span style="color: #059669; font-size: 10px;">7-Layer Security Engineering</span>
+  </div>
+
+  <div class="arch-grid">
+    <div class="arch-card">
+      <h3>🛡️ 7-Layer Defense-in-Depth Overview</h3>
+      <ul>
+        <li><strong>Layer 1 (Edge & NGINX):</strong> Reverse proxy SSL termination (TLS 1.3), automated Let's Encrypt certificates, and HTTP rate limiting.</li>
+        <li><strong>Layer 2 (Brute-Force Shield):</strong> Redis sliding-window OTP rate limiters prevent brute-force attacks on email logins.</li>
+        <li><strong>Layer 3 (Auth & Device Lock):</strong> Short-lived JWTs + HttpOnly refresh token rotation (RTR) enforcing 1 active device per student.</li>
+        <li><strong>Layer 4 (PII Cryptography):</strong> AES-256-GCM data encryption at rest for student emails/phones, paired with HMAC-SHA256 blind indices.</li>
+      </ul>
+    </div>
+    <div class="arch-card">
+      <h3>🔒 Server-Authoritative Anti-Cheat & Payments</h3>
+      <ul>
+        <li><strong>Layer 5 (Role Enforcement):</strong> Strict RBAC guards protecting admin API endpoints from unauthorized student tokens.</li>
+        <li><strong>Layer 6 (Anti-Cheat Engine):</strong> Server-authoritative exam clocks, full-screen lock enforcement, tab-switch counters, and screenshot blur.</li>
+        <li><strong>Layer 7 (Zero-Trust Razorpay):</strong> HMAC-SHA256 signature verification on all incoming payment webhooks before granting course access.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT YOU RECEIVE -->
+  <div class="stitle">
+    <span>Contract Deliverables Checklist ("What You Receive")</span>
+    <span style="color: #059669; font-size: 10px;">100% Intellectual Property Transfer</span>
+  </div>
+
+  <div class="deliv-grid">
+    <div class="ditem">Complete Frontend Source Code (React 18 + Vite + TailwindCSS) in Botanical Green theme</div>
+    <div class="ditem">Complete Backend REST API Source Code (Node.js 20+ Express)</div>
+    <div class="ditem">MySQL 8.0 normalized database schema + automated migration scripts</div>
+    <div class="ditem">Dedicated Single-Tenancy Architecture (100% client private infrastructure)</div>
+    <div class="ditem">Daily Bulk Question XLSX/CSV Import Engine with interactive KaTeX live preview</div>
+    <div class="ditem">AWS S3 Cloud Storage Integration with Admin Course Folder Hierarchy &amp; Secure Pre-Signed PDF Delivery</div>
+    <div class="ditem">Online Examination Engine with anti-cheat proctoring & 8 auto-submission safeguards</div>
+    <div class="ditem">Personalized Student Results Engine with step-by-step solutions & daily practice streaks</div>
+    <div class="ditem">Explicit Zero-Rankings Architecture (zero public leaderboards, personal growth focus)</div>
+    <div class="ditem">24/7 AI Student Guidance Chatbot for platform & exam syllabus assistance</div>
+    <div class="ditem">Admin Live Chat Inbox: admin can reply to any student's live chat in real time (WebSockets, unread counters, history & queueing)</div>
+    <div class="ditem">Razorpay 7-step anti-fraud payment integration with automated PDF invoicing</div>
+    <div class="ditem">Passwordless Authentication (Google OAuth 2.0 + AWS SES 6-digit Email OTP) with WhatsApp OTP phone verification (Meta WhatsApp Business Cloud API)</div>
+    <div class="ditem">Single-Device Active Session Lock (Redis-backed automatic stale device logout)</div>
+    <div class="ditem">AES-256-GCM data encryption at rest for student PII + HMAC-SHA256 blind indexing</div>
+    <div class="ditem">Production Cloud Deployment on dedicated VPS with NGINX, SSL & security hardening</div>
+    <div class="ditem">Full SEO Implementation (dynamic sitemap.xml, robots.txt, JSON-LD schema, Open Graph)</div>
+    <div class="ditem">SonarQube static code quality analysis & OWASP Top 10 security verification</div>
+    <div class="ditem">6 Months Free Warranty Support for internal bug fixes and maintenance</div>
+  </div>
+
+  <!-- MILESTONE PAYMENT SCHEDULE -->
+  <div class="stitle">
+    <span>4-Part Milestone Payment Schedule</span>
+    <span style="color: #059669; font-size: 10px;">Predictable Milestone Deliverables</span>
+  </div>
+
+  <div class="milestones">
+    <table class="m-table">
+      <thead>
+        <tr>
+          <th>Milestone</th>
+          <th>Deliverables Included</th>
+          <th>Timeline</th>
+          <th>Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Milestone 1 (30%)</strong></td>
+          <td>Architecture discovery, database ERD, Botanical Green UI styleguide, Google OAuth + Email OTP + WhatsApp OTP auth engine, dynamic landing page, and student dashboard layout.</td>
+          <td>Week 1 – 2</td>
+          <td><strong>₹ 29,100</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Milestone 2 (30%)</strong></td>
+          <td>Admin master console, course configuration, daily XLSX bulk question import engine with live pre-upload KaTeX preview, and proctored examination engine.</td>
+          <td>Week 3 – 4</td>
+          <td><strong>₹ 29,100</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Milestone 3 (20%)</strong></td>
+          <td>Razorpay payment integration, 24/7 AI student chatbot, admin live chat inbox (reply to any student), daily streaks engine, and results/solutions suite.</td>
+          <td>Week 5</td>
+          <td><strong>₹ 19,400</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Milestone 4 (20%)</strong></td>
+          <td>Production cloud VPS deployment, DevOps, NGINX reverse proxy, SSL setup (₹7,000), QA testing, SonarQube audit, SEO suite, complete source code handover, and commencement of 6 months free support.</td>
+          <td>Week 6</td>
+          <td><strong>₹ 19,400</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TERMS AND CONDITIONS -->
+  <div class="stitle">
+    <span>Terms & Conditions</span>
+    <span style="color: #059669; font-size: 10px;">Commercial Clarity</span>
+  </div>
+
+  <div class="terms">
+    <div class="term-item">
+      <strong>1. 100% Intellectual Property & Code Ownership:</strong> Upon completion of Milestone 4, full intellectual property and source code rights for the frontend, backend, and database scripts transfer entirely to Nithilan Agri Coaching. No proprietary software lock-in or recurring software licensing fees.
+    </div>
+    <div class="term-item">
+      <strong>2. Third-Party Hosting & External Services:</strong> Dedicated cloud server hosting (~$36 USD / month), Razorpay payment transaction charges, Google Cloud console fees, AWS SES email charges, and WhatsApp Business Cloud API message charges (Meta authentication-template fees) are paid directly by the client under their own business billing accounts.
+    </div>
+    <div class="term-item">
+      <strong>3. 6 Months Free Warranty Bug Support:</strong> Covers any functional defects, errors, or security vulnerabilities within the original scope of work for 6 months post-deployment at zero additional charge.
+    </div>
+    <div class="term-item">
+      <strong>4. Scope Change Management:</strong> Any major architectural expansions requested beyond the base deliverables quoted herein will be estimated transparently as separate work orders.
+    </div>
+  </div>
+
+  <!-- IN-DEPTH MODULE ARCHITECTURAL DEEP DIVES (QCARD SECTIONS) -->
+  <div class="stitle">
+    <span>In-Depth Module Specifications & Architectural Technical Deep Dives</span>
+    <span style="color: #059669; font-size: 10px;">Technical Questions & Implementation Clarifications</span>
+  </div>
+
+  <div class="qasec">
+
+    <!-- DEEP DIVE 01: DAILY BULK QUESTION IMPORT -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 01 &bull; Content Management &amp; Daily Uploads</span>
+        <div class="qquery">
+          "How does the Daily Bulk Question XLSX/CSV Upload work, and how does the Live Pre-Import Preview handle botanical terms, scientific names, and mathematical formulas?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> The platform features a high-throughput spreadsheet parser designed specifically for agricultural examination workflows where faculty upload tests on a daily or weekly schedule.
+        </div>
+        <div class="qsubhead">Spreadsheet Structure &amp; Import Validation:</div>
+        <ul class="qlist">
+          <li><strong>Supported Columns:</strong> Question Text, Option A, Option B, Option C, Option D, Correct Option (`A`, `B`, `C`, or `D`), Explanation / Solution, Positive Marks, and Negative Marks.</li>
+          <li><strong>KaTeX Botanical &amp; Chemical Formula Support:</strong> Botanical scientific names in italics (e.g., <em>Oryza sativa</em>, <em>Solanum lycopersicum</em>), chemical formulas for fertilizers (e.g., $(NH_4)_2SO_4$, $K_2O$, $P_2O_5$), and soil science calculations are rendered via client-side KaTeX before import.</li>
+          <li><strong>Interactive Pre-Upload Staging Console:</strong> Instead of blindly dumping rows into the database, an interactive modal displays the parsed spreadsheet. If a row has a missing option or invalid answer key, the row highlights in red with an inline error tag, allowing instant correction before database commit.</li>
+          <li><strong>Atomic Database Ingestion:</strong> Questions are written inside a single MySQL transaction (`START TRANSACTION ... COMMIT`), guaranteeing zero partial or orphaned records if a network disconnect occurs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 02: NO RANKINGS & FOCUS ON STREAKS -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 02 &bull; Pedagogy &amp; Streaks Architecture</span>
+        <div class="qquery">
+          "Why are public All-India Rankings (AIR) and leaderboards omitted, and how does the Personal Streaks &amp; Progress engine motivate students?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> Competitive examination platforms frequently suffer high student attrition when public rank lists discourage mid-tier learners. <strong>Nithilan Agri Coaching's platform is deliberately engineered around personal mastery and daily habit formation rather than toxic peer pressure.</strong>
+        </div>
+        <div class="qsubhead">Streaks &amp; Habit Formation Mechanics:</div>
+        <ul class="qlist">
+          <li><strong>Zero Public Peer Comparison:</strong> A student never sees other students' names or scores. Their dashboard is a private sanctuary focused entirely on self-improvement.</li>
+          <li><strong>Daily Practice Streak Counter:</strong> Completing at least one scheduled practice exam or quiz per calendar day increments the student's "Current Streak" flame counter. A visual monthly calendar marks active days with green leaves.</li>
+          <li><strong>Personal Accuracy Breakdown:</strong> Shows accuracy percentage by subject (e.g., Agronomy 82%, Entomology 64%, Soil Science 75%, Genetics 70%), allowing students to target weak areas.</li>
+          <li><strong>Historical Score Progression:</strong> Interactive trend chart illustrating personal score improvement over 30, 60, and 90 days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 03: 8 PROCTORING & TERMINATION SCENARIOS -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 03 &bull; Exam Engine &amp; Anti-Cheat</span>
+        <div class="qquery">
+          "What are the 8 automated exam submission, termination, and data-resilience scenarios handled by the examination engine?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> The exam engine operates with zero client-side trust, managing eight rigorous automated submission and anti-cheat termination scenarios:
+        </div>
+        <div class="qsubhead">Detailed Handling Across All 8 Scenarios:</div>
+        <ul class="qlist">
+          <li><strong>Scenario 1 (Manual Submission):</strong> Student reviews their question palette and voluntarily submits with double-confirmation prompt.</li>
+          <li><strong>Scenario 2 (Timer Expiry):</strong> Authoritative server clock reaches 00:00:00; test automatically freezes and auto-submits current answers instantly.</li>
+          <li><strong>Scenario 3 (Voluntary Exit):</strong> Student explicitly navigates away or clicks exit; test submits current state with warning modal.</li>
+          <li><strong>Scenario 4 (Tab-Switch Violation Limit):</strong> Page visibility API tracks when tab loses focus. After 3 warnings (configurable), the test auto-terminates to prevent web search cheating.</li>
+          <li><strong>Scenario 5 (5 Full-Screen Exits):</strong> Fullscreen API monitors escapes. On the 5th exit, the test terminates immediately.</li>
+          <li><strong>Scenario 6 (3-Minute Continuous Full-Screen Loss):</strong> If student leaves fullscreen for over 180 continuous seconds, the session auto-terminates.</li>
+          <li><strong>Scenario 7 (Device Eviction):</strong> If the student attempts to open the exam on a second device, Redis session eviction triggers immediate termination on the secondary instance.</li>
+          <li><strong>Scenario 8 (Network Auto-Save Resilience):</strong> Student responses are continuously saved to IndexedDB; if the internet cuts out, answers remain safe and auto-sync immediately upon reconnection.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 04: RAZORPAY 7-STEP ZERO-TRUST CHECKOUT -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 04 &bull; Payments &amp; Zero-Trust Checkout</span>
+        <div class="qquery">
+          "How does the Razorpay integration guarantee zero-trust security and prevent client-side payment tampering?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> Pricing is never calculated or accepted from the student's browser. The backend follows a strict 7-step anti-fraud verification sequence:
+        </div>
+        <div class="qsubhead">7-Step Anti-Fraud Verification Flow:</div>
+        <ul class="qlist">
+          <li><strong>Step 1:</strong> Student clicks "Enroll Now"; frontend sends only `course_id` to `/api/payments/create-order`.</li>
+          <li><strong>Step 2:</strong> Server queries MySQL for authoritative price, active discounts, and taxes.</li>
+          <li><strong>Step 3:</strong> Server calls Razorpay API over TLS to generate a cryptographically signed `razorpay_order_id`.</li>
+          <li><strong>Step 4:</strong> Client checkout modal opens with order ID; student completes UPI, Card, or NetBanking payment.</li>
+          <li><strong>Step 5:</strong> Razorpay dispatches an encrypted webhook (`payment.captured`) directly to our backend server.</li>
+          <li><strong>Step 6:</strong> Backend verifies webhook signature using `crypto.timingSafeEqual(HMAC-SHA256)` and matching secret key.</li>
+          <li><strong>Step 7:</strong> Once signature matches, database transaction creates student enrollment record and triggers automated PDF receipt generation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 05: SINGLE-DEVICE SESSION ENFORCEMENT -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 05 &bull; Authentication &amp; Account Sharing Prevention</span>
+        <div class="qquery">
+          "How does the platform prevent multiple students from sharing a single paid login across different phones or laptops?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> To safeguard client course revenue, the platform enforces a strict <strong>Single-Device Active Session Lock</strong> managed through Redis:
+        </div>
+        <div class="qsubhead">Device Locking Mechanism:</div>
+        <ul class="qlist">
+          <li><strong>Unique Session Hash:</strong> Upon student login (Google OAuth, Email OTP or WhatsApp OTP), the server generates a cryptographically random `session_token` and writes it to Redis under `user:session:{student_id}` with client device fingerprint.</li>
+          <li><strong>Token Comparison on Every API Request:</strong> Every incoming API call verifies that the request token matches the active Redis hash.</li>
+          <li><strong>Automatic Stale Session Eviction:</strong> If Student A logs into Device 2 (e.g. tablet), the Redis hash is updated with Device 2's token. Device 1 (phone) is instantly revoked, displaying: <em>"You have been logged out because your account was accessed from another device."</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 06: AI BOT & ADMIN LIVE CHAT ARCHITECTURE -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 06 &bull; Student Support Desk &amp; Real-Time Chat</span>
+        <div class="qquery">
+          "How do the 24/7 AI Student Chatbot and Direct Admin Live Chat work together without overloading coaching staff?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> Support is organized into a seamless two-tier support desk combining instant AI resolution with direct teacher interaction:
+        </div>
+        <div class="qsubhead">Tiered Support Architecture:</div>
+        <ul class="qlist">
+          <li><strong>Tier 1 (24/7 AI Guidance Assistant):</strong> Handles routine repetitive queries instantly—exam syllabus coverage, test timings, course pricing, test attempt rules, and PWA installation instructions.</li>
+          <li><strong>Tier 2 (Direct Admin WebSocket Live Chat):</strong> If a student has an academic doubt regarding an agronomy question or payment enquiry, they can escalate to "Talk to Coach".</li>
+          <li><strong>Admin Inbox &ndash; Reply to Any User:</strong> All student conversations appear in one admin inbox. The admin can open any student's chat at any time and reply live; messages are delivered instantly over WebSocket, or queued and delivered on reconnection if the student is offline.</li>
+          <li><strong>WebSocket Real-Time Messaging:</strong> Direct bi-directional messaging with instant typing indicators, unread message badges, image attachment support (e.g. screenshot of plant symptom or textbook formula), and offline message queuing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 07: CLOUD HOSTING & DEVOPS SETUP -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 07 &bull; Cloud Infrastructure &amp; DevOps</span>
+        <div class="qquery">
+          "Why is the hosting cost estimated at minimum $36/month, and what does the ₹7,000 DevOps setup include?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> The platform is engineered as a dedicated single-tenancy system, requiring dedicated Linux cloud compute rather than cheap shared PHP cPanel hosting.
+        </div>
+        <div class="qsubhead">Cloud &amp; DevOps Breakdown:</div>
+        <ul class="qlist">
+          <li><strong>Hosting Specification ($36/mo):</strong> High-performance VPS (AWS EC2 t4g.medium or DigitalOcean Droplet: 4GB RAM, 2 vCPUs, 80GB NVMe SSD) capable of handling concurrent exam launches and Socket.IO connections smoothly. Billed directly to client credit card.</li>
+          <li><strong>DevOps Setup (₹7,000 One-Time):</strong> Production server provisioning, Ubuntu Linux LTS hardening, NGINX reverse proxy configuration, PM2 Node.js process clustering, Redis 7 configuration, MySQL 8 setup, Let's Encrypt automated SSL certificate renewal, and automated daily database snapshot backup scripts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 08: 6 MONTHS FREE WARRANTY SUPPORT -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 08 &bull; Client Warranty &amp; Long-Term Peace of Mind</span>
+        <div class="qquery">
+          "What is covered under the 6 Months Free Warranty Support, and what is the turnaround time for bug fixes?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> The project includes 6 full months of post-deployment developer warranty support at zero extra charge:
+        </div>
+        <div class="qsubhead">Warranty SLA &amp; Support Coverage:</div>
+        <ul class="qlist">
+          <li><strong>Covered Scope:</strong> Any software bug, calculation mismatch, exam submission failure, payment webhook glitch, or security vulnerability within the delivered scope of work is resolved free of charge.</li>
+          <li><strong>Critical Incident SLA:</strong> Server outages or active exam blockers are responded to within 2 to 4 hours.</li>
+          <li><strong>Minor Bug SLA:</strong> Cosmetic or non-blocking issues resolved within 24 to 48 hours.</li>
+          <li><strong>100% IP Transfer:</strong> Full source code is placed in client's GitHub/GitLab repository upon Milestone 4 payment, giving Nithilan Agri Coaching complete independence.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEEP DIVE 09: COMMERCIAL VALUATION & MARKET RATE COMPARISON -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 09 &bull; Commercial Economics &amp; Market Valuation</span>
+        <div class="qquery">
+          "Why does the market rate for this agricultural coaching platform typically range between ₹ 1.70 Lakhs – ₹ 1.90 Lakhs, and how does your quotation deliver the same enterprise quality for ₹ 97,000?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> As an independent Technical Architect and Full-Stack Engineer, I have scoped this platform transparently against industry agency benchmarks. The standard commercial rate for an equivalent dedicated single-tenancy platform with proctoring, spreadsheet bulk parser, student chatbot, admin live chat inbox, and WhatsApp OTP verification runs between <strong>₹ 1,70,000 to ₹ 1,90,000</strong> across agencies.
+        </div>
+        <div class="qsubhead">How I Deliver Enterprise Value at ₹ 97,000 (47% Net Direct Savings):</div>
+        <ul class="qlist">
+          <li><strong>Zero Agency Middleman Markup:</strong> By collaborating directly with me as your dedicated technical engineer, you eliminate agency sales commissions, account executive salaries, and office overheads. Every single rupee goes directly into your platform's code and infrastructure.</li>
+          <li><strong>Tested Production Core:</strong> We utilize battle-tested, audit-verified architectural foundations for timer countdowns, proctoring safeguards, and Redis session locking, drastically reducing redundant research & development costs while ensuring zero bugs.</li>
+          <li><strong>Dedicated Code Ownership:</strong> Unlike SaaS vendors charging ₹10,000 to ₹25,000 per month recurring subscription fees, Nithilan Agri Coaching receives 100% intellectual property rights, unrestricted code ownership, and private database control for a one-time fixed price of ₹97,000.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- DEEP DIVE 10: AWS S3 CLOUD ASSET STORAGE & COURSE FOLDERS -->
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qtag">Deep Dive 10 &bull; Asset Storage &amp; Course Folder Hierarchy</span>
+        <div class="qquery">
+          "Does this platform cover AWS S3 cloud storage for PDF uploads, and can the admin create custom subject/chapter folders to organize agricultural course study materials?"
+        </div>
+      </div>
+      <div class="qbody">
+        <div class="qans">
+          <strong>Direct Confirmation:</strong> <strong>Yes, absolutely. AWS S3 (or S3-compatible cloud object storage) and complete hierarchical course folder management are fully engineered into the platform.</strong> Admins have total freedom to create nested folder structures for study notes, and all PDF uploads are securely handled through AWS S3.
+        </div>
+        <div class="qsubhead">Admin Course Folder Management &amp; S3 Security Architecture:</div>
+        <ul class="qlist">
+          <li><strong>Hierarchical Folder Structure:</strong> Inside the Admin Console, coaching staff can create unlimited folders and subfolders organized by subject, unit, or syllabus topic (e.g., <code>Course &rarr; Soil Science &rarr; Unit 2: Nitrogen Cycles &rarr; Lecture_Notes.pdf</code>). Folders can be created, renamed, reordered, or deleted with full cascade protection.</li>
+          <li><strong>Direct-to-S3 Upload Pipeline:</strong> Study material PDFs and question diagrams upload directly to AWS S3 using secure pre-signed upload URLs. This keeps large file uploads completely decoupled from the web application server, ensuring zero performance slowdown during live exams.</li>
+          <li><strong>Private Bucket Access Control (Anti-Piracy):</strong> Agricultural study PDFs are <strong>never stored in public URLs</strong> where links could be forwarded or leaked on Telegram. Files reside in a private S3 bucket with all public access blocked.</li>
+          <li><strong>Time-Limited Cryptographic Pre-Signed URLs:</strong> When an enrolled student clicks to view a study PDF or review an answer key, the backend verifies active enrollment and generates a secure, cryptographically signed URL valid for only 15 minutes. Once expired, the link cannot be reused or hotlinked.</li>
+          <li><strong>Protected In-App PDF Reader:</strong> Includes a customized web PDF viewer with right-click and print restrictions, preserving intellectual property and course material security.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <div>
+      <strong>Nithilan Agri Coaching Platform</strong> &bull; Proposal Ref: QT-2026-NAGC-001 &bull; Pondicherry
+    </div>
+    <div>
+      Developed &amp; Architected By: <strong>Aathithyabalan J</strong> &bull; aathithya014@gmail.com
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
