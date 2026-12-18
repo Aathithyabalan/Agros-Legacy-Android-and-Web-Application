@@ -5,10 +5,11 @@ import { FieldKey, RUNNING_SHAPES, Shape, labelOf } from './QuestionField';
 import './ExamPalette.css';
 
 // The question palette (al-pal-*): the questions as numbers, and what the shapes mean.
+//   canPick   (index) => false for a question that cannot be opened, because the time of its section is over
 //   only      shows only the questions in this state, in order; null shows all. onOnly changes it
 //   children  the text size buttons, for the phone
 //   onClose   shows a button that closes the palette; focusClose puts the keyboard on it
-export default function ExamPalette({ paper, states, current, only, onOnly, onPick, onClose, focusClose, children }) {
+export default function ExamPalette({ paper, states, current, canPick, only, onOnly, onPick, onClose, focusClose, children }) {
   const listRef = useRef(null);
 
   // The open question is always in view, also when there is no room for all of them
@@ -37,7 +38,7 @@ export default function ExamPalette({ paper, states, current, only, onOnly, onPi
             <h3>{name}</h3>
             <div className="al-pal-grid">
               {paper.questions.map((q, i) => q.subject === id && isShown(q, i) && (
-                <button key={q.text} type="button" aria-current={i === current ? 'true' : undefined} aria-label={`Question ${i + 1}, ${labelOf(states[i]).toLowerCase()}`} onClick={() => onPick(i)}><Shape state={states[i]}>{i + 1}</Shape></button>
+                <button key={q.text} type="button" disabled={!canPick(i)} aria-current={i === current ? 'true' : undefined} aria-label={`Question ${i + 1}, ${labelOf(states[i]).toLowerCase()}`} onClick={() => onPick(i)}><Shape state={states[i]}>{i + 1}</Shape></button>
               ))}
             </div>
           </div>

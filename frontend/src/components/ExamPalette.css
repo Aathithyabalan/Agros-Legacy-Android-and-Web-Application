@@ -118,6 +118,11 @@
   border-radius: 12px;
 }
 
+.al-pal-grid button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
 .al-pal-grid [aria-current] {
   box-shadow: inset 0 0 0 2px var(--al-ink);
 }
@@ -142,5 +147,18 @@
 @media (max-width: 960px) {
   .al-pal-grid button {
     height: 46px;
+  }
+}
+
+@media (max-width: 720px) {
+  .al-pal-list {
+    margin-right: 0;
+    padding-right: 0;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+
+  .al-pal-list::-webkit-scrollbar {
+    display: none;
   }
 }

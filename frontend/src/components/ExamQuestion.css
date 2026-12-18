@@ -490,6 +490,33 @@
   }
 }
 
+/* Tablet: Menu exactly in the middle, two buttons on each side of it */
+@media (min-width: 721px) and (max-width: 960px) {
+  .al-ask-bar {
+    position: relative;
+  }
+
+  .al-ask-bar button {
+    min-height: 58px;
+  }
+
+  .al-ask-bar .al-ask-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 76px;
+    margin: 0 auto;
+  }
+
+  .al-ask-bar .al-ask-clear {
+    margin: 0 0 0 auto;
+  }
+
+  .al-ask-bar .al-ask-next {
+    margin: 0;
+  }
+}
+
 @media (max-width: 720px) {
   /* First row: number and marks. Second row: what to do, and the review mark */
   .al-ask-head {
@@ -541,8 +568,15 @@
     padding: 8px;
   }
 
+  /* A finger scrolls; a bar would only take room */
   .al-ask-body {
+    margin-right: 0;
     padding: 16px;
+    scrollbar-width: none;
+  }
+
+  .al-ask-body::-webkit-scrollbar {
+    display: none;
   }
 
   .al-ask-main {

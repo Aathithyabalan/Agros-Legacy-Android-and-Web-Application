@@ -36,8 +36,38 @@
   white-space: nowrap;
 }
 
+/* The clock of the section, when it has its own time */
+.al-part em {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-part em .al-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.al-part-now .al-part-ending {
+  background: var(--al-red);
+  color: #fff;
+}
+
+.al-part-now em {
+  margin-left: auto;
+}
+
 /* The arrow points down, and up when the list is open */
-.al-part-now .al-icon {
+.al-part-now > .al-icon {
   flex: none;
   width: 28px;
   height: 28px;
@@ -48,7 +78,7 @@
   transition: rotate .2s;
 }
 
-.al-part-now[aria-expanded=true] .al-icon {
+.al-part-now[aria-expanded=true] > .al-icon {
   rotate: -90deg;
 }
 
@@ -86,7 +116,12 @@
 }
 
 .al-part-list b {
+  flex: 1;
   font-weight: 500;
+}
+
+.al-part-list button:disabled {
+  cursor: default;
 }
 
 .al-part-list span {
@@ -95,7 +130,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.al-part-list button:hover,
+.al-part-list button:not(:disabled):hover,
 .al-part-list [aria-current] {
   background: var(--al-tone);
 }
