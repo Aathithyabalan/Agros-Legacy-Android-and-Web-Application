@@ -39,6 +39,7 @@
 }
 
 .al-ask-tabs {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -50,7 +51,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 16px;
+  gap: 14px 12px;
   margin-inline: 26px;
   padding: 18px 0 14px;
   border-bottom: 1px solid var(--al-line);
@@ -58,13 +59,13 @@
   color: var(--al-soft);
 }
 
-.al-ask-head > div {
+/* Text size, Clear Response and the marks stay together at the right end */
+.al-ask-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   align-self: center;
   margin: -10px 0 -10px auto;
-}
-
-.al-ask-head > div + .al-ask-marks {
-  margin-left: 0;
 }
 
 .al-ask-head h1 {
@@ -78,7 +79,6 @@
 .al-ask-marks {
   display: flex;
   gap: 6px;
-  margin-left: auto;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -287,8 +287,74 @@
   color: var(--al-ink);
 }
 
-.al-ask-bar .al-ask-clear:not(:disabled):hover {
+/* In the head of the question, next to the marks */
+.al-ask-clear {
+  position: relative;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px #c3d5cb;
+  color: var(--al-ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+/* A larger area to press than is seen */
+.al-ask-clear::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+
+.al-ask-clear:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.al-ask-clear:not(:disabled):hover {
   background: var(--al-mist);
+}
+
+/* An arrow at the outer edge of Previous and of Save & Next shows the direction. It moves a little now and then */
+.al-ask-bar .al-ask-prev,
+.al-ask-bar .al-ask-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.al-ask-bar .al-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-ask-next .al-icon,
+  .al-ask-prev:not(:disabled) .al-icon {
+    animation: al-ask-nudge 2.4s ease-in-out infinite;
+  }
+
+  .al-ask-prev .al-icon {
+    --al-ask-way: -4px;
+  }
+}
+
+@keyframes al-ask-nudge {
+  0%, 55%, 100% {
+    translate: 0;
+  }
+
+  70% {
+    translate: var(--al-ask-way, 4px);
+  }
+
+  85% {
+    translate: 0;
+  }
 }
 
 /* Always looks like a button, also on the first question, where it cannot be pressed */
@@ -338,12 +404,6 @@
 
 .al-ask-section:hover {
   background: var(--al-mint);
-}
-
-/* On a phone the header has no room for it, so it is here */
-.al-ask-bar .al-ask-submit {
-  display: none;
-  background: var(--al-green-soft);
 }
 
 .al-ask-bar .al-ask-next {
@@ -402,10 +462,41 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 960px) {
+  .al-ask-bar {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .al-ask-bar button {
+    padding-inline: 11px;
+    font-size: 15px;
+  }
+
+  .al-ask-bar .al-ask-next {
+    min-width: 0;
+  }
+
+  /* Menu: the name under the sign, both in the middle */
+  .al-ask-bar .al-ask-nav {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 72px;
+    min-height: 58px;
+    padding: 5px 8px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 720px) {
+  /* First row: number and marks. Second row: what to do, and the review mark */
   .al-ask-head {
-    flex-wrap: nowrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 10px;
     margin-inline: 16px;
     padding-block: 12px 10px;
     font-size: 14px;
@@ -413,11 +504,18 @@
   }
 
   .al-ask-head h1 {
-    flex: none;
+    grid-column: 1;
+    white-space: nowrap;
+  }
+
+  .al-ask-tools {
+    grid-area: 1 / 2;
+    justify-self: end;
+    gap: 8px;
+    margin-block: -4px;
   }
 
   .al-ask-marks {
-    flex: none;
     gap: 4px;
   }
 
@@ -439,7 +537,8 @@
   }
 
   .al-ask-tabs {
-    padding: 6px 8px;
+    gap: 8px;
+    padding: 8px;
   }
 
   .al-ask-body {
@@ -461,57 +560,94 @@
   }
 
   .al-ask-bar {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 8px;
-    padding: 10px 12px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px;
   }
 
+  .al-ask-head > p:nth-child(2) {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .al-ask-flag {
+    grid-area: 2 / 2;
+    justify-self: end;
+    padding: 2px 10px;
+    font-size: 13px;
+  }
+
+  .al-ask-section {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .al-ask-clear {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  /* One row; Save & Next is the widest */
   .al-ask-bar button {
-    min-height: 44px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 46px;
     padding: 0 8px;
     font-size: 15px;
   }
 
+  .al-ask-bar .al-ask-next {
+    flex-grow: 2;
+    margin: 0;
+  }
+
+  .al-ask-bar .al-ask-prev,
+  .al-ask-bar .al-ask-next {
+    gap: 3px;
+  }
+
+  .al-ask-bar .al-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Like Menu: the name under the sign */
   .al-ask-bar .al-ask-mark {
-    grid-column: span 7;
-    order: 2;
-  }
-
-  .al-ask-bar .al-ask-clear {
-    grid-column: span 5;
-    order: 1;
-  }
-
-  .al-ask-bar .al-ask-prev {
-    grid-column: span 5;
-    order: 3;
-  }
-
-  .al-ask-section {
-    padding: 0 12px;
-    font-size: 14px;
-  }
-
-  .al-ask-bar .al-ask-nav,
-  .al-ask-bar .al-ask-submit {
-    grid-column: span 6;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 60px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.2;
   }
 
   .al-ask-bar .al-ask-nav {
-    order: 5;
+    min-width: 60px;
     margin: 0;
   }
 
-  .al-ask-bar .al-ask-submit {
-    display: block;
-    order: 6;
+  .al-ask-bar .al-ask-sign {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 350px) {
+  .al-ask-bar {
+    gap: 4px;
+    padding-inline: 6px;
   }
 
-  .al-ask-bar .al-ask-next {
-    grid-column: span 7;
-    order: 4;
-    min-width: 0;
-    margin: 0;
+  .al-ask-bar button {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+
+  .al-ask-head h1 {
+    font-size: 17px;
+  }
+
+  .al-ask-clear {
+    padding: 0 10px;
   }
 }

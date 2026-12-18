@@ -96,6 +96,9 @@
 .al-finish-acts .al-btn {
   flex: 1 1 130px;
   min-height: 48px;
+  padding-inline: 12px;
+  font-size: 17px;
+  white-space: nowrap;
   transition: background .2s, color .2s, box-shadow .2s, translate .2s, scale .2s;
 }
 

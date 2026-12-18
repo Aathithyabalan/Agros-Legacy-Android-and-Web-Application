@@ -1,0 +1,48 @@
+/* MenuSign.css: scoped to .al-plate-* (the 3D sign of the Menu button). The colours are those of the question navigator. */
+
+.al-plate {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.al-plate-green {
+  --al-plate-a: #7ff0b8;
+  --al-plate-b: #2fc487;
+  --al-plate-c: #12734b;
+}
+
+.al-plate-peach {
+  --al-plate-a: #ffcbbd;
+  --al-plate-b: #ff9379;
+  --al-plate-c: #b94e36;
+}
+
+.al-plate-yellow {
+  --al-plate-a: #ffe58a;
+  --al-plate-b: #ffc21f;
+  --al-plate-c: #b07a00;
+}
+
+.al-plate-blue {
+  --al-plate-a: #c9ecff;
+  --al-plate-b: #6fc3f2;
+  --al-plate-c: #2374a8;
+}
+
+.al-plate-light {
+  stop-color: var(--al-plate-a);
+}
+
+.al-plate-full {
+  stop-color: var(--al-plate-b);
+}
+
+.al-plate-edge {
+  fill: var(--al-plate-c);
+}
+
+.al-plate-shine {
+  fill: #fff;
+  opacity: .75;
+}

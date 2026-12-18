@@ -5,7 +5,9 @@ import ExamQuestion from './ExamQuestion';
 import ExamReady from './ExamReady';
 import ExamResult from './ExamResult';
 import Icon from './Icon';
+import MenuSign from './MenuSign';
 import NavigatorSign from './NavigatorSign';
+import SectionMenu from './SectionMenu';
 import { useExamSession } from '../hooks/useExamSession';
 import { canFullscreen, enterFullscreen, leaveFullscreen, useFullscreen } from '../hooks/useFullscreen';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -15,13 +17,12 @@ import './ExamRoom.css';
 
 const SIZES = ['small', 'medium', 'large'];
 
-// On a phone the question palette comes in from the side
+// On a phone the question palette comes up from the bottom. A press above it closes it
 function PaletteDrawer({ onClose, children }) {
   const ref = useRef(null);
   useEffect(() => { if (!ref.current.open) ref.current.showModal(); }, []);
   return (
-    <dialog className="al-test-drawer" aria-label="All questions" ref={ref} onClose={onClose}>
-      <button type="button" className="al-test-close" onClick={onClose}><Icon name="x" />Close</button>
+    <dialog className="al-test-drawer" aria-label="Question navigator" ref={ref} onClose={onClose} onPointerDown={(e) => { if (e.clientY < ref.current.getBoundingClientRect().top) onClose(); }}>
       {children}
     </dialog>
   );
@@ -32,6 +33,7 @@ function Running({ paper, session, left, act }) {
   const [open, setOpen] = useState(null); // 'palette' (phone) or 'submit'
   const [notice, setNotice] = useState(null); // { text, ms }: what the student just did, told for a few seconds
   const narrow = useMediaQuery('(max-width: 960px)');
+  const phone = useMediaQuery('(max-width: 720px)');
   const [side, setSide] = useState('start'); // the palette on a wide screen: 'start' (open), 'closed' or 'opened' again
   const [only, setOnly] = useState(null); // the navigator shows only the questions in this state
   const sideOpen = !narrow && side !== 'closed';
@@ -40,14 +42,7 @@ function Running({ paper, session, left, act }) {
   const states = paper.questions.map((_, i) => stateOf(session, i));
   const { at } = session;
 
-  // The open section's tab is always in view, also when there is no room for all of them
-  const tabsRef = useRef(null);
   const openSubject = paper.questions[at].subject;
-  useEffect(() => {
-    const row = tabsRef.current;
-    const tab = row.querySelector('[aria-current]');
-    row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
-  }, [openSubject]);
 
   // Switching tabs and leaving full screen are counted, and the student is told about it
   useEffect(() => {
@@ -87,18 +82,20 @@ function Running({ paper, session, left, act }) {
       <button type="button" aria-label="Larger text" disabled={size === SIZES.length - 1} onClick={() => setSize(size + 1)}>A+</button>
     </div>
   );
-  const palette = <ExamPalette paper={paper} states={states} current={at} only={only} onOnly={setOnly} onPick={go} onClose={narrow ? undefined : () => setSide('closed')} focusClose={side === 'opened'}>{narrow && textSize}</ExamPalette>;
+  const palette = <ExamPalette paper={paper} states={states} current={at} only={only} onOnly={setOnly} onPick={go} onClose={narrow ? close : () => setSide('closed')} focusClose={side === 'opened'}>{narrow && textSize}</ExamPalette>;
 
-  const openNavigator = !sideOpen && <button type="button" className="al-ask-nav" aria-label="Open question navigator" autoFocus={!narrow} onClick={() => (narrow ? setOpen('palette') : setSide('opened'))}><NavigatorSign />{narrow ? 'Questions' : 'Question navigator'}</button>;
-  const tabs = (
-    <nav className="al-test-tabs" aria-label="Sections" ref={tabsRef}>
-      {paper.subjects.map(({ id, name, tone }) => {
-        const mine = states.filter((_, i) => paper.questions[i].subject === id);
-        const answered = mine.filter((s) => s === 'answered' || s === 'both').length;
-        const current = openSubject === id;
-        const openFirst = () => { if (!current) go(paper.questions.findIndex((q) => q.subject === id)); };
-        return <button key={id} type="button" className={`al-tone-${tone}`} aria-current={current ? 'true' : undefined} aria-label={`${name}, ${answered} of ${mine.length} answered`} onClick={openFirst}>{name}<span>{answered}/{mine.length}</span></button>;
-      })}
+  const openNavigator = !sideOpen && <button type="button" className="al-ask-nav" aria-label={narrow ? 'Menu: open question navigator' : 'Open question navigator'} autoFocus={!narrow} onClick={() => (narrow ? setOpen('palette') : setSide('opened'))}>{narrow ? <><MenuSign />Menu</> : <><NavigatorSign />Question navigator</>}</button>;
+  const sections = paper.subjects.map(({ id, name, tone }) => {
+    const mine = states.filter((_, i) => paper.questions[i].subject === id);
+    return { id, name, tone, count: mine.length, answered: mine.filter((s) => s === 'answered' || s === 'both').length };
+  });
+  const openSection = (id) => { if (id !== openSubject) go(paper.questions.findIndex((q) => q.subject === id)); };
+  // All sections are in view; on a phone, which has no room for that, they are in a list
+  const tabs = phone ? <SectionMenu sections={sections} current={openSubject} onPick={openSection} /> : (
+    <nav className="al-test-tabs" aria-label="Sections">
+      {sections.map(({ id, name, tone, answered, count: all }) => (
+        <button key={id} type="button" className={`al-tone-${tone}`} aria-current={id === openSubject ? 'true' : undefined} aria-label={`${name}, ${answered} of ${all} answered`} onClick={() => openSection(id)}><b>{name}</b> <span>{answered}/{all}</span></button>
+      ))}
     </nav>
   );
 
@@ -115,7 +112,7 @@ function Running({ paper, session, left, act }) {
         </dl>
         {canFullscreen() && !full && <button type="button" className="al-test-full al-tip" aria-label="Go to full screen" data-tip="Go to full screen" onClick={enterFullscreen}><Icon name="corners-out" /></button>}
         <p className={`al-test-time${ending ? ' al-test-ending' : ''}`} role="timer"><span>Time left</span><b>{timeText(left)}</b></p>
-        <button type="button" className="al-test-submit" onClick={submit}>Submit test</button>
+        <button type="button" className="al-test-submit" onClick={submit}>Submit<span> test</span></button>
       </header>
       <main className="al-test-main">
         <ExamQuestion paper={paper} session={session} act={act} onEnd={submit} onMark={(i) => setNotice({ text: `Question ${i + 1} is marked for review.`, ms: 2500 })} onFinishSection={finishSection} navigator={openNavigator} textSize={!narrow && textSize}>{tabs}</ExamQuestion>
@@ -131,9 +128,10 @@ function Running({ paper, session, left, act }) {
   );
 }
 
-// A test from instructions to result (al-test-*). The attempt is kept on this device (hooks/useExamSession.js).
-export default function ExamRoom({ paper }) {
-  const { session, running, left, act, start, reset } = useExamSession(paper);
+// A test from instructions to result (al-test-*). The attempt is kept on this device (hooks/useExamSession.js),
+// but not with keep={false}, for a preview.
+export default function ExamRoom({ paper, keep = true }) {
+  const { session, running, left, act, start, reset } = useExamSession(paper, keep);
 
   useEffect(() => {
     const before = document.title;

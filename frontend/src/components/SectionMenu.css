@@ -1,0 +1,105 @@
+/* SectionMenu.css: scoped to .al-part-* (the list of sections of a test on phones). Colours and sizes come from styles/theme.css. */
+
+.al-part {
+  flex: 1;
+  min-width: 0;
+}
+
+.al-part-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 50px;
+  padding: 5px 8px 5px 14px;
+  border-radius: 16px;
+  background: var(--al-tone);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.al-part-now > span {
+  display: grid;
+  min-width: 0;
+}
+
+.al-part-now small {
+  font-size: 13px;
+}
+
+.al-part-now b {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The arrow points down, and up when the list is open */
+.al-part-now .al-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  rotate: 90deg;
+  transition: rotate .2s;
+}
+
+.al-part-now[aria-expanded=true] .al-icon {
+  rotate: -90deg;
+}
+
+/* Under the whole row, over the question */
+.al-part-list {
+  position: absolute;
+  z-index: 7;
+  top: calc(100% + 6px);
+  left: 8px;
+  right: 8px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 30px #06402f2e;
+  list-style: none;
+}
+
+.al-part-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--al-tone-pale);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.al-part-list b {
+  font-weight: 500;
+}
+
+.al-part-list span {
+  flex: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-part-list button:hover,
+.al-part-list [aria-current] {
+  background: var(--al-tone);
+}
+
+.al-part-list [aria-current] b {
+  font-weight: 600;
+}

@@ -164,47 +164,47 @@
 }
 
 .al-test-tabs {
-  display: flex;
+  display: grid;
   flex: 1;
-  gap: 6px;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 8px;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
-.al-test-tabs::-webkit-scrollbar {
-  display: none;
-}
-
+/* Every section has its own colour, so that all of them look like buttons */
 .al-test-tabs button {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
+  min-width: 0;
   min-height: 46px;
-  padding: 0 20px;
+  padding: 4px 18px;
   border-radius: 23px;
+  background: var(--al-tone-pale);
   font-size: 16px;
-  font-weight: 500;
-  color: var(--al-soft);
-  white-space: nowrap;
-  transition: background .2s;
+  line-height: 1.2;
+  text-align: center;
+  transition: background .2s, box-shadow .2s;
 }
 
 .al-test-tabs button:hover {
-  background: var(--al-tone-pale);
+  box-shadow: inset 0 0 0 2px var(--al-tone);
 }
 
-.al-test-tabs [aria-current],
-.al-test-tabs [aria-current]:hover {
+.al-test-tabs [aria-current] {
   background: var(--al-tone);
-  color: var(--al-ink);
+}
+
+.al-test-tabs b {
+  font-weight: 500;
+}
+
+.al-test-tabs [aria-current] b {
   font-weight: 600;
 }
 
 .al-test-tabs span {
-  font-weight: 500;
+  margin-left: 4px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .al-test-main {
@@ -229,42 +229,37 @@
 }
 
 .al-test-drawer {
-  width: min(350px, 92vw);
-  max-width: none;
-  height: 100%;
+  width: 100%;
+  max-width: 560px;
+  height: min(680px, 86dvh);
   max-height: none;
-  margin: 0 0 0 auto;
-  padding: 10px 18px 18px;
+  margin: auto auto 0;
+  padding: 12px 18px 16px;
   border: 0;
-  border-radius: 28px 0 0 28px;
+  border-radius: 28px 28px 0 0;
   background: #fff;
   color: var(--al-ink);
 }
 
 .al-test-drawer[open] {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 8px;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .al-test-drawer::backdrop {
   background: #04291eb3;
 }
 
-.al-test-close {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 10px;
-  font-size: 16px;
-  font-weight: 600;
+@media (prefers-reduced-motion: no-preference) {
+  .al-test-drawer[open] {
+    animation: al-test-up .28s cubic-bezier(.2, .8, .3, 1);
+  }
 }
 
-.al-test-close .al-icon {
-  width: 20px;
-  height: 20px;
+@keyframes al-test-up {
+  from {
+    translate: 0 100%;
+  }
 }
 
 .al-test-note {
@@ -289,12 +284,12 @@
 
 @media (max-width: 1400px) {
   .al-test-tabs {
-    gap: 2px;
+    gap: 6px;
   }
 
   .al-test-tabs button {
-    gap: 8px;
-    padding: 0 15px;
+    padding: 4px 12px;
+    font-size: 15px;
   }
 }
 
@@ -319,7 +314,13 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .al-test {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* First row: title and the full screen button. Second row: the counts, the time and Submit */
   .al-test-top {
     flex-wrap: wrap;
     gap: 6px;
@@ -327,44 +328,90 @@
     border-radius: 20px;
   }
 
-  .al-test {
-    gap: 8px;
-    padding: 8px;
-  }
-
-  /* First row: title and the full screen button. Second row: the counts and the time */
   .al-test-name {
     flex: 1 1 calc(100% - 60px);
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .al-test-name img {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
   }
 
   .al-test-name p {
     font-size: 16px;
   }
 
+  .al-test-full {
+    width: 44px;
+    height: 44px;
+  }
+
   .al-test-log {
-    flex: 1;
+    flex: 1 0 120px;
     order: 1;
+    gap: 4px;
   }
 
   .al-test-log div {
-    flex: 1;
+    flex: 1 0 auto;
     justify-content: center;
-    min-height: 40px;
-    padding: 0 8px;
+    gap: 3px;
+    min-height: 44px;
+    padding: 0 7px;
+  }
+
+  .al-test-log dt {
+    font-size: 14px;
+  }
+
+  .al-test-log dd {
+    font-size: 15px;
   }
 
   .al-test-time {
     order: 1;
-    min-height: 40px;
-    padding: 0 14px;
+    min-height: 44px;
+    padding: 0 11px;
   }
 
-  .al-test-tabs button {
-    padding: 0 16px;
+  .al-test-time b {
+    font-size: 17px;
   }
 
   .al-test-submit {
+    order: 1;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .al-test-submit span {
     display: none;
+  }
+
+  /* Over the buttons at the bottom, so that the time stays in view */
+  .al-test-note {
+    top: auto;
+    bottom: 90px;
+  }
+}
+
+@media (max-width: 350px) {
+  .al-test-log div {
+    padding: 0 4px;
+  }
+
+  .al-test-time {
+    padding: 0 8px;
+  }
+
+  .al-test-time b {
+    font-size: 15px;
+  }
+
+  .al-test-submit {
+    padding: 0 10px;
   }
 }

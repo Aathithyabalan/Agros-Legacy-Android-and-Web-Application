@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
+import Icon from './Icon';
 import MathText from './MathText';
 import QuestionMaterial, { Passage } from './QuestionMaterial';
 import { isPicked } from '../utils/examSession';
 import { assetUrl } from '../utils/assetUrl';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import './ExamQuestion.css';
 
 const LETTERS = 'ABCD';
@@ -49,6 +51,7 @@ export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFin
   const pick = session.picks[index];
   const marked = !!session.marked[index];
   const both = marked && pick != null ? ' al-ask-both' : ''; // yellow, as in the navigator
+  const phone = useMediaQuery('(max-width: 720px)'); // short names, so that all buttons fit in one row
   const titleRef = useRef(null);
   const bodyRef = useRef(null);
   const shown = useRef(index);
@@ -77,14 +80,17 @@ export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFin
       <div className="al-ask-card">
         <div className="al-ask-tabs">
           {children}
-          <button type="button" className="al-ask-section" onClick={onFinishSection}>Finish section</button>
+          <button type="button" className="al-ask-section" aria-label="Finish section" onClick={onFinishSection}>{phone ? 'Finish' : 'Finish section'}</button>
         </div>
         <header className="al-ask-head">
           <h1 ref={titleRef} tabIndex={-1}>Question {index + 1}</h1>
           <p>{KINDS[question.type] ?? 'Choose one answer'}</p>
-          {marked && <p className={`al-ask-flag${both}`}>{both ? 'Answered and marked for review' : 'Marked for review'}</p>}
-          {textSize}
-          <p className="al-ask-marks"><span>+{paper.marks.right}</span><span>−{paper.marks.wrong}</span></p>
+          {marked && <p className={`al-ask-flag${both}`}>{both ? 'Answered, marked' : 'Marked'}</p>}
+          <div className="al-ask-tools">
+            {textSize}
+            <button type="button" className="al-ask-clear" aria-label="Clear response" disabled={pick == null} onClick={() => act({ type: 'clear' })}>{phone ? 'Clear' : 'Clear Response'}</button>
+            <p className="al-ask-marks"><span>+{paper.marks.right}</span><span>−{paper.marks.wrong}</span></p>
+          </div>
         </header>
         <div className="al-ask-body" ref={bodyRef}>
           {/* Always one column, from top to bottom: passage, question, table or picture, answers */}
@@ -99,12 +105,10 @@ export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFin
         </div>
       </div>
       <footer className="al-ask-bar">
-        <button type="button" className="al-ask-prev" disabled={index === 0} onClick={() => act({ type: 'go', index: index - 1, count })}>Previous</button>
-        <button type="button" className={`al-ask-mark${marked ? ' al-ask-marked' : ''}${both}`} onClick={toggleMark}><Bookmark />{marked ? 'Remove review mark' : 'Mark for Review'}</button>
-        <button type="button" className="al-ask-clear" disabled={pick == null} onClick={() => act({ type: 'clear' })}>Clear Response</button>
+        <button type="button" className="al-ask-prev" disabled={index === 0} onClick={() => act({ type: 'go', index: index - 1, count })} aria-label="Previous question"><Icon name="caret-left" />{phone ? 'Prev' : 'Previous'}</button>
+        <button type="button" className={`al-ask-mark${marked ? ' al-ask-marked' : ''}${both}`} aria-label={marked ? 'Marked for review. Remove review mark' : 'Mark for review'} onClick={toggleMark}><Bookmark />{marked ? (phone ? 'Marked' : 'Remove review mark') : (phone ? 'Mark' : 'Mark for Review')}</button>
         {navigator}
-        <button type="button" className="al-ask-next" onClick={next}>Save &amp; Next</button>
-        <button type="button" className="al-ask-submit" onClick={onEnd}>Submit test</button>
+        <button type="button" className="al-ask-next" onClick={next}>Save &amp; Next<Icon name="caret-right" /></button>
       </footer>
     </section>
   );
