@@ -1,0 +1,115 @@
+/* VideoPlayer.css: scoped to .al-video-* (a video with our own buttons). Colours and sizes come from styles/theme.css. */
+
+.al-video {
+  background: #04291e;
+}
+
+.al-video video {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 170px);
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.al-video-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #fff;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-video-bar span {
+  flex: none;
+  color: var(--al-soft);
+}
+
+.al-video-play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--al-deep);
+  color: #fff;
+}
+
+.al-video-play:hover {
+  background: var(--al-leaf);
+}
+
+.al-video-sound {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--al-mist);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.al-video-sound:hover {
+  background: var(--al-mint);
+}
+
+.al-video-seek {
+  appearance: none;
+  flex: 1;
+  width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.al-video-seek::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--al-leaf) var(--al-pct, 0%), var(--al-line) var(--al-pct, 0%));
+}
+
+.al-video-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--al-deep);
+}
+
+.al-video-seek::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--al-line);
+}
+
+.al-video-seek::-moz-range-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--al-leaf);
+}
+
+.al-video-seek::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--al-deep);
+}
+
+@media (max-width: 600px) {
+  .al-video-bar {
+    gap: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .al-video-sound {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

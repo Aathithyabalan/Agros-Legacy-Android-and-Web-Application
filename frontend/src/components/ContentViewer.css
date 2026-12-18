@@ -45,8 +45,7 @@
   min-height: 0;
 }
 
-#al-view-body>img,
-#al-view-body>video {
+#al-view-body>img {
   width: 100%;
   max-height: calc(100dvh - 100px);
   object-fit: contain;

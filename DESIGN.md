@@ -29,8 +29,8 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 
 - The page and the footer are white.
 - Cards in one row each take a different card colour. A button on a coloured card uses that card's colour.
-- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (green leaf: answered, peach with a round base: not answered, blue circle: marked for review, yellow circle with a tick: answered and marked, white square: not visited), so nobody has to rely on colour alone.
-- The test screen has the **layout of real government computer exams**, because students must feel at home: section tabs and the time on top (no logo or menu), the question in its own white box, options with a round button, the palette on the right, and the buttons Save & Next, Mark for Review & Next, Clear Response and Previous. Only the look is ours: white, calm, few lines.
+- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (green leaf: answered, peach diamond: not answered, blue bookmark: marked for review, yellow circle with a tick: answered and marked, empty white square: not visited), so nobody has to rely on colour alone.
+- The test screen has the **layout of real government computer exams**, because students must feel at home: three cards with a clear gap: the header (small picture, title of the test, counts and time, no logo or menu), the question with the section tabs on top, and the footer with the buttons; the question in its own white box with everything in one column from top to bottom (passage, question, table or picture, answers; never side by side, and the answers always one under another, pictures too), options with a round button, the palette on the right (it can be closed and opened), and the buttons Save & Next, Mark for Review (stays on the question), Clear Response, Finish section and Previous. Submit test is in the header, and the palette is called Question navigator. Only the look is ours: white, calm, few lines.
 - Do not use the bright green of the logo for buttons or large areas, and do not mix black into the greens.
 
 ## Type and shape
@@ -41,14 +41,24 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 - Large cards: corner `--al-r`. Page edge: `--al-pad`. Between sections: `--al-gap`.
 - Movement is short and calm, and stops for people who ask their device for less movement.
 
+## Never the browser's own look
+
+Everything a person sees or presses has our own design, on every page, in the admin and in the app. Nothing is left in the browser's style:
+
+- **Scrollbars, checkboxes and tooltips:** already made, in `frontend/src/index.css` (scrollbars are automatic, `al-check`, `al-tip` with `data-tip`). Never `title=` on an element.
+- **Dropdowns, date pickers, time pickers, colour pickers, file choosers, number arrows:** build our own component. Never `<select>`, `type="date"`, `type="time"`, `type="number"` or a bare `type="file"`.
+- **Messages and questions:** our own pop-up window. Never `alert`, `confirm` or `prompt`.
+- **Videos and sliders:** our own buttons (`VideoPlayer.jsx`). Never `controls`.
+- Every one of these must work with the keyboard and on a phone, with a name for screen readers.
+
 ## How styles are written
 
 1. **Never inline.** No `style=` anywhere; ESLint stops the build. For a value that changes, use a class (`al-pct-64` in `styles/utilities.css` for a 64% bar).
 2. **One stylesheet for each component**, next to it: `FaqSection.jsx` and `FaqSection.css`.
 3. **Every name starts with `al-`, then the component's own short name**: `al-faq-panel`, `al-plan-card`. This covers classes, ids, CSS variables and animations.
-4. **A name belongs to one stylesheet.** Check that a short name is free before using it. Taken: `nav` `hero` `phone` `file` `news` `offer` `exam` `plan` `study` `how` `prep` `prog` `fact` `rev` `article` `end` `faq` `foot` `chat` `view` `test` `ready` `ask` `field` `mat` `pal` `finish` `result`.
-5. **Shared pieces** are only in `src/index.css`: `al-root`, `al-main`, `al-btn`, `al-icon`, `al-avatar`, `al-clock`, `al-arrows`, `al-note`, `al-section-head`, `al-underline`, `al-sr-only`, and the card colours `al-tone-sun`, `al-tone-green`, `al-tone-blue`, `al-tone-peach` (the component reads `--al-tone` and `--al-tone-pale`).
+4. **A name belongs to one stylesheet.** Check that a short name is free before using it. Taken: `nav` `hero` `phone` `file` `news` `offer` `exam` `plan` `study` `how` `prep` `prog` `fact` `rev` `article` `end` `faq` `foot` `chat` `view` `test` `ready` `ask` `field` `mat` `pal` `finish` `result` `video` `math` `sign`.
+5. **Shared pieces** are only in `src/index.css`: `al-root`, `al-main`, `al-btn`, `al-icon`, `al-avatar`, `al-clock`, `al-arrows`, `al-note`, `al-section-head`, `al-underline`, `al-check`, `al-tip`, `al-sr-only`, and the card colours `al-tone-sun`, `al-tone-green`, `al-tone-blue`, `al-tone-peach` (the component reads `--al-tone` and `--al-tone-pale`).
 6. **States** are `al-is-*` (`al-is-open`) and always written together with the component's own class.
 7. **No bare element rules** (`button { }`, `h2 { }`). Start from a class.
 
-`npm test` checks rules 1, 3, 4 and 7 in `frontend/tests/styleIsolation.test.mjs`.
+`npm test` checks rules 1, 3, 4 and 7, and that nothing has the browser's own look, in `frontend/tests/styleIsolation.test.mjs`.

@@ -41,5 +41,6 @@ The sample test is at `/?exam=agriculture-sample`. It has every type of question
 ## Conventions
 
 - Scoped styles: each component has its own stylesheet with its own class prefix, and never an inline style. See [DESIGN.md](DESIGN.md).
+- Never the browser's own look: scrollbars, dropdowns, date and time pickers, checkboxes, tooltips, pop-ups and video buttons are all our own design. See [DESIGN.md](DESIGN.md).
 - Rules without a screen (prices, marks) go into `src/utils` with a test.
 - Prices, ranks, reviews and study material are samples for now. They are in the `*Content.js` files, and the sample test in `examPapers.js`, until the server provides them.

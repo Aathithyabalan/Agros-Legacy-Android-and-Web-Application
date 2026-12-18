@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import BuyPanel from './BuyPanel';
 import FileRow from './FileRow';
 import Icon from './Icon';
+import VideoPlayer from './VideoPlayer';
 import { ARTICLES } from './articlesContent';
 import { EXAM_PLANS, PLANS } from './planContent';
 import { MATERIAL, pictureOf, videoOf } from './studyContent';
@@ -11,7 +12,7 @@ import './ContentViewer.css';
 
 function FileView({ kind, index }) {
   const item = MATERIAL[kind][index];
-  if (kind === 'video') return <video key={item.file} src={assetUrl(videoOf(index))} poster={assetUrl(pictureOf(kind, index))} controls autoPlay muted playsInline />;
+  if (kind === 'video') return <VideoPlayer key={item.file} src={assetUrl(videoOf(index))} poster={assetUrl(pictureOf(kind, index))} />;
   if (kind === 'image') return <img src={assetUrl(pictureOf(kind, index))} alt={item.name} />;
   return <div className="al-view-list">{item.items.map(([k, i]) => <FileRow key={`${k} ${i}`} kind={k} index={i} />)}</div>;
 }

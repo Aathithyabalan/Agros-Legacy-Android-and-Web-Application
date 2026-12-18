@@ -63,7 +63,6 @@
   scroll-snap-stop: always;
   padding: 2px 18px 8px;
   overflow-y: auto;
-  scrollbar-width: none;
   display: flex;
   flex-direction: column;
 }
