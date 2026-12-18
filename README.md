@@ -38,6 +38,8 @@ npm run build      # lint, then build into dist/
 
 The sample test is at `/?exam=agriculture-sample`. It has every type of question; `frontend/src/components/examPapers.js` describes them.
 
+To see it on phones and a tablet side by side, open `/?preview=agriculture-sample`. The frames are live, and nothing done in them is saved. The admin's question console will use the same piece: `<DevicePreview src={examTryLink(id)} />` (`components/DevicePreview.jsx`).
+
 ## Conventions
 
 - Scoped styles: each component has its own stylesheet with its own class prefix, and never an inline style. See [DESIGN.md](DESIGN.md).

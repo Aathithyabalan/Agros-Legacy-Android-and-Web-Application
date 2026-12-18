@@ -16,14 +16,15 @@ const save = (paper, session) => {
 
 // An attempt at a test, kept on this device: a reload carries on where it stopped and the clock keeps running meanwhile.
 // When the server exists, it must keep the clock and the answers; this hook is the place to connect it.
-export function useExamSession(paper) {
+// With keep = false (a preview) nothing is read or written, so it never touches the attempt of a student on this device.
+export function useExamSession(paper, keep = true) {
   const [session, setSession] = useState(() => {
-    const saved = load(paper);
+    const saved = keep ? load(paper) : null;
     return saved && examReducer(saved, { type: 'tick' }, Date.now());
   });
   const [now, setNow] = useState(() => Date.now());
 
-  useEffect(() => { save(paper, session); }, [paper, session]);
+  useEffect(() => { if (keep) save(paper, session); }, [paper, session, keep]);
 
   const act = useCallback((action) => setSession((s) => s && examReducer(s, action, Date.now())), []);
   const running = !!session && !session.finishedAt;
