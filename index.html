@@ -42,7 +42,7 @@ header .auth{display:flex;gap:8px;flex:none}header .btn{min-height:42px;padding:
 .copy{align-self:start;padding:calc(11.5vw + 2.4svh) 0 0 clamp(14px,3vw,56px)}
 .copy h1{font-size:clamp(34px,3.25vw,60px);letter-spacing:-.03em;line-height:1.02}
 .copy p{font-size:clamp(18px,1.45vw,21px);max-width:21em;margin:14px 0 22px;color:#0b2e23}
-.two{display:flex;flex-wrap:wrap;gap:10px}.copy .btn:first-child{background:var(--deep);color:#fff}.copy .btn:first-child:hover{background:var(--leaf)}.alt{background:#fff}.copy .alt{box-shadow:inset 0 0 0 1.500px #b9cfc3}.alt:hover{background:#e9f7ee}
+.two{display:flex;flex-wrap:wrap;gap:10px}.copy .btn:first-child{background:#d1470b;color:#fff}.copy .btn:first-child:hover{background:#b53b06}.alt{background:#fff}.copy .alt{box-shadow:inset 0 0 0 1.500px #b9cfc3}.alt:hover{background:#e9f7ee}
 .stand{position:relative;justify-self:center;translate:0 0;align-self:end;z-index:1}
 header{transition:background .25s}
 .thing{position:absolute;font-weight:600;font-size:17px;line-height:1.2;text-align:left;transition:translate .3s cubic-bezier(.2,.8,.2,1)}.thing:hover{translate:0 -8px}.thing small{display:block;font-weight:400;font-size:14px}.thing>span{position:relative;z-index:1}
@@ -434,6 +434,14 @@ header{gap:8px}.logo img{height:auto;width:clamp(120px,36vw,150px)}header .btn{p
 .fpanel .fctl button:hover{background:color-mix(in srgb,var(--on) 10%,transparent);border-color:var(--on)}
 .fpanel :focus-visible{outline-color:var(--on)}
 .fnum span{padding-right:.07em}.fnum small{margin-left:4px!important}
+/* old price, saving and discount badge on the price cards */
+.tk header{position:relative}
+.cut{position:absolute;top:18px;right:18px;padding:5px 11px;border-radius:20px;background:#d1470b;color:#fff;font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap}
+.tk .cost{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:2px 10px}
+.tk .cost s{font-size:19px;color:var(--soft);text-decoration-thickness:1.5px}
+.tk .cost .per{flex:1 0 100%;display:flex;justify-content:space-between;margin:0}
+.tk .cost em{font-style:normal;font-weight:600;color:#b53b06}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -840,10 +848,11 @@ const holder=(id,box,what)=>$(id).onclick=()=>{const on=document.querySelector(b
 holder('hold','.news','updates');holder('rhold','#reviews','reviews');
 
 /* Test series and courses: sample prices. Real prices must come from the server */
-const EX=[['TNPSC','AO, HO and AAO','#ffcf3f',[40,1499,4999]],['ICAR','JRF, SRF and NET','#8fdcb0',[35,1299,4499]],['IBPS AFO','Agriculture Field Officer','#9ad3ef',[25,999,3499]],['NABARD','Agriculture papers','#ffb3a0',[30,1199,3999]]];
+// Sample data: [tests, test series price, course price, old test series price, old course price]. The discount badge is worked out from these.
+const EX=[['TNPSC','AO, HO and AAO','#ffcf3f',[40,1499,4999,1999,6999]],['ICAR','JRF, SRF and NET','#8fdcb0',[35,1299,4499,1799,5999]],['IBPS AFO','Agriculture Field Officer','#9ad3ef',[25,999,3499,1499,4999]],['NABARD','Agriculture papers','#ffb3a0',[30,1199,3999,1499,4999]]];
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');let plan='t';
 function tickets(){
-  $('tickets').innerHTML=EX.map(([n,d,c,[t,p,q]],i)=>`<article class="tk" style="--c:${c}"><div><header><h3>${n}</h3><small>${d}</small></header><ul>${(plan==='t'?[`${t} full tests`,'Every answer explained','See your weak subjects']:[`${t} full tests`,'Video classes','PDF notes for each chapter','Ask your doubts in chat']).map(x=>`<li>${icon('check-circle')}${x}</li>`).join('')}</ul></div><footer><div class="cost"><b>${inr(plan==='t'?p:q)}</b><span>for ${plan==='t'?'6':'12'} months</span></div><button class="btn" data-buy="${i}" aria-label="Buy ${n} ${plan==='t'?'test series':'course'}">Buy ${plan==='t'?'test series':'course'}</button></footer></article>`).join('');
+  $('tickets').innerHTML=EX.map(([n,d,c,[t,p,q,op,oq]],i)=>{const now=plan==='t'?p:q,old=plan==='t'?op:oq,sale=old>now;return `<article class="tk" style="--c:${c}"><div><header><h3>${n}</h3><small>${d}</small>${sale?`<span class="cut">${Math.round((1-now/old)*100)}% off</span>`:''}</header><ul>${(plan==='t'?[`${t} full tests`,'Every answer explained','See your weak subjects']:[`${t} full tests`,'Video classes','PDF notes for each chapter','Ask your doubts in chat']).map(x=>`<li>${icon('check-circle')}${x}</li>`).join('')}</ul></div><footer><div class="cost"><b>${inr(now)}</b>${sale?`<s><span class="vh">Old price </span>${inr(old)}</s>`:''}<span class="per">for ${plan==='t'?'6':'12'} months${sale?`<em>Save ${inr(old-now)}</em>`:''}</span></div><button class="btn" data-buy="${i}" aria-label="Buy ${n} ${plan==='t'?'test series':'course'}">Buy ${plan==='t'?'test series':'course'}</button></footer></article>`}).join('');
   for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.p===plan);
 }
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){plan=b.dataset.p;tickets()}});tickets();
