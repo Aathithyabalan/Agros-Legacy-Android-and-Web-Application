@@ -7,7 +7,6 @@ import ExamResult from './ExamResult';
 import Icon from './Icon';
 import { useExamSession } from '../hooks/useExamSession';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { assetUrl } from '../utils/assetUrl';
 import { LAST_MINUTES, stateOf, timeText } from '../utils/examSession';
 import './ExamRoom.css';
 
@@ -35,6 +34,15 @@ function Running({ paper, session, left, act }) {
   const states = paper.questions.map((_, i) => stateOf(session, i));
   const { at } = session;
 
+  // The open section's tab is always in view, also when there is no room for all of them
+  const tabsRef = useRef(null);
+  const openSubject = paper.questions[at].subject;
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row.querySelector('[aria-current]');
+    row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
+  }, [openSubject]);
+
   // Leaving the page is counted, and the student is told about it on coming back
   useEffect(() => {
     const onChange = () => {
@@ -56,29 +64,29 @@ function Running({ paper, session, left, act }) {
     act({ type: 'go', index, count });
     close();
   };
-  const palette = <ExamPalette paper={paper} states={states} current={at} all={narrow} onPick={go} onSubmit={submit} />;
+  const textSize = (
+    <div className="al-test-size" role="group" aria-label="Text size">
+      <button type="button" aria-label="Smaller text" disabled={size === 0} onClick={() => setSize(size - 1)}>A−</button>
+      <button type="button" aria-label="Larger text" disabled={size === SIZES.length - 1} onClick={() => setSize(size + 1)}>A+</button>
+    </div>
+  );
+  const palette = <ExamPalette paper={paper} states={states} current={at} all={narrow} onPick={go} onSubmit={submit}>{textSize}</ExamPalette>;
 
   return (
     <div className={`al-test al-ask-${SIZES[size]}`}>
       <header className="al-test-top">
-        <img src={assetUrl('images/logo-wide.png')} width="2033" height="438" alt="Agros Legacy" />
-        <b className="al-test-title">{paper.title}</b>
-        <div className="al-test-size" role="group" aria-label="Text size">
-          <button type="button" aria-label="Smaller text" disabled={size === 0} onClick={() => setSize(size - 1)}>A−</button>
-          <button type="button" aria-label="Larger text" disabled={size === SIZES.length - 1} onClick={() => setSize(size + 1)}>A+</button>
-        </div>
+        <nav className="al-test-tabs" aria-label="Sections" ref={tabsRef}>
+          {paper.subjects.map(({ id, name, tone }) => {
+            const mine = states.filter((_, i) => paper.questions[i].subject === id);
+            const answered = mine.filter((s) => s === 'answered' || s === 'both').length;
+            const current = openSubject === id;
+            const openFirst = () => { if (!current) go(paper.questions.findIndex((q) => q.subject === id)); };
+            return <button key={id} type="button" className={`al-tone-${tone}`} aria-current={current ? 'true' : undefined} aria-label={`${name}, ${answered} of ${mine.length} answered`} onClick={openFirst}>{name}<span>{answered}/{mine.length}</span></button>;
+          })}
+        </nav>
         <p className={`al-test-time${ending ? ' al-test-ending' : ''}`} role="timer"><span>Time left</span><b>{timeText(left)}</b></p>
         {narrow && <button type="button" className="al-test-all" aria-label="All questions" onClick={() => setOpen('palette')}><Icon name="list" /></button>}
       </header>
-      <nav className="al-test-tabs" aria-label="Sections">
-        {paper.subjects.map(({ id, name, tone }) => {
-          const mine = states.filter((_, i) => paper.questions[i].subject === id);
-          const answered = mine.filter((s) => s === 'answered' || s === 'both').length;
-          const current = paper.questions[at].subject === id;
-          const openFirst = () => { if (!current) go(paper.questions.findIndex((q) => q.subject === id)); };
-          return <button key={id} type="button" className={`al-tone-${tone}`} aria-current={current ? 'true' : undefined} aria-label={`${name}, ${answered} of ${mine.length} answered`} onClick={openFirst}>{name}<span>{answered}/{mine.length}</span></button>;
-        })}
-      </nav>
       <main className="al-test-main">
         <ExamQuestion paper={paper} session={session} act={act} onEnd={submit} />
         {!narrow && <aside className="al-test-side" aria-label="Question palette">{palette}</aside>}

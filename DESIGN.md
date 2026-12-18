@@ -29,8 +29,8 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 
 - The page and the footer are white.
 - Cards in one row each take a different card colour. A button on a coloured card uses that card's colour.
-- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (green leaf: answered, peach with a round base: not answered, blue circle: marked for review, the same with a tick: answered and marked, white square: not visited), so nobody has to rely on colour alone.
-- The test screen has the **layout of real government computer exams**, because students must feel at home: section tabs on top, options with a round button, the palette on the right, and the buttons Save & Next, Mark for Review & Next, Clear Response and Previous. Only the look is ours: white, calm, few lines.
+- In a test, every subject has one card colour, and every state of a question has its own **shape and colour** (green leaf: answered, peach with a round base: not answered, blue circle: marked for review, yellow circle with a tick: answered and marked, white square: not visited), so nobody has to rely on colour alone.
+- The test screen has the **layout of real government computer exams**, because students must feel at home: section tabs and the time on top (no logo or menu), the question in its own white box, options with a round button, the palette on the right, and the buttons Save & Next, Mark for Review & Next, Clear Response and Previous. Only the look is ours: white, calm, few lines.
 - Do not use the bright green of the logo for buttons or large areas, and do not mix black into the greens.
 
 ## Type and shape

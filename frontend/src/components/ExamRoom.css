@@ -2,11 +2,12 @@
 
 .al-test {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
-  padding: 0 clamp(14px, 2.2vw, 36px) 18px;
+  padding: 0 clamp(12px, 1.6vw, 24px) 18px;
   overflow: hidden;
+  background: var(--al-mist);
 }
 
 .al-test-top {
@@ -14,23 +15,6 @@
   align-items: center;
   gap: 18px;
   min-height: 72px;
-}
-
-.al-test-top > img {
-  flex: none;
-  width: auto;
-  height: 36px;
-}
-
-.al-test-title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--al-soft);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .al-test-size {
@@ -65,7 +49,7 @@
   min-height: 46px;
   padding: 0 20px;
   border-radius: 23px;
-  background: #fff3cd;
+  background: var(--al-sun);
   font-size: 16px;
 }
 
@@ -88,7 +72,7 @@
   height: 46px;
   padding: 0;
   border-radius: 50%;
-  background: var(--al-mist);
+  background: #fff;
 }
 
 .al-test-all .al-icon {
@@ -98,8 +82,9 @@
 
 .al-test-tabs {
   display: flex;
-  gap: 8px;
-  padding-bottom: 14px;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -142,15 +127,15 @@
 .al-test-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(290px, 23vw, 340px);
-  gap: clamp(20px, 2.6vw, 44px);
+  gap: 16px;
   min-height: 0;
 }
 
 .al-test-side {
   min-height: 0;
   padding: 22px;
-  border-radius: var(--al-r);
-  background: var(--al-mist);
+  border-radius: 28px;
+  background: #fff;
 }
 
 .al-test-drawer {
@@ -219,10 +204,6 @@
     min-height: 60px;
   }
 
-  .al-test-tabs {
-    padding-bottom: 8px;
-  }
-
   .al-test-side {
     padding: 16px 18px;
   }
@@ -244,36 +225,19 @@
 
 @media (max-width: 640px) {
   .al-test-top {
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 6px;
+    padding-block: 8px;
   }
 
-  .al-test-top > img {
-    display: none;
-  }
-
-  .al-test-title {
-    display: -webkit-box;
-    font-size: 15px;
-    line-height: 1.25;
-    white-space: normal;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .al-test-size button {
-    width: 44px;
+  .al-test-tabs {
+    flex-basis: 100%;
+    order: 1;
   }
 
   .al-test-time {
-    padding: 0 12px;
-  }
-
-  .al-test-time span {
-    display: none;
-  }
-
-  .al-test-time b {
-    font-size: 17px;
+    padding: 0 18px;
   }
 
   .al-test-tabs button {

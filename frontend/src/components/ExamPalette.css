@@ -8,6 +8,15 @@
   min-height: 0;
 }
 
+.al-pal-size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: -6px;
+  font-size: 16px;
+  color: var(--al-soft);
+}
+
 .al-pal-list {
   flex: 1;
   display: grid;
@@ -40,7 +49,6 @@
 }
 
 .al-pal-grid [aria-current] {
-  background: #fff;
   box-shadow: inset 0 0 0 2px var(--al-ink);
 }
 

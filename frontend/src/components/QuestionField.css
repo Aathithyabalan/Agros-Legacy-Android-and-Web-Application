@@ -104,10 +104,14 @@
   --al-field-edge: var(--al-peach);
 }
 
-.al-field-marked,
-.al-field-both {
+.al-field-marked {
   --al-field-fill: var(--al-blue);
   --al-field-edge: var(--al-blue);
+}
+
+.al-field-both {
+  --al-field-fill: var(--al-sun);
+  --al-field-edge: var(--al-sun);
 }
 
 .al-field-shape .al-field-tick {
