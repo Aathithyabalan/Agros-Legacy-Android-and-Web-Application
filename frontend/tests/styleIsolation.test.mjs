@@ -17,10 +17,22 @@ const selectors = (text) => [...text.matchAll(/([^{};]+)\{/g)].map((m) => m[1].t
 const names = (text) => selectors(text).flatMap((s) => [...s.matchAll(/([.#])([a-zA-Z_][\w-]*)/g)].map((m) => m[2]));
 
 // Shared names: the base look in index.css, states and colour tones, and whole percentages
-const SHARED = /^al-(root|main|btn|icon|avatar|clock|arrows|note|section-head|underline|twin|sr-only|is-[a-z]+|tone-[a-z]+|pct-\d+)$/;
+const SHARED = /^al-(root|main|btn|icon|avatar|clock|arrows|note|section-head|underline|check|tip|twin|sr-only|is-[a-z]+|tone-[a-z]+|pct-\d+)$/;
 
 test('no inline styles', () => {
   for (const { name, text } of jsx) assert.doesNotMatch(text, /\bstyle=|\.style\b|cssText|<style/, name);
+});
+
+test('nothing in the look of the browser: no native lists, pickers, pop-ups, players, tooltips or scrollbars', () => {
+  for (const { name, text } of jsx) {
+    assert.doesNotMatch(text, /<(select|datalist|progress|meter)\b|type="(date|time|datetime-local|month|week|color|file|number)"|\b(alert|confirm|prompt)\(/, name);
+    assert.doesNotMatch(text, /<video\b[^>]*\scontrols\b/, name);
+    assert.doesNotMatch(text, /<[a-z][a-z0-9]*\s[^>]*\stitle=/, `${name}: use al-tip and data-tip`);
+  }
+  for (const { name, text } of css) {
+    assert.doesNotMatch(text, /accent-color/, name);
+    if (name !== 'index.css') assert.doesNotMatch(text, /scrollbar-color|scrollbar-width:\s*(thin|auto)/, name);
+  }
 });
 
 test('every class, id, variable and animation starts with al-', () => {

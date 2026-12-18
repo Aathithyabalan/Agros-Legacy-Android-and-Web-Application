@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { countsOf, examReducer, readSession, secondsLeft, startSession, stateOf, timeText } from '../src/utils/examSession.js';
 import { durationText, guessAdvice, isRight, outcomeOf, resultOf } from '../src/utils/examResult.js';
+import { mathParts } from '../src/utils/mathText.js';
+import { rankOf, sampleMarks } from '../src/utils/examRank.js';
 import { EXAM_PAPERS } from '../src/components/examPapers.js';
 
 const paper = EXAM_PAPERS['agriculture-sample'];
@@ -37,6 +39,14 @@ test('moving stays inside the test and counts the time on each question', () => 
   assert.deepEqual(s.spent, { 0: 8000, 4: 2000 });
 });
 
+test('tab switches and full screen exits are counted until the test ends', () => {
+  let s = run([[{ type: 'away' }], [{ type: 'exit' }], [{ type: 'exit' }], [{ type: 'finish' }], [{ type: 'exit' }], [{ type: 'away' }]]);
+  assert.deepEqual([s.away, s.exits], [1, 2]);
+  s = startSession(paper, T);
+  delete s.exits;
+  assert.equal(run([[{ type: 'exit' }]], s).exits, 1);
+});
+
 test('when the time is over, a late answer does not count and the test ends at its end time', () => {
   const s = run([[{ type: 'pick', option: 1 }], [{ type: 'pick', option: 3 }, paper.minutes * 60_000 + 5000]]);
   assert.equal(s.picks[0], 1);
@@ -48,7 +58,7 @@ test('when the time is over, a late answer does not count and the test ends at i
 test('a saved attempt is read back; a broken or foreign one is not', () => {
   const s = run([[{ type: 'pick', option: 1 }]]);
   assert.deepEqual(readSession(JSON.stringify(s), paper), s);
-  for (const bad of [null, '', '{', '{}', 'null', JSON.stringify({ ...s, paperId: 'x' }), JSON.stringify({ ...s, at: 99 }), JSON.stringify({ ...s, picks: null })]) assert.equal(readSession(bad, paper), null);
+  for (const bad of [null, '', '{', '{}', 'null', JSON.stringify({ ...s, paperId: 'x' }), JSON.stringify({ ...s, at: 99 }), JSON.stringify({ ...s, count: 20 }), JSON.stringify({ ...s, picks: null })]) assert.equal(readSession(bad, paper), null);
 });
 
 test('the clock shows hours, minutes and seconds', () => {
@@ -57,7 +67,7 @@ test('the clock shows hours, minutes and seconds', () => {
 
 const plain = { ...paper, questions: paper.questions.map((q) => ({ subject: q.subject, answer: 1 })) };
 test('marks, subjects and the worth of answers marked for review', () => {
-  const s = { ...startSession(plain, T), picks: { 0: 1, 1: 2, 5: 1, 6: 2, 7: null }, marked: { 1: true, 5: true, 6: true, 8: true }, finishedAt: T + 125_000 };
+  const s = { ...startSession(plain, T), picks: { 0: 1, 1: 2, 13: 1, 14: 2, 7: null }, marked: { 1: true, 13: true, 14: true, 8: true }, finishedAt: T + 125_000 };
   const r = resultOf(plain, s);
   assert.deepEqual([r.right, r.wrong, r.skipped, r.marks, r.max, r.seconds], [2, 2, count - 4, 1.5, count, 125]);
   assert.deepEqual(r.direct, { right: 1, wrong: 0, marks: 1 });
@@ -65,6 +75,25 @@ test('marks, subjects and the worth of answers marked for review', () => {
   assert.equal(r.subjects.reduce((n, x) => n + x.count, 0), count);
   assert.equal(r.subjects[0].marks, 0.75);
   assert.deepEqual([0, 1, 7].map((i) => outcomeOf(plain, s, i)), ['right', 'wrong', 'skipped']);
+});
+
+test('the rank: equal marks share a place', () => {
+  assert.deepEqual(rankOf(10, [12, 10, 8, 4]), { rank: 2, total: 5, betterThan: 50 });
+  assert.equal(rankOf(0, [12, 10]).rank, 3);
+  assert.equal(rankOf(5, []).rank, 1);
+  assert.ok(sampleMarks(50).every((m) => m >= 0 && m <= 50));
+});
+
+test('signs for maths and chemistry', () => {
+  assert.deepEqual(mathParts('H_{2}O'), ['H', { kind: 'sub', parts: ['2'] }, 'O']);
+  assert.deepEqual(mathParts('{√{3}}/{2} a'), [{ kind: 'fraction', top: [{ kind: 'root', parts: ['3'] }], bottom: ['2'] }, ' a']);
+  assert.deepEqual(mathParts('a {b} c_{'), ['a {b} c_{']);
+  assert.deepEqual(mathParts('∫{0}{T}x'), [{ kind: 'limits', sign: '∫', low: ['0'], high: ['T'] }, 'x']);
+  assert.deepEqual(mathParts('Σx lim{t→∞}'), ['Σx ', { kind: 'limits', sign: 'lim', low: ['t→∞'] }]);
+  assert.deepEqual(mathParts('bar{x}'), [{ kind: 'bar', parts: ['x'] }]);
+  assert.deepEqual(mathParts('√[3]{x}'), [{ kind: 'root', parts: ['x'], degree: '3' }]);
+  assert.deepEqual(mathParts('|matrix{1,2;3,4}|='), [{ kind: 'matrix', bars: true, rows: [[['1'], ['2']], [['3'], ['4']]] }, '=']);
+  assert.equal(paper.questions.length, 50);
 });
 
 test('several answers: add, take away, and all must be right', () => {
