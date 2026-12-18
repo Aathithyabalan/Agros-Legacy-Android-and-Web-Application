@@ -37,7 +37,7 @@ header .auth{display:flex;gap:8px;flex:none}header .btn{min-height:42px;padding:
 
 .hero{position:relative;isolation:isolate;overflow:clip;margin:0;border-radius:var(--r);height:clamp(380px,calc(100svh - 126px - var(--pad)),max(620px,42vw));display:grid;grid-template-columns:minmax(0,35fr) minmax(0,31fr) minmax(0,34fr)}
 .bg{position:absolute;inset:0;z-index:-1;border-radius:var(--r);overflow:hidden}
-.name{position:absolute;top:clamp(10px,2.6svh,30px);inset-inline:3vw;display:flex;justify-content:center;gap:max(1.7em,280px);font-weight:800;font-size:min(9.8vw,calc((94vw - 290px)/7.4));line-height:.95;letter-spacing:-.035em;white-space:pre}.name span{background:linear-gradient(#6dbb86 16%,#6dbb8600 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{position:absolute;top:clamp(10px,2.6svh,30px);inset-inline:3vw;display:flex;justify-content:center;--g:304px;gap:var(--g);font-weight:800;font-size:calc((94vw - var(--g))/8.2);line-height:.95;letter-spacing:-.035em;white-space:pre}@media(min-width:861px){.name span:first-child{margin-left:.42em}.name.join{gap:.16em;font-size:11.4vw}.name.join span{margin:0}}@media(min-width:861px) and (max-height:620px){.name{--g:220px}}.name span{flex:none;padding-right:.06em;background:linear-gradient(#6dbb86 16%,#6dbb8600 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .people{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0;border-radius:var(--r)}
 .copy{align-self:start;padding:calc(11.5vw + 2.4svh) 0 0 clamp(14px,3vw,56px)}
 .copy h1{font-size:clamp(34px,3.25vw,60px);letter-spacing:-.03em;line-height:1.02}
@@ -934,6 +934,12 @@ if(hub){
   };
   new ResizeObserver(draw).observe(hub);draw();
 }}
+</script>
+<script>
+/* Join the hero slogan into one line unless the phone would cover it */
+(()=>{const n=document.querySelector('.name'),p=document.querySelector('.phone');if(!n||!p)return;
+const fit=()=>{n.classList.add('join');const r=n.getBoundingClientRect();if(p.getBoundingClientRect().top<r.top+r.height*.5)n.classList.remove('join')};
+fit();addEventListener('load',fit);addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
 </script>
 </body>
 </html>
