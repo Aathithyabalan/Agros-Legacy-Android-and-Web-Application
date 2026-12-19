@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
 import { REVIEW_COLUMNS } from './reviewsContent';
+import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './ReviewsSection.css';
 
 const QuoteMark = () => <svg className="al-rev-quote-mark" aria-hidden="true"><use href="#al-i-quo" /></svg>;
@@ -50,7 +51,7 @@ export default function ReviewsSection() {
         <h2>What students say</h2>
         <p>These are sample reviews. Real student reviews will come here.</p>
         <div className="al-rev-actions">
-          <a className="al-btn" href="#al-try">Start practice</a>
+          <a className="al-btn" href={examLink(SAMPLE_EXAM_ID)}>Take a sample exam</a>
           <button type="button" id="al-rev-hold" aria-label={still ? 'Play reviews' : 'Pause reviews'} onClick={() => setStill(!still)}><Icon name={still ? 'play' : 'pause'} /></button>
         </div>
       </div>

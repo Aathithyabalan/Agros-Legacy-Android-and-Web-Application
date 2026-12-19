@@ -1,0 +1,54 @@
+/* ViolationCards.css: scoped to .al-viol* (the violation cards of the instructions). */
+
+.al-viol {
+  margin: 16px 0 0;
+}
+
+.al-viol h2 {
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+.al-viol ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.al-viol-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 2px solid #c3d5cb;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.al-viol-card b {
+  padding: 4px 14px;
+  border-radius: 16px;
+  background: var(--al-red);
+  color: #fff;
+  font-size: 15px;
+}
+
+.al-viol-card span {
+  font-weight: 600;
+}
+
+.al-viol-card small {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--al-soft);
+}
+
+@media (max-width: 760px) {
+  .al-viol ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}

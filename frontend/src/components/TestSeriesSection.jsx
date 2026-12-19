@@ -1,12 +1,11 @@
 import React from 'react';
 import Icon from './Icon';
-import { useViewer } from '../context/ViewerContext';
+import { checkoutLink } from '../utils/pageLink';
 import { discountOf, inr } from '../utils/money';
 import { EXAM_PLANS, PLANS } from './planContent';
 import './TestSeriesSection.css';
 
 function PlanCard({ exam, index, plan }) {
-  const { openBuy } = useViewer();
   const { noun, months, features } = PLANS[plan];
   const { price, oldPrice } = exam[plan];
   const discount = discountOf(price, oldPrice);
@@ -25,7 +24,7 @@ function PlanCard({ exam, index, plan }) {
           {discount && <s><span className="al-sr-only">Old price </span>{inr(oldPrice)}</s>}
           <span className="al-plan-per">for {months} months{discount && <em>Save {inr(discount.saved)}</em>}</span>
         </div>
-        <button type="button" className="al-btn" aria-label={`Buy ${exam.name} ${noun}`} onClick={() => openBuy(index, plan)}>Buy {noun}</button>
+        <a className="al-btn" aria-label={`Buy ${exam.name} ${noun}`} href={checkoutLink(index, plan)}>Buy {noun}</a>
       </footer>
     </article>
   );

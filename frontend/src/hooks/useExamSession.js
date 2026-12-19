@@ -7,6 +7,8 @@ const keyOf = (paper) => `al-exam-${paper.id}`;
 const load = (paper) => {
   try { return readSession(localStorage.getItem(keyOf(paper)), paper); } catch { return null; }
 };
+// For pages that only look at an attempt, such as the ranking
+export const savedSession = load;
 const save = (paper, session) => {
   try {
     if (session) localStorage.setItem(keyOf(paper), JSON.stringify(session));

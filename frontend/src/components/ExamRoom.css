@@ -481,3 +481,10 @@
     font-size: 14px;
   }
 }
+
+/* A phone has no right button and no Print Screen key, and its header has no room for two more counts */
+@media (max-width: 720px) {
+  .al-test-log .al-test-desk {
+    display: none;
+  }
+}

@@ -685,3 +685,199 @@
     padding: 0 10px;
   }
 }
+
+/* A finished question (ExamSolution). One by one it is as tall as the screen, as in the test: a long explanation
+   scrolls inside the card and Previous and Next stay in view. In the list of all questions it is as long as it needs */
+.al-ask-solution {
+  height: calc(100vh - 24px);
+  min-height: 560px;
+}
+
+.al-ask-solution.al-ask-full {
+  grid-template-rows: auto;
+  height: auto;
+  min-height: 0;
+  margin-bottom: 16px;
+  scroll-margin-top: 12px;
+}
+
+.al-ask-full .al-ask-body {
+  overflow: visible;
+}
+
+.al-ask-why p + p {
+  margin-top: 8px;
+}
+
+.al-ask-subjects {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.al-ask-subjects button {
+  min-height: 44px;
+  padding: 4px 16px;
+  border-radius: 22px;
+  background: var(--al-tone-pale);
+  font-size: 15px;
+}
+
+.al-ask-subjects button[aria-current] {
+  background: var(--al-tone);
+  font-weight: 600;
+}
+
+.al-ask-said {
+  font-weight: 700;
+}
+
+.al-ask-said-right {
+  color: var(--al-leaf);
+}
+
+.al-ask-said-wrong {
+  color: #b02f17;
+}
+
+.al-ask-solution .al-ask-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.al-ask-option.al-ask-fixed {
+  cursor: default;
+}
+
+.al-ask-option.al-ask-fixed:hover {
+  box-shadow: inset 0 0 0 1px #d5e2db;
+}
+
+.al-ask-option.al-ask-true,
+.al-ask-option.al-ask-true:hover {
+  background: var(--al-mint);
+  box-shadow: inset 0 0 0 2px var(--al-leaf);
+}
+
+.al-ask-option.al-ask-false,
+.al-ask-option.al-ask-false:hover {
+  background: #ffe3dc;
+  box-shadow: inset 0 0 0 2px var(--al-red);
+}
+
+.al-ask-option em {
+  margin-left: auto;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* The round button of the test, filled when it was the student's choice */
+.al-ask-dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #6f897e;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.al-ask-dot.al-ask-box {
+  border-radius: 8px;
+}
+
+.al-ask-dot.al-ask-mine {
+  border: 7px solid var(--al-ink);
+}
+
+.al-ask-true .al-ask-mine {
+  border-color: var(--al-leaf);
+}
+
+.al-ask-false .al-ask-mine {
+  border-color: var(--al-red);
+}
+
+.al-ask-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.al-ask-figures div {
+  min-width: 200px;
+  padding: 10px 20px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px #d5e2db;
+}
+
+.al-ask-figures dt {
+  font-size: 14px;
+  color: var(--al-soft);
+}
+
+.al-ask-figures dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.al-ask-figures .al-ask-figure-right {
+  background: var(--al-mint);
+  box-shadow: inset 0 0 0 2px var(--al-leaf);
+}
+
+.al-ask-figures .al-ask-figure-wrong {
+  background: #ffe3dc;
+  box-shadow: inset 0 0 0 2px var(--al-red);
+}
+
+.al-ask-why {
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--al-mist);
+  line-height: 1.55;
+}
+
+.al-ask-why h3 {
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .al-ask-solution .al-ask-option em {
+    max-width: 80px;
+  }
+}
+
+/* On a phone the page itself scrolls, so the whole solution shows, and the sections are one row to swipe */
+@media (max-width: 720px) {
+  .al-ask-solution {
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .al-ask-solution .al-ask-body {
+    overflow: visible;
+  }
+
+  .al-ask-subjects {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .al-ask-subjects button {
+    flex: none;
+  }
+}
+
+/* Room for the time, Right or Wrong and the marks in one line at 320px */
+@media (max-width: 340px) {
+  .al-ask-solution .al-ask-said,
+  .al-ask-solution .al-ask-said-wrong {
+    flex: none;
+    white-space: nowrap;
+  }
+}

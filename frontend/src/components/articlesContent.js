@@ -3,6 +3,9 @@
 export const ARTICLES = [
   {
     title: 'Should you guess in the exam?',
+    points: ['Read the marking rule of your own exam first.', 'Remove wrong options before you guess.', 'If you cannot remove even one, leave the question.'],
+    table: { caption: 'Guessing with +1 and −0.25', head: ['Options left', 'Guesses', 'You may gain', 'You may lose'], rows: [['4', '4', '1', '0.75'], ['3', '3', '1', '0.5'], ['2', '2', '1', '0.25']] },
+    check: { question: 'You have removed two of the four options. Is it usually good to answer?', options: ['Yes, answer it', 'No, always leave it'], right: 0 },
     tag: 'Exam tips',
     picture: 'images/dew.jpg',
     intro: 'See how negative marks work, and when a guess can help you.',
@@ -20,6 +23,9 @@ export const ARTICLES = [
   },
   {
     title: 'Read the leaf: 4 signs of low nutrients',
+    points: ['Look first at where the problem starts: old leaves or new.', 'Nitrogen, phosphorus and potassium show on old leaves.', 'Iron shows on new leaves.'],
+    table: { caption: 'The four signs side by side', head: ['Nutrient', 'Where it starts', 'What you see'], rows: [['Nitrogen', 'Old leaves', 'Yellow leaves'], ['Phosphorus', 'Old leaves', 'Dark green or purple, slow growth'], ['Potassium', 'Old leaves', 'Edges turn yellow, then brown'], ['Iron', 'New leaves', 'Yellow leaf, green veins']] },
+    check: { question: 'New leaves turn yellow but the veins stay green. What is low?', options: ['Nitrogen', 'Iron', 'Potassium'], right: 1 },
     tag: 'Soil science',
     picture: 'images/rice-field.jpg',
     intro: 'Old leaf or new leaf? See which nutrient is missing.',
@@ -39,6 +45,9 @@ export const ARTICLES = [
   },
   {
     title: 'Kharif, Rabi and Zaid made easy',
+    points: ['Kharif comes with the rain, Rabi with winter, Zaid with summer.', 'Learn two or three crops for each season.', 'Exact months can change from state to state.'],
+    table: { caption: 'The three seasons', head: ['Season', 'Sown', 'Harvested', 'Crops'], rows: [['Kharif', 'June', 'October', 'Rice, maize, cotton'], ['Rabi', 'October', 'March', 'Wheat, mustard, gram'], ['Zaid', 'March', 'June', 'Watermelon, cucumber']] },
+    check: { question: 'Which of these is a Rabi crop?', options: ['Rice', 'Wheat', 'Watermelon'], right: 1 },
     tag: 'Agronomy',
     picture: 'images/stubble.jpg',
     intro: 'The three crop seasons, their months and their crops.',
@@ -56,6 +65,9 @@ export const ARTICLES = [
   },
   {
     title: 'What to do in the last 7 days',
+    points: ['Revise. Do not start big new topics.', 'Write one full test on day 6.', 'Sleep early before the exam.'],
+    table: { caption: 'Your week', head: ['Day', 'What to do'], rows: [['1 to 3', 'One test each day, then revise what you got wrong'], ['4 and 5', 'Short notes'], ['6', 'One full test at your exam time'], ['7', 'Read lightly, pack your hall ticket and ID, sleep early']] },
+    check: { question: 'What should you do on day 6?', options: ['Start a big new topic', 'Write one full test', 'Nothing at all'], right: 1 },
     tag: 'Study plan',
     picture: 'images/plough.jpg',
     intro: 'A day by day plan for your last week before the exam.',

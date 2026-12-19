@@ -385,3 +385,23 @@
 .al-how-pane > .al-how-img-study {
   object-position: 20% 50%;
 }
+
+/* On a computer the whole section fits the window */
+@media (min-width: 1001px) {
+  .al-how-stage {
+    height: clamp(400px, calc(100svh - 180px), 580px);
+  }
+  .al-how-pane {
+    padding-block: 14px;
+  }
+}
+
+/* The first step starts at the top of the picture and the last one ends at its foot */
+@media (min-width: 1001px) {
+  .al-how-steps {
+    grid-template-rows: 1fr 1fr auto;
+  }
+  .al-how-steps button:last-child {
+    padding-bottom: 6px;
+  }
+}

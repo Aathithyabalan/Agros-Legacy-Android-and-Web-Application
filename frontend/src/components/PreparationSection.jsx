@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { useRevealOnce } from '../hooks/useRevealOnce';
-import { assetUrl } from '../utils/assetUrl';
 import { hubWires } from '../utils/hubWires';
+import { SAMPLE_EXAM_ID, examLiveLink } from '../utils/examLink';
 import './PreparationSection.css';
 
 const PARTS = [
@@ -17,7 +17,7 @@ const REVEAL = { waiting: ' al-is-pre', shown: ' al-is-in' };
 
 const boxOf = (el) => ({ l: el.offsetLeft, t: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight });
 
-// Everything that comes with a course (al-prep-*): a picture joined by lines to six cards
+// Everything that comes with a course (al-prep-*): a laptop running the real test, joined by lines to six cards
 export default function PreparationSection() {
   const sectionRef = useRef(null);
   const hubRef = useRef(null);
@@ -26,7 +26,7 @@ export default function PreparationSection() {
 
   useEffect(() => {
     const hub = hubRef.current;
-    const draw = () => setWires(hubWires(boxOf(hub.querySelector('img')), [...hub.querySelectorAll('li')].map(boxOf)));
+    const draw = () => setWires(hubWires(boxOf(hub.querySelector('.al-prep-screen')), [...hub.querySelectorAll('li')].map(boxOf)));
     const watcher = new ResizeObserver(draw);
     watcher.observe(hub);
     return () => watcher.disconnect();
@@ -45,7 +45,14 @@ export default function PreparationSection() {
             </React.Fragment>
           ))}
         </svg>
-        <img src={assetUrl('images/exam-prep.webp')} width="900" height="1200" alt="Laptop showing a test checklist with a graduation cap on it, on a table beside a green rice field" loading="lazy" />
+        <div className="al-prep-screen">
+          <div className="al-prep-lid">
+            <div className="al-prep-view">
+              <iframe className="al-prep-live" aria-label="Sample test on a laptop" src={examLiveLink(SAMPLE_EXAM_ID)} loading="lazy" allow="fullscreen 'none'" />
+            </div>
+          </div>
+          <div className="al-prep-base" />
+        </div>
         <ul role="list">
           {PARTS.map(({ icon, title, text }) => <li key={title}><span><Icon name={icon} /></span><p><b>{title}</b>{text}</p></li>)}
         </ul>

@@ -3,6 +3,7 @@ import FileLink from './FileLink';
 import HeroPhone from './HeroPhone';
 import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
+import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './HeroSection.css';
 
 // The first screen (al-hero-*): the slogan behind, the heading on the left, the phone in the middle and the officers on the right
@@ -36,7 +37,7 @@ export default function HeroSection() {
       <div className="al-hero-copy">
         <h1>Prepare for your agriculture exam</h1>
         <p>Online tests for TNPSC, ICAR, IBPS AFO and NABARD.</p>
-        <div className="al-hero-two"><a className="al-btn" href="#al-exams">Choose your exam</a><a className="al-btn al-hero-alt" href="#al-study">See study material</a></div>
+        <div className="al-hero-two"><a className="al-btn" href="#al-exams">Choose your exam</a><a className="al-btn al-hero-alt" href={examLink(SAMPLE_EXAM_ID)}>Take a sample exam</a></div>
       </div>
       <div className="al-hero-stand">
         <FileLink kind="folder" index={2} className="al-hero-thing al-hero-tfold"><em className="al-hero-tsheet" /><span>Rice<small>4 files</small></span></FileLink>

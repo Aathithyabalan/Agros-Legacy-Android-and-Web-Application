@@ -1,60 +1,125 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
-import { FieldKey, RUNNING_SHAPES } from './QuestionField';
+import PageTop from './PageTop';
+import SectionCards from './SectionCards';
+import ViolationCards from './ViolationCards';
+import { RUNNING_SHAPES, Shape, labelOf } from './QuestionField';
 import { isTimedBySection } from '../utils/examSession';
+import { marksText } from '../utils/practiceScore';
+import { rankingLink } from '../utils/pageLink';
 import { assetUrl } from '../utils/assetUrl';
 import './ExamReady.css';
+
+// What a student does, told as the three stages of a crop. look is a small copy of the button or clock the rule is about.
+const stagesOf = (timed) => [
+  {
+    key: 'sow',
+    name: 'Sow',
+    title: 'Before you start',
+    rules: [
+      { look: <span className="al-ready-key al-ready-key-start">Start test</span>, head: 'The clock starts', text: 'It keeps running if you close or leave the page.' },
+      { look: <span className="al-ready-key"><Icon name="corners-out" />Full screen</span>, head: 'The test fills the screen', text: 'The violations above are counted and shown at the top.' },
+      { look: <span className="al-ready-key al-ready-key-time"><Icon name="timer" />00:40:00</span>, head: timed ? 'Each section has its own time' : 'One clock for the whole test', text: timed ? 'It runs only while you are in that section.' : 'Spend it on the sections as you like.' },
+    ],
+  },
+  {
+    key: 'grow',
+    name: 'Grow',
+    title: 'While you answer',
+    rules: [
+      { look: <span className="al-ready-key al-ready-key-save">Save &amp; Next ›</span>, head: 'Choose, then save', text: 'Your answer is kept and the next question opens.' },
+      { look: <span className="al-ready-key al-ready-key-mark"><Icon name="flag" />Mark for Review</span>, head: 'Come back later', text: 'You stay on the question. A marked answer is still counted.' },
+      { look: <span className="al-ready-key">Clear Response</span>, head: 'Change your mind', text: 'It removes your answer to this question.' },
+      { look: <span className="al-ready-key al-ready-key-tab">Soil science 3/13</span>, head: 'Move freely', text: `Open any section or question at any time${timed ? ', while its section has time' : ''}.` },
+    ],
+  },
+  {
+    key: 'harvest',
+    name: 'Harvest',
+    title: 'At the end',
+    rules: [
+      { look: <span className="al-ready-key">Finish section</span>, head: 'Next section', text: 'It takes you on to the next section.' },
+      { look: <span className="al-ready-key al-ready-key-submit">Submit test</span>, head: 'Hand it in', text: timed ? 'When all times are over, it is submitted by itself.' : 'When the time is over, it is submitted by itself.' },
+      { look: <span className="al-ready-key al-ready-key-rank"><Icon name="trophy" />Rank</span>, head: 'See your crop', text: 'Marks, rank and every answer explained.' },
+    ],
+  },
+];
+
+// A seed in the soil, a young plant and a ripe one
+const Stage = ({ stage }) => (
+  <svg viewBox="0 0 80 80" aria-hidden="true">
+    <path className="al-ready-ground" d="M6 66C24 58 56 58 74 66V72H6Z" />
+    {stage === 'sow' && <ellipse className="al-ready-seed" cx="40" cy="54" rx="9" ry="7" />}
+    {stage === 'grow' && <><path className="al-ready-stem" d="M40 62V34" /><path className="al-ready-leaf" d="M40 46C26 46 20 38 20 30c14 0 20 6 20 16ZM40 38c14 0 20-8 20-16-14 0-20 6-20 16Z" /></>}
+    {stage === 'harvest' && <><path className="al-ready-stem" d="M40 62V24M26 62V36M54 62V36" /><g className="al-ready-seed"><ellipse cx="40" cy="18" rx="7" ry="12" /><ellipse cx="26" cy="30" rx="5" ry="9" /><ellipse cx="54" cy="30" rx="5" ry="9" /></g></>}
+  </svg>
+);
 
 // The instructions before a test (al-ready-*)
 export default function ExamReady({ paper, onStart }) {
   const [agreed, setAgreed] = useState(false);
-  const { title, minutes, questions, marks, subjects } = paper;
+  const { title, minutes, questions, marks, picture } = paper;
   const timed = isTimedBySection(paper);
   const facts = [
-    { tone: 'sun', value: questions.length, text: 'questions' },
-    { tone: 'blue', value: minutes, text: 'minutes' },
-    { tone: 'green', value: `+${marks.right}`, text: 'right answer' },
-    { tone: 'peach', value: `−${marks.wrong}`, text: 'wrong answer' },
+    { value: questions.length, text: 'Questions' },
+    { value: minutes, text: 'Minutes' },
+    { value: questions.length * marks.right, text: 'Total marks' },
+    { value: `+${marks.right} / −${marks.wrong}`, text: 'Right / wrong' },
   ];
+  const example = { right: 10, wrong: 4 };
   return (
-    <main className="al-ready">
-      <a className="al-ready-back" href={assetUrl('')}><Icon name="caret-left" />Home</a>
-      <h1>{title}</h1>
-      <ul className="al-ready-facts">
-        {facts.map(({ tone, value, text }) => <li key={text} className={`al-tone-${tone}`}><b>{value}</b>{text}</li>)}
-      </ul>
-      <div className="al-ready-cols">
-        <section className="al-ready-box">
-          <h2>Instructions</h2>
-          <ol className="al-ready-rules">
-            {timed && <li><b>Each section has its own time.</b> It runs only while you are in that section, so you can move between the sections and come back.</li>}
-            <li>The clock starts when you press Start test. It keeps running if you close or leave the page.</li>
-            <li>The test opens in full screen. Tab switches (<b>TS</b>) and full screen exits (<b>FSE</b>) are counted and shown at the top.</li>
-            <li>{timed ? 'When the time of a section is over, its answers are saved, it closes, and the next section opens by itself. When all times are over, the test is submitted.' : 'When the time is over, the test is submitted by itself.'}</li>
-            <li>Choose an answer, then press <b>Save &amp; Next</b>.</li>
-            <li>Press <b>Mark for Review</b> to look at a question again later. You stay on the question. If it has an answer, the answer is counted.</li>
-            <li>Press <b>Clear Response</b> to remove your answer.</li>
-            <li><b>Finish section</b> takes you to the next section. <b>Submit test</b> ends the test.</li>
-            <li>You can open any section or question at any time{timed && ', as long as its section has time left'}.</li>
-          </ol>
-        </section>
-        <div className="al-ready-side">
-          <section className="al-ready-box">
-            <h2>Sections</h2>
-            <ul className="al-ready-sections">
-              {subjects.map(({ id, name, minutes: own }) => <li key={id}>{name}<span>{questions.filter((q) => q.subject === id).length} questions{timed && `, ${own} min`}</span></li>)}
-            </ul>
+    <div className="al-ready">
+      <PageTop><a href={assetUrl('')}>← Home</a><a href={rankingLink(paper.id)}>Ranking</a></PageTop>
+      <main>
+        <div className="al-ready-hero">
+          {picture && <img src={assetUrl(picture)} alt="" />}
+          <div>
+            <p>Read this before you start</p>
+            <h1>{title}</h1>
+            <dl>
+              {facts.map(({ value, text }) => <div key={text}><dt>{text}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+
+        <SectionCards paper={paper} />
+        <ViolationCards />
+
+        <ol className="al-ready-stages">
+          {stagesOf(timed).map(({ key, name, title: head, rules }, i) => (
+            <li key={key} className={`al-ready-stage al-ready-${key}`}>
+              <div className="al-ready-art"><Stage stage={key} /><small>Step {i + 1}</small><b>{name}</b></div>
+              <div>
+                <h2>{head}</h2>
+                <ul>
+                  {rules.map((rule) => <li key={rule.head}><span aria-hidden="true">{rule.look}</span><b>{rule.head}</b><p>{rule.text}</p></li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="al-ready-duo">
+          <section className="al-ready-marks">
+            <h2>How marks work</h2>
+            <div>
+              <p><b>+{marks.right}</b>right answer</p>
+              <p><b>−{marks.wrong}</b>wrong answer</p>
+              <p><b>0</b>left empty</p>
+            </div>
+            <p>So {example.right} right and {example.wrong} wrong gives <strong>{marksText(example.right * marks.right - example.wrong * marks.wrong)} marks</strong>.</p>
           </section>
-          <section className="al-ready-box">
+          <section className="al-ready-shapes">
             <h2>Question navigator</h2>
-            <FieldKey show={RUNNING_SHAPES} />
+            <ul>{RUNNING_SHAPES.map((state) => <li key={state}><Shape state={state}>{state === 'new' ? '' : 7}</Shape>{labelOf(state)}</li>)}</ul>
           </section>
         </div>
-      </div>
-      <div className="al-ready-go">
-        <label><input type="checkbox" className="al-check" checked={agreed} onChange={() => setAgreed(!agreed)} />I have read the instructions and I am ready.</label>
-        <button type="button" className="al-btn al-ready-start" disabled={!agreed} onClick={onStart}>Start test</button>
-      </div>
-    </main>
+
+        <div className="al-ready-go">
+          <label><input type="checkbox" className="al-check" checked={agreed} onChange={() => setAgreed(!agreed)} />I have read the instructions and I am ready.</label>
+          <button type="button" className="al-btn al-ready-start" disabled={!agreed} onClick={onStart}>Start test</button>
+        </div>
+      </main>
+    </div>
   );
 }

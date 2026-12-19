@@ -4,6 +4,7 @@ import MathText from './MathText';
 import QuestionMaterial, { Passage } from './QuestionMaterial';
 import { isPicked, nearestOpen } from '../utils/examSession';
 import { assetUrl } from '../utils/assetUrl';
+import { durationText } from '../utils/examResult';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import './ExamQuestion.css';
 
@@ -117,6 +118,79 @@ export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFin
         {tablet && clear}
         <button type="button" className="al-ask-next" onClick={next}>Save &amp; Next<Icon name="caret-right" /></button>
       </footer>
+    </section>
+  );
+}
+
+const SAID = { right: 'Right', wrong: 'Wrong', skipped: 'Not answered' };
+
+// A finished question, in the same card as in the test: the answers are fixed, the right one and the student's are shown.
+//   full  one of a list of all questions: no section tabs and no Previous or Next, and the card is as long as it needs
+export function ExamSolution({ paper, index, pick, outcome, marked, seconds, before, after, onGo, full }) {
+  const question = paper.questions[index];
+  const many = question.type === 'many';
+  const right = [].concat(question.answer);
+  const chosen = pick == null ? [] : [].concat(pick);
+  const unit = question.unit ?? '';
+
+  return (
+    <section id={`al-result-q${index + 1}`} tabIndex={-1} className={`al-ask al-ask-solution${full ? ' al-ask-full' : ''}`} aria-label={`Solution of question ${index + 1}`}>
+      <div className="al-ask-card">
+        {!full && (
+          <nav className="al-ask-tabs al-ask-subjects" aria-label="Sections">
+            {paper.subjects.map(({ id, name, tone }) => (
+              <button key={id} type="button" className={`al-tone-${tone}`} aria-current={id === question.subject ? 'true' : undefined} onClick={() => onGo(paper.questions.findIndex((q) => q.subject === id))}>{name}</button>
+            ))}
+          </nav>
+        )}
+        <header className="al-ask-head">
+          <h1>Question {index + 1}</h1>
+          {full && <p>{paper.subjects.find((x) => x.id === question.subject).name}</p>}
+          <p>{KINDS[question.type] ?? 'Choose one answer'}</p>
+          {marked && <p className="al-ask-flag">Marked</p>}
+          <div className="al-ask-tools">
+            <p>{durationText(seconds)}</p>
+            <p className={`al-ask-said al-ask-said-${outcome}`}>{SAID[outcome]}</p>
+            <p className="al-ask-marks"><span>+{paper.marks.right}</span><span>−{paper.marks.wrong}</span></p>
+          </div>
+        </header>
+        <div className="al-ask-body">
+          <div className="al-ask-main">
+            <Passage passage={question.passage} />
+            <p className="al-ask-text"><MathText>{question.text}</MathText></p>
+            <QuestionMaterial question={question} />
+            {question.type === 'number' ? (
+              <dl className="al-ask-figures">
+                <div className={`al-ask-figure-${outcome}`}><dt>Your answer</dt><dd>{pick == null ? 'Not answered' : <MathText>{`${pick} ${unit}`}</MathText>}</dd></div>
+                <div className="al-ask-figure-right"><dt>Right answer</dt><dd><MathText>{`${question.answer} ${unit}`}</MathText></dd></div>
+              </dl>
+            ) : (
+              <ol className={`al-ask-list${question.options[0].picture ? ' al-ask-pictures' : ''}`}>
+                {question.options.map((option, i) => {
+                  const isRight = right.includes(i);
+                  const isMine = chosen.includes(i);
+                  return (
+                    <li key={option.picture ?? option} className={`al-ask-option al-ask-fixed${isRight ? ' al-ask-true' : isMine ? ' al-ask-false' : ''}`}>
+                      <i aria-hidden="true" className={`al-ask-dot${many ? ' al-ask-box' : ''}${isMine ? ' al-ask-mine' : ''}`} />
+                      <b>{LETTERS[i]}</b>
+                      {option.picture ? <img src={assetUrl(option.picture)} alt={option.alt} /> : <span><MathText>{option}</MathText></span>}
+                      {(isRight || isMine) && <em>{isMine ? (isRight ? 'Your answer, right' : 'Your answer') : 'Right answer'}</em>}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            {/* An explanation may be missing, one line, or several paragraphs */}
+            {question.why && <div className="al-ask-why"><h3>Solution</h3>{question.why.split('\n').filter(Boolean).map((part) => <p key={part}><MathText>{part}</MathText></p>)}</div>}
+          </div>
+        </div>
+      </div>
+      {!full && (
+        <footer className="al-ask-bar">
+          <button type="button" className="al-ask-prev" disabled={before == null} onClick={() => onGo(before)}><Icon name="caret-left" />Previous</button>
+          <button type="button" className="al-ask-next" disabled={after == null} onClick={() => onGo(after)}>Next<Icon name="caret-right" /></button>
+        </footer>
+      )}
     </section>
   );
 }

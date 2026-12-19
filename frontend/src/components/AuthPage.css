@@ -161,6 +161,22 @@
   background: var(--al-leaf);
 }
 
+/* A new student's agreement */
+.al-auth-agree {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.al-auth-untick {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--al-red);
+}
+
 .al-auth-note:empty {
   display: none;
 }

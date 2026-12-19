@@ -174,3 +174,9 @@
     font-size: 14px;
   }
 }
+
+@media (max-width: 350px) {
+  .al-fact-list b {
+    white-space: normal;
+  }
+}

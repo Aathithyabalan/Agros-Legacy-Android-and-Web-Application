@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
 import { useViewer } from '../context/ViewerContext';
+import { ARTICLES } from './articlesContent';
+import { articleLink } from '../utils/articleLink';
 import { assetUrl } from '../utils/assetUrl';
 import { UPDATES } from './updatesContent';
 import './UpdatesBar.css';
 
 function UpdateItem({ item, twin }) {
-  const { openFile, openArticle } = useViewer();
+  const { openFile } = useViewer();
   const tabIndex = twin ? -1 : undefined;
   if (item.video != null) return <button type="button" tabIndex={tabIndex} onClick={() => openFile('video', item.video)}>{item.text}</button>;
-  if (item.article != null) return <button type="button" tabIndex={tabIndex} onClick={() => openArticle(item.article)}>{item.text}</button>;
+  if (item.article != null) return <a href={articleLink(ARTICLES[item.article].title)} tabIndex={tabIndex}>{item.text}</a>;
   if (item.href?.startsWith('#')) return <a href={item.href} tabIndex={tabIndex}>{item.text}</a>;
   return (
     <a href={item.href ?? assetUrl(item.file)} target="_blank" rel="noopener" tabIndex={tabIndex}>

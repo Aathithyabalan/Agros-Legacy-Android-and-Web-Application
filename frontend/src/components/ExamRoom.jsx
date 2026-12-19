@@ -57,6 +57,27 @@ function Running({ paper, session, left, total, each, act, live }) {
     document.addEventListener('visibilitychange', onChange);
     return () => document.removeEventListener('visibilitychange', onChange);
   }, [act, live]);
+  // The right button and the Print Screen key are counted too. A long press with a finger is stopped but not counted.
+  useEffect(() => {
+    if (live) return undefined;
+    const onMenu = (e) => {
+      e.preventDefault();
+      if (e.pointerType === 'touch') return;
+      act({ type: 'rightclick' });
+      setNotice({ text: 'Right click is not allowed. This was counted.', ms: 6000 });
+    };
+    const onKey = (e) => {
+      if (e.key !== 'PrintScreen') return;
+      act({ type: 'shot' });
+      setNotice({ text: 'Screenshots are not allowed. This was counted.', ms: 6000 });
+    };
+    document.addEventListener('contextmenu', onMenu);
+    document.addEventListener('keyup', onKey);
+    return () => {
+      document.removeEventListener('contextmenu', onMenu);
+      document.removeEventListener('keyup', onKey);
+    };
+  }, [act, live]);
   useEffect(() => {
     if (!notice) return undefined;
     const timer = setTimeout(() => setNotice(null), notice.ms);
@@ -130,6 +151,8 @@ function Running({ paper, session, left, total, each, act, live }) {
         {!live && <dl className="al-test-log">
           <div className={`al-tip${session.away > 0 ? ' al-test-counted' : ''}`} data-tip="Tab switches"><dt><span aria-hidden="true">TS:</span><span className="al-sr-only">Tab switches</span></dt><dd>{session.away}</dd></div>
           {canFullscreen() && <div className={`al-tip${session.exits > 0 ? ' al-test-counted' : ''}`} data-tip="Full screen exits"><dt><span aria-hidden="true">FSE:</span><span className="al-sr-only">Full screen exits</span></dt><dd>{session.exits ?? 0}</dd></div>}
+          <div className={`al-tip al-test-desk${session.shots > 0 ? ' al-test-counted' : ''}`} data-tip="Screenshots"><dt><span aria-hidden="true">SS:</span><span className="al-sr-only">Screenshots</span></dt><dd>{session.shots ?? 0}</dd></div>
+          <div className={`al-tip al-test-desk${session.clicks > 0 ? ' al-test-counted' : ''}`} data-tip="Right clicks"><dt><span aria-hidden="true">RC:</span><span className="al-sr-only">Right clicks</span></dt><dd>{session.clicks ?? 0}</dd></div>
         </dl>}
         {canFullscreen() && !full && <button type="button" className="al-test-full al-tip" aria-label="Go to full screen" data-tip="Go to full screen" onClick={enterFullscreen}><Icon name="corners-out" /></button>}
         <p className={`al-test-time${total <= LAST_MINUTES ? ' al-test-ending' : ''}`} role="timer"><span>{timed ? 'Total time' : 'Time left'}</span><b>{timeText(total)}</b></p>

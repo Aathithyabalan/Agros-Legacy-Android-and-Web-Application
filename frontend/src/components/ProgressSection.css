@@ -687,3 +687,7 @@ input#al-prog-days::-moz-range-thumb {
     font-size: 17px;
   }
 }
+
+.al-prog-pill {
+  flex: none;
+}

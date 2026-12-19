@@ -43,18 +43,21 @@ export const RUNNING_SHAPES = ['answered', 'seen', 'new', 'marked', 'both'];
 
 // All questions as a field (al-field-*): one bed for each subject, one shape for each question. Pressing one opens it.
 //   states   one state for each question
-export default function QuestionField({ paper, states, onPick, label }) {
+//   cards    each subject is a white card with a head in its colour, showing how many were right
+//   outcomes how each question went ('right', 'wrong' or 'skipped'), shown as a line under its shape
+export default function QuestionField({ paper, states, onPick, label, cards, outcomes }) {
   return (
-    <nav className="al-field" aria-label={label}>
+    <nav className={`al-field${cards ? ' al-field-cards' : ''}`} aria-label={label}>
       {paper.subjects.map(({ id, name, tone }) => {
         const numbers = paper.questions.flatMap((q, i) => (q.subject === id ? [i] : []));
         return (
           <div key={id} className={`al-field-bed al-tone-${tone}`} role="group" aria-label={name}>
-            <span className="al-field-name">{name}</span>
+            <span className="al-field-name">{name}{cards && <em>{numbers.filter((i) => outcomes[i] === 'right').length} of {numbers.length} right</em>}</span>
             <div>
               {numbers.map((i) => (
-                <button key={i} type="button" aria-label={`Question ${i + 1}, ${SHAPES[states[i]].label.toLowerCase()}`} onClick={() => onPick(i)}>
+                <button key={i} type="button" aria-label={`Question ${i + 1}, ${SHAPES[states[i]].label.toLowerCase()}${outcomes && outcomes[i] !== 'skipped' ? `, ${outcomes[i]}` : ''}`} onClick={() => onPick(i)}>
                   <Shape state={states[i]}>{i + 1}</Shape>
+                  {outcomes && <i className={`al-field-line al-field-${outcomes[i]}`} aria-hidden="true" />}
                 </button>
               ))}
             </div>

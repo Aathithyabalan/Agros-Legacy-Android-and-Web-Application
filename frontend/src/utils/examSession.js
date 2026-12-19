@@ -32,6 +32,8 @@ export function startSession(paper, now) {
     spent: {}, // question -> milliseconds
     away: 0, // how often the student switched to another tab or app
     exits: 0, // how often the student left full screen
+    shots: 0, // how often the screenshot key was pressed
+    clicks: 0, // how often the right button was pressed
   };
 }
 
@@ -95,12 +97,14 @@ const ACTIONS = {
   go: (s, { index }, now) => (index !== s.at && canOpen(s, index) ? moveTo(s, index, now) : s),
   away: (s) => ({ ...s, away: s.away + 1 }),
   exit: (s) => ({ ...s, exits: (s.exits ?? 0) + 1 }), // attempts saved before this was counted have no exits
+  shot: (s) => ({ ...s, shots: (s.shots ?? 0) + 1 }),
+  rightclick: (s) => ({ ...s, clicks: (s.clicks ?? 0) + 1 }),
   finish: (s, _, now) => finishAt(s, now),
   // Nothing to do while there is time left
   tick: (s) => s,
 };
 
-const COUNTED_ALWAYS = ['away', 'exit', 'tick'];
+const COUNTED_ALWAYS = ['away', 'exit', 'shot', 'rightclick', 'tick'];
 
 // Every change goes through here. Once the time is over nothing counts any more: the test ends at its end time.
 export function examReducer(session, action, now) {

@@ -391,3 +391,23 @@
     white-space: nowrap;
   }
 }
+
+/* On the narrowest phones the two buttons keep a little room round their words */
+@media (max-width: 400px) {
+  .al-hero-two .al-btn {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+}
+
+/* At 320px two buttons side by side cut their words, so one goes under the other */
+@media (max-width: 350px) {
+  .al-hero-copy .al-hero-two {
+    flex-direction: column;
+  }
+
+  .al-hero-copy .al-hero-two .al-btn {
+    flex: none;
+    width: 100%;
+  }
+}

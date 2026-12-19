@@ -2,11 +2,12 @@ import React from 'react';
 import Icon from './Icon';
 import PhotoCredits from './PhotoCredits';
 import { assetUrl } from '../utils/assetUrl';
+import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './Footer.css';
 
 const COLUMNS = [
   { title: 'Exams', links: [['TNPSC', '#al-exams'], ['ICAR', '#al-exams'], ['IBPS AFO', '#al-exams'], ['NABARD', '#al-exams']] },
-  { title: 'Learn', links: [['Test series and courses', '#al-series'], ['Practice test', '#al-try'], ['Study material', '#al-study'], ['Articles', '#al-articles'], ['Progress', '#al-progress']] },
+  { title: 'Learn', links: [['Test series and courses', '#al-series'], ['Sample exam', examLink(SAMPLE_EXAM_ID)], ['Study material', '#al-study'], ['Articles', '#al-articles'], ['Progress', '#al-progress']] },
   { title: 'Help', links: [['How to start', '#al-how'], ['Questions', '#al-questions'], ['Reviews', '#al-reviews']] },
   { title: 'Official exam websites', links: [['TNPSC', 'https://www.tnpsc.gov.in'], ['ICAR', 'https://icar.org.in'], ['IBPS', 'https://www.ibps.in'], ['NABARD', 'https://www.nabard.org']] },
 ];

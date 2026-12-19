@@ -411,3 +411,25 @@
 .al-faq-answer span:nth-child(22) { --al-i: 21; }
 .al-faq-answer span:nth-child(23) { --al-i: 22; }
 .al-faq-answer span:nth-child(24) { --al-i: 23; }
+
+/* On a computer the whole section fits the window */
+@media (min-width: 861px) and (max-height: 900px) {
+  .al-faq-side h2 {
+    max-width: none;
+    font-size: clamp(30px, 6vh, 46px);
+  }
+  .al-faq #al-faq-list {
+    margin-top: 16px;
+  }
+  .al-faq #al-faq-list button {
+    min-height: clamp(48px, 9.4vh, 76px);
+    padding: 8px 0;
+  }
+  .al-faq-ask {
+    margin-top: 6px;
+  }
+  .al-faq .al-faq-panel {
+    top: 80px;
+    min-height: clamp(380px, calc(100svh - 190px), 460px);
+  }
+}

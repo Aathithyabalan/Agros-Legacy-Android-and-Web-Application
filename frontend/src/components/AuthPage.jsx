@@ -1,20 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import AuthField from './AuthField';
 import AuthPlant from './AuthPlant';
+import GoogleSign from './GoogleSign';
 import { STEPS, WAYS } from './authContent';
 import { assetUrl } from '../utils/assetUrl';
 import { CHECKS } from '../utils/authForm';
 import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './AuthPage.css';
-
-const GoogleSign = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path fill="#4285f4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.900h5.600a4.800 4.800 0 0 1-2.100 3.100v2.600h3.400c2-1.800 3.100-4.500 3.100-7.600z" />
-    <path fill="#34a853" d="M12 22.500c2.800 0 5.200-.9 6.900-2.500l-3.400-2.600c-.9.600-2.100 1-3.500 1-2.700 0-5-1.800-5.800-4.300H2.700v2.700A10.500 10.500 0 0 0 12 22.500z" />
-    <path fill="#fbbc05" d="M6.200 14.100a6.300 6.300 0 0 1 0-4V7.400H2.700a10.500 10.500 0 0 0 0 9.400z" />
-    <path fill="#ea4335" d="M12 5.800c1.500 0 2.900.5 4 1.500l3-3A10.400 10.400 0 0 0 2.700 7.400l3.500 2.700c.8-2.500 3.100-4.300 5.800-4.300z" />
-  </svg>
-);
 
 // Log in and sign up (al-auth-*). There is no server yet: no message is sent and no account is saved, and the page says so.
 export default function AuthPage({ page }) {
@@ -25,11 +17,22 @@ export default function AuthPage({ page }) {
   const [values, setValues] = useState({});
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const [unticked, setUnticked] = useState(false);
 
   const login = WAYS[way];
   const coding = !signup && step === 1;
   const now = signup ? STEPS[step] : { fields: coding ? ['code'] : login.first, button: coding ? 'Log in' : login.send, to: coding ? login.to : undefined };
   const title = signup ? 'Sign up' : 'Log in';
+  const asks = signup && step === 0; // a new student agrees once, on the first step
+
+  // True, with the box pointed out, when it still has to be ticked
+  const stopped = () => {
+    if (!asks || agreed) return false;
+    setUnticked(true);
+    document.getElementById('al-auth-agree').focus();
+    return true;
+  };
 
   useEffect(() => {
     const before = document.title;
@@ -65,6 +68,7 @@ export default function AuthPage({ page }) {
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) document.getElementById(`al-inp-${first}`).focus();
+    else if (stopped()) return;
     else if (signup && step < STEPS.length - 1) go(step + 1);
     else if (!signup && !coding && login.to) go(1);
     else setDone('demo');
@@ -99,7 +103,7 @@ export default function AuthPage({ page }) {
               <button type="button" aria-pressed={!signup} onClick={() => show('login')}>Log in</button>
               <button type="button" aria-pressed={signup} onClick={() => show('register')}>Sign up</button>
             </div>
-            {(!signup || step === 0) && <button type="button" className="al-auth-google" onClick={() => setDone('google')}><GoogleSign />Continue with Google</button>}
+            {(!signup || step === 0) && <button type="button" className="al-auth-google" onClick={() => { if (!stopped()) setDone('google'); }}><GoogleSign />Continue with Google</button>}
             {!signup && (
               <div className={`al-auth-switch al-auth-ways al-is-${way}`} role="group" aria-label="Log in with">
                 {Object.entries(WAYS).map(([key, { tab }]) => <button key={key} type="button" aria-pressed={key === way} onClick={() => { setWay(key); go(0); }}>{tab}</button>)}
@@ -108,6 +112,13 @@ export default function AuthPage({ page }) {
             {signup && <p className="al-auth-step">Step {step + 1} of {STEPS.length}: <b>{now.title}</b></p>}
             {now.to && <p className="al-auth-told">Code for {now.to === 'mobile' ? `+91 ${values.mobile}` : values.email}. This is a demo: nothing is sent, so type {now.to === 'mobile' ? 'any digits' : 'any 6 digits'}. <button type="button" onClick={() => go(step - 1)}>Change</button></p>}
             {now.fields.map((name) => <AuthField key={`${way}-${step}-${name}`} name={name} value={values[name] ?? ''} error={errors[name]} onChange={change} onBlur={blur} />)}
+            {asks && (
+              <label className="al-auth-agree">
+                <input id="al-auth-agree" type="checkbox" className="al-check" checked={agreed} aria-invalid={unticked} onChange={() => { setAgreed(!agreed); setUnticked(false); }} />
+                I agree to get class updates on WhatsApp and email.
+              </label>
+            )}
+            {asks && unticked && <p className="al-auth-untick" role="alert">Tick the box to continue.</p>}
             <button type="submit" className="al-btn al-auth-go">{now.button}</button>
             <p className="al-auth-note" role="status">{done && <>{done === 'google' ? 'Google is not connected yet.' : 'This is a demo, so nothing was saved.'} <a href={examLink(SAMPLE_EXAM_ID)}>Try a free test</a></>}</p>
           </form>

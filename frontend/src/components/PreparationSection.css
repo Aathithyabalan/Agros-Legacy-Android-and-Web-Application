@@ -57,19 +57,6 @@
   margin-top: clamp(36px,4vw,60px);
 }
 
-.al-prep-hub>img {
-  position: relative;
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 1/4;
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  border-radius: 32px;
-  box-shadow: 0 0 0 2px #6ff0a866,0 0 0 10px #6ff0a814,0 0 60px #6ff0a833;
-}
 
 .al-prep-hub ul {
   display: contents;
@@ -275,13 +262,6 @@
   .al-prep.al-is-in li:nth-child(6) {
     animation-delay: .35s;
   }
-  .al-prep.al-is-pre .al-prep-hub>img {
-    opacity: 0;
-    scale: .94;
-  }
-  .al-prep .al-prep-hub>img {
-    transition: opacity .8s,scale .9s cubic-bezier(.2,.8,.2,1);
-  }
   .al-prep.al-is-in .al-prep-wires .al-prep-pulse {
     animation: al-flow 2.8s linear infinite;
   }
@@ -348,12 +328,6 @@
     grid-template-rows: none;
     gap: 22px 64px;
   }
-  .al-prep-hub>img {
-    grid-area: 1/1/2/-1;
-    justify-self: center;
-    width: min(100%,300px);
-    margin-bottom: 34px;
-  }
   .al-prep-hub li:nth-child(n) {
     grid-area: auto;
     justify-self: stretch;
@@ -367,11 +341,368 @@
     gap: 16px;
     padding-left: 40px;
   }
-  .al-prep-hub>img {
-    width: min(100%,260px);
-  }
   .al-prep-hub li>span {
     width: 46px;
     height: 46px;
   }
+}
+
+/* On a computer the whole section fits the window: smaller heading, icons beside the words */
+@media (min-width: 1121px) and (max-height: 950px) {
+  .al-prep {
+    padding-block: 18px 22px;
+  }
+  .al-prep h2 {
+    font-size: clamp(28px, 5vh, 46px);
+  }
+  .al-prep h2::before {
+    display: none;
+  }
+  .al-prep .al-prep-sub {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .al-prep-hub {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    gap: 12px clamp(56px,6vw,104px);
+    margin-top: clamp(14px, 2.4vh, 32px);
+  }
+  .al-prep-hub li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(12px, 2.2vh, 20px) 58px clamp(12px, 2.2vh, 20px) 16px;
+  }
+  .al-prep-hub li>span {
+    flex: none;
+    margin: 0;
+  }
+  .al-prep-hub li b {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .al-prep-hub li::before {
+    font-size: 26px;
+    right: 14px;
+  }
+}
+
+/* Use the whole height that is free, so nothing looks squeezed */
+@media (min-width: 1121px) and (max-height: 950px) {
+  .al-prep {
+    padding-block: 22px 24px;
+  }
+  .al-prep h2 {
+    font-size: clamp(32px, 6vh, 50px);
+  }
+  .al-prep-hub {
+    margin-top: 18px;
+  }
+  .al-prep-hub li {
+    padding-block: clamp(18px, 3.4vh, 30px);
+  }
+}
+
+/* Each card is the thing it speaks about */
+
+/* 1. New tests: a yellow hall ticket with a torn-off stub */
+.al-prep .al-prep-hub li:nth-child(1) {
+  background: radial-gradient(circle at 0 50%, var(--al-deep) 11px, transparent 12px), var(--al-sun);
+  border-color: var(--al-sun);
+  border-radius: 10px;
+  color: var(--al-ink);
+}
+.al-prep .al-prep-hub li:nth-child(1)>span {
+  background: #fff;
+}
+.al-prep .al-prep-hub li:nth-child(1)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 56px;
+  border-left: 2px dashed #0b2e2366;
+}
+
+/* 2. Answers explained: a teacher's speech bubble */
+.al-prep .al-prep-hub li:nth-child(2) {
+  background: var(--al-sky);
+  border-color: var(--al-sky);
+  border-radius: 34px 34px 34px 4px;
+  color: var(--al-ink);
+}
+.al-prep .al-prep-hub li:nth-child(2)>span {
+  background: var(--al-navy);
+  color: #fff;
+  border-radius: 50%;
+}
+
+/* 3. PDF notes: a ruled page with a folded corner */
+.al-prep .al-prep-hub li:nth-child(3) {
+  background: linear-gradient(90deg, transparent 8px, var(--al-peach) 8px 10px, transparent 10px), repeating-linear-gradient(#fff 0 22px, #d9ebf5 22px 23px);
+  border-radius: 4px 0 4px 4px;
+  padding-left: 22px;
+}
+.al-prep .al-prep-hub li:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 30px;
+  height: 30px;
+  border-bottom-left-radius: 8px;
+  background: linear-gradient(225deg, var(--al-deep) 50%, var(--al-peach) 50%);
+}
+.al-prep .al-prep-hub li:nth-child(3)::before {
+  right: 38px;
+}
+
+/* 4. Exam calendar: a calendar page hung on two rings */
+.al-prep .al-prep-hub li:nth-child(4) {
+  background: linear-gradient(var(--al-leaf) 0 16px, #fff 16px);
+  border-color: var(--al-leaf);
+  border-radius: 14px;
+}
+.al-prep .al-prep-hub li:nth-child(4)::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 44px;
+  width: 9px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--al-sun);
+  box-shadow: 130px 0 0 var(--al-sun);
+}
+.al-prep .al-prep-hub li:nth-child(4)::before {
+  top: 26px;
+}
+
+/* 5. Daily practice: a leaf, with the days of one week along it */
+.al-prep .al-prep-hub li:nth-child(5) {
+  background: var(--al-leaf);
+  border-color: var(--al-glow-mint);
+  border-radius: 56px 6px;
+  color: #fff;
+}
+.al-prep .al-prep-hub li:nth-child(5) b {
+  color: #fff;
+}
+.al-prep .al-prep-hub li:nth-child(5)>span {
+  background: #fff;
+  color: var(--al-leaf);
+  border-radius: 50%;
+}
+.al-prep .al-prep-hub li:nth-child(5)::after {
+  content: "";
+  position: absolute;
+  left: 76px;
+  bottom: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--al-sun);
+  box-shadow: 16px 0 0 var(--al-sun), 32px 0 0 var(--al-sun), 48px 0 0 var(--al-sun), 64px 0 0 var(--al-sun), 80px 0 0 #ffffff55, 96px 0 0 #ffffff55;
+}
+.al-prep .al-prep-hub li:nth-child(5)::before {
+  -webkit-text-stroke-color: #ffffff80;
+}
+
+/* 6. Instant results: a score board with rising marks */
+.al-prep .al-prep-hub li:nth-child(6) {
+  background: #0b2e23;
+  border: 2px solid var(--al-sun);
+  color: #cfe8dc;
+}
+.al-prep .al-prep-hub li:nth-child(6) b {
+  color: var(--al-sun);
+}
+.al-prep .al-prep-hub li:nth-child(6)>span {
+  background: var(--al-sun);
+  color: var(--al-ink);
+}
+.al-prep .al-prep-hub li:nth-child(6)::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 3px 3px 0 0;
+  background: var(--al-green-soft);
+  box-shadow: 12px -8px 0 var(--al-green-soft), 12px 0 0 var(--al-green-soft), 24px -18px 0 var(--al-sun), 24px -4px 0 var(--al-sun);
+  translate: -26px 0;
+}
+.al-prep .al-prep-hub li:nth-child(6)::before {
+  -webkit-text-stroke-color: #ffffff66;
+}
+
+/* In the middle: a laptop running the real test. The test is drawn at the size of a computer screen
+   (1280 x 780) and shrunk to the laptop, so it is exactly what a student sees. */
+.al-prep-screen {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1/4;
+  justify-self: center;
+  margin: 0;
+}
+
+.al-prep-lid {
+  position: relative;
+  padding: 18px 11px 11px;
+  border-radius: 18px 18px 0 0;
+  background: #0d1512;
+  box-shadow: inset 0 0 0 2px #8c9a94, 0 0 60px #6ff0a840;
+}
+
+/* The camera */
+.al-prep-lid::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3f5d70;
+  translate: -50% 0;
+}
+
+.al-prep-view {
+  width: 520px;
+  height: 317px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.al-prep-live {
+  display: block;
+  width: 1280px;
+  height: 780px;
+  max-width: none;
+  border: 0;
+  scale: calc(520 / 1280);
+  transform-origin: 0 0;
+}
+
+/* The keyboard half, seen from the front, wider than the screen */
+.al-prep-base {
+  position: relative;
+  height: 17px;
+  margin-inline: -34px;
+  border-radius: 2px 2px 18px 18px / 2px 2px 14px 14px;
+  background: linear-gradient(#f4f7f6 0 3px, #cbd5d1 4px 10px, #86968f);
+  box-shadow: 0 18px 28px #00000066;
+}
+
+.al-prep-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 7px;
+  border-radius: 0 0 10px 10px;
+  background: #92a29a;
+  translate: -50% 0;
+}
+
+@media (min-width: 1121px) and (max-width: 1279px) {
+  .al-prep-view {
+    width: 430px;
+    height: 262px;
+  }
+  .al-prep-live {
+    scale: calc(430 / 1280);
+  }
+}
+
+@media (min-width: 1500px) and (min-height: 800px) {
+  .al-prep-view {
+    width: 660px;
+    height: 402px;
+  }
+  .al-prep-live {
+    scale: calc(660 / 1280);
+  }
+}
+
+@media (max-width: 1120px) {
+  .al-prep-screen {
+    grid-area: 1/1/2/-1;
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 660px) {
+  .al-prep-view {
+    width: 260px;
+    height: 158px;
+  }
+  .al-prep-live {
+    scale: calc(260 / 1280);
+  }
+  .al-prep-base {
+    margin-inline: -16px;
+  }
+}
+
+/* On a computer the section is exactly as tall as the window below the menu bar */
+@media (min-width: 1121px) and (max-height: 950px) {
+  .al-prep {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 64px);
+  }
+  .al-prep-hub {
+    flex: 1;
+    grid-template-rows: repeat(3, 1fr);
+    column-gap: clamp(44px, 4.4vw, 80px);
+  }
+  .al-prep .al-prep-hub li {
+    width: calc(100% - clamp(8px, 2vw, 44px));
+  }
+}
+
+/* Beside the laptop the cards take the full width of their side, so their words do not wrap */
+@media (min-width: 1121px) and (max-height: 950px) {
+  .al-prep {
+    padding-inline: calc(var(--al-pad) + 8px);
+  }
+  .al-prep-hub {
+    column-gap: 44px;
+  }
+  .al-prep .al-prep-hub li {
+    width: 100%;
+    gap: 12px;
+    padding: 14px 40px 14px 14px;
+    font-size: 15px;
+  }
+  .al-prep .al-prep-hub li:nth-child(3) {
+    padding-left: 20px;
+  }
+  .al-prep .al-prep-hub li>span {
+    width: 42px;
+    height: 42px;
+  }
+  .al-prep .al-prep-hub li b {
+    font-size: 17px;
+  }
+  .al-prep .al-prep-hub li::before {
+    right: 10px;
+    font-size: 22px;
+  }
+  .al-prep .al-prep-hub li:nth-child(1)::after {
+    right: 42px;
+  }
+  .al-prep .al-prep-hub li:nth-child(3)::before {
+    right: 34px;
+  }
+}
+
+/* Room for the week of dots under the words */
+.al-prep .al-prep-hub li:nth-child(5) {
+  padding-bottom: 26px;
 }

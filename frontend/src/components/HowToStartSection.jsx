@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
 import { clockText } from '../utils/practiceScore';
+import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './HowToStartSection.css';
 
 const STEPS = [
@@ -131,7 +132,7 @@ export default function HowToStartSection() {
               <div className={`al-how-res al-tone-${right ? 'g' : 'y'}`}><span>Your answer</span><b>{crop ?? 'Not answered'}</b></div>
               <div className="al-how-res al-tone-g"><span>Correct answer</span><b>{RIGHT}</b></div>
               <p className="al-how-why">Rice is sown around June, when the monsoon starts. Wheat, mustard and gram are winter crops.</p>
-              <div className="al-how-acts"><button type="button" className="al-btn" onClick={() => { setCrop(null); go(1, 'pane'); }}>Try again</button><a className="al-btn" href="#al-try">Start practice</a></div>
+              <div className="al-how-acts"><button type="button" className="al-btn" onClick={() => { setCrop(null); go(1, 'pane'); }}>Try again</button><a className="al-btn" href={examLink(SAMPLE_EXAM_ID)}>Take a sample exam</a></div>
             </div>
           </div>
         </div>
