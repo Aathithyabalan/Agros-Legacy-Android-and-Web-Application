@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import IconSprite from './components/IconSprite';
 import LandingPage from './components/LandingPage';
+import AuthPage from './components/AuthPage';
 import { ChatProvider } from './context/ChatContext';
 import { ViewerProvider } from './context/ViewerContext';
 import { readExamId, readPreviewId } from './utils/examLink';
@@ -12,7 +13,8 @@ const ExamPreview = lazy(() => import('./components/ExamPreview'));
 export default function App() {
   const examId = readExamId(window.location.search);
   const previewId = readPreviewId(window.location.search);
-  const page = (examId && <ExamPage id={examId} />) || (previewId && <ExamPreview id={previewId} />);
+  const account = new URLSearchParams(window.location.search).get('page');
+  const page = (examId && <ExamPage id={examId} />) || (previewId && <ExamPreview id={previewId} />) || ((account === 'login' || account === 'register') && <AuthPage page={account} />);
   return (
     <ViewerProvider>
       <ChatProvider>

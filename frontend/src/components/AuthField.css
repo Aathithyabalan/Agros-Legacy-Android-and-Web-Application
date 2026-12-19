@@ -1,0 +1,190 @@
+/* AuthField.css: scoped to .al-inp* (one field of a form). Colours come from styles/theme.css. */
+
+.al-inp {
+  display: grid;
+  gap: 6px;
+}
+
+.al-inp label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.al-inp-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.al-inp-box:focus-within {
+  border-color: var(--al-leaf);
+  box-shadow: 0 0 0 3px var(--al-mint);
+}
+
+.al-inp-box input {
+  flex: 1;
+  min-width: 0;
+  height: 47px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+
+/* The eye that some browsers add to a password field: ours is the Show button */
+.al-inp-box input::-ms-reveal {
+  display: none;
+}
+
+.al-inp-box button {
+  min-width: 60px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--al-leaf);
+}
+
+/* One box for each digit */
+.al-inp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.al-inp-row b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 50px;
+  padding: 0 8px;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 10px;
+  background: var(--al-line);
+  font-weight: 600;
+}
+
+.al-inp-cells {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.al-inp-cells-6 {
+  gap: 10px;
+}
+
+.al-inp-cells input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  outline: 0;
+}
+
+.al-inp-cells input::selection {
+  background: transparent;
+}
+
+.al-inp-cell {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  height: 50px;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.al-inp-cells:focus-within .al-inp-cell.al-is-next {
+  border-color: var(--al-leaf);
+  box-shadow: 0 0 0 3px var(--al-mint);
+}
+
+.al-inp-error {
+  font-size: 14px;
+  color: var(--al-red);
+}
+
+.al-inp-pick {
+  position: relative;
+}
+
+.al-inp-chosen {
+  padding: 0 14px;
+  text-align: left;
+}
+
+.al-inp-list {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: min(240px, 28vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px #04291e2e;
+}
+
+.al-inp-list button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.al-inp-list button:hover,
+.al-inp-list [aria-pressed=true] {
+  background: var(--al-mint);
+}
+
+/* District and PIN code share a row */
+.al-inp.al-inp-district,
+.al-inp.al-inp-pincode {
+  grid-column: span 1;
+}
+
+@media (min-width: 861px) {
+  .al-inp.al-inp-email:has(+ .al-inp-password),
+  .al-inp.al-inp-password {
+    grid-column: span 1;
+  }
+}
+
+@media (max-height: 720px) {
+  .al-inp-box {
+    min-height: 44px;
+  }
+
+  .al-inp-box input {
+    height: 41px;
+  }
+}
+
+@media (max-height: 720px) {
+  .al-inp-row b,
+  .al-inp-cell {
+    height: 44px;
+  }
+}

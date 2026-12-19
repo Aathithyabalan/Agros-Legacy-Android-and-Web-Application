@@ -3,6 +3,9 @@ import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
 import './Navbar.css';
 
+const LOGIN = `${assetUrl('')}?page=login`;
+const REGISTER = `${assetUrl('')}?page=register`;
+
 const LINKS = [
   ['Exams', '#al-exams'],
   ['Test series', '#al-series'],
@@ -36,11 +39,11 @@ export default function Navbar() {
       <a className="al-nav-logo" href="#al-top"><img src={assetUrl('images/logo-wide.png')} width="2033" height="438" alt="Agros Legacy" /></a>
       <nav id="al-nav-links" className={`al-nav-links${open ? ' al-is-open' : ''}`} aria-label="Main">
         {LINKS.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}</a>)}
-        <a className="al-nav-login" href="#login" onClick={close}>Log in</a>
+        <a className="al-nav-login" href={LOGIN} onClick={close}>Log in</a>
       </nav>
       <div className="al-nav-auth">
-        <a className="al-btn al-nav-ghost" href="#login">Log in</a>
-        <a className="al-btn" href="#signup">Sign up</a>
+        <a className="al-btn al-nav-ghost" href={LOGIN}>Log in</a>
+        <a className="al-btn" href={REGISTER}>Sign up</a>
       </div>
       <button type="button" id="al-nav-menu" aria-label="Menu" aria-expanded={open} aria-controls="al-nav-links" onClick={() => setOpen((v) => !v)}>
         <Icon name="list" />

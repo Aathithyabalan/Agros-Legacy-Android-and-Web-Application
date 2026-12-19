@@ -1,0 +1,371 @@
+/* AuthPlant.css: scoped to .al-grow* (the plant of log in and sign up). Colours come from styles/theme.css. */
+
+.al-grow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.al-grow-flower {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(96px, 23vh, 230px);
+  height: clamp(96px, 23vh, 230px);
+  margin-bottom: -2.5vh;
+  overflow: visible;
+}
+
+/* A closed petal is short and pale: it opens to its full length */
+.al-grow-petal {
+  fill: var(--al-mint);
+  stroke: var(--al-green-soft);
+  stroke-width: 1;
+  transform: scale(.68);
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), fill .3s;
+}
+
+.al-grow-petal.al-is-open {
+  stroke: none;
+  transform: scale(1);
+}
+
+.al-grow-front.al-is-open {
+  fill: var(--al-sun);
+}
+
+.al-grow-back.al-is-open {
+  fill: color-mix(in srgb, var(--al-sun) 72%, var(--al-orange));
+}
+
+.al-grow-heart {
+  fill: var(--al-ink);
+}
+
+.al-grow-seeds {
+  fill: none;
+  stroke: var(--al-sun);
+  stroke-width: 2.600;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+}
+
+.al-grow-flower.al-is-full {
+  animation: al-grow-sway 3.2s ease-in-out infinite;
+}
+
+@keyframes al-grow-sway {
+  50% { transform: rotate(10deg); }
+}
+
+/* The stem, with a leaf to the left and to the right in turn */
+.al-grow-stem {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column-reverse;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each row draws its own piece of stem: green once it has been reached */
+.al-grow-row {
+  position: relative;
+  display: flex;
+  flex: 0 1 92px;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 46px;
+  width: 100%;
+  padding: 1px calc(50% + 10px) 1px 0;
+}
+
+.al-grow-row:nth-child(even) {
+  justify-content: flex-start;
+  padding: 1px 0 1px calc(50% + 10px);
+}
+
+.al-grow-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 22px);
+  width: 44px;
+  background: var(--al-leaf);
+  /* A curve that bends out to its leaf; the next row bends the other way, so the stem runs on smoothly */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 100' preserveAspectRatio='none'%3E%3Cpath d='M17 0C1 33 1 67 17 100H27C11 67 11 33 27 0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.al-grow-row:nth-child(even)::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 100' preserveAspectRatio='none'%3E%3Cpath d='M17 0C33 33 33 67 17 100H27C43 67 43 33 27 0Z'/%3E%3C/svg%3E");
+}
+
+.al-grow-row.al-is-next::before {
+  background: var(--al-green-soft);
+}
+
+.al-grow-row:last-child {
+  flex-basis: 112px;
+  padding-top: 2.5vh;
+}
+
+/* The top piece of stem runs up into the flower, also while it is still a small bud */
+@media (min-width: 861px) {
+  .al-grow-row:last-child::before {
+    top: -9vh;
+  }
+}
+
+.al-grow-leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(240px, 100%);
+  height: 100%;
+  max-height: 90px;
+  padding: 4px 46px 4px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  transition: transform .2s;
+  transform-origin: right center;
+}
+
+.al-grow-row:nth-child(even) .al-grow-leaf {
+  flex-direction: row-reverse;
+  padding: 4px 30px 4px 46px;
+  transform-origin: left center;
+}
+
+.al-grow-leaf:not(:disabled):hover {
+  transform: rotate(4deg) scale(1.04);
+}
+
+.al-grow-row:nth-child(even) .al-grow-leaf:not(:disabled):hover {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+/* The leaf itself: its stalk end is at the stem, so the right side is mirrored */
+.al-grow-leaf svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.al-grow-row:nth-child(even) .al-grow-leaf svg {
+  transform: scaleX(-1);
+}
+
+.al-grow-stalk {
+  fill: none;
+  stroke: var(--al-leaf);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.al-grow-upper {
+  fill: var(--al-mint);
+}
+
+.al-grow-lower {
+  fill: color-mix(in srgb, var(--al-mint) 55%, var(--al-green-soft));
+}
+
+.al-grow-veins {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.400;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.al-grow-leaf.al-is-done .al-grow-upper {
+  fill: var(--al-green-soft);
+}
+
+.al-grow-leaf.al-is-done .al-grow-lower {
+  fill: color-mix(in srgb, var(--al-green-soft) 74%, var(--al-leaf));
+}
+
+.al-grow-leaf.al-is-now .al-grow-upper {
+  fill: var(--al-leaf);
+}
+
+.al-grow-leaf.al-is-now .al-grow-lower {
+  fill: var(--al-deep);
+}
+
+.al-grow-leaf.al-is-now .al-grow-veins {
+  opacity: .3;
+}
+
+/* The chosen leaf moves a little in the wind */
+.al-grow-leaf.al-is-now {
+  color: #fff;
+  animation: al-grow-wind 3s ease-in-out infinite;
+}
+
+.al-grow-row:nth-child(even) .al-grow-leaf.al-is-now {
+  animation-name: al-grow-breeze;
+}
+
+@keyframes al-grow-wind {
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes al-grow-breeze {
+  50% { transform: rotate(-3.5deg); }
+}
+
+.al-grow-leaf i,
+.al-grow-leaf span {
+  position: relative;
+}
+
+.al-grow-leaf i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--al-ink);
+  font-style: normal;
+  font-size: 14px;
+}
+
+.al-grow-leaf.al-is-now i {
+  background: var(--al-sun);
+}
+
+.al-grow-leaf:disabled {
+  cursor: default;
+}
+
+/* The foot of the plant: soil, two first leaves and grass */
+.al-grow-base {
+  position: relative;
+  flex: none;
+  width: 240px;
+  height: 60px;
+  margin: -14px 0 -4px;
+}
+
+.al-grow-blade {
+  fill: var(--al-green-soft);
+}
+
+.al-grow-sprout {
+  fill: var(--al-leaf);
+}
+
+.al-grow-soil {
+  fill: var(--al-deep);
+}
+
+/* On a phone the plant lies down: a vine across the top, with the flower at its end */
+@media (max-width: 860px) {
+  .al-grow {
+    flex-direction: row-reverse;
+    justify-content: center;
+    flex: none;
+    width: min(440px, 100%);
+  }
+
+  .al-grow-flower {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    margin: 0 0 0 -6px;
+  }
+
+  .al-grow-stem {
+    flex: 1;
+    flex-direction: row;
+    min-width: 0;
+  }
+
+  .al-grow-row,
+  .al-grow-row:nth-child(even),
+  .al-grow-row:last-child {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 0 1px;
+  }
+
+  .al-grow-row::before {
+    inset: calc(50% - 3px) 0 auto;
+    width: auto;
+    height: 6px;
+    mask: none;
+  }
+
+  .al-grow-leaf,
+  .al-grow-row:nth-child(even) .al-grow-leaf {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 4px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .al-grow-veins,
+  .al-grow-leaf i,
+  .al-grow-base {
+    display: none;
+  }
+
+  /* Four leaves have no room for names: each shows its number */
+  .al-grow-row:first-child:nth-last-child(4) .al-grow-leaf i,
+  .al-grow-row:first-child:nth-last-child(4) ~ .al-grow-row .al-grow-leaf i {
+    display: grid;
+  }
+
+  .al-grow-row:first-child:nth-last-child(4) .al-grow-leaf span,
+  .al-grow-row:first-child:nth-last-child(4) ~ .al-grow-row .al-grow-leaf span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-grow-flower.al-is-full,
+  .al-grow-leaf.al-is-now,
+  .al-grow-row:nth-child(even) .al-grow-leaf.al-is-now {
+    animation: none;
+  }
+
+  .al-grow-petal,
+  .al-grow-leaf,
+  .al-grow-row:nth-child(even) .al-grow-leaf {
+    transition: none;
+  }
+}
+
+/* The lowest piece of stem runs down into the soil */
+@media (min-width: 861px) {
+  .al-grow-row:first-child::before {
+    bottom: -40px;
+  }
+
+  .al-grow-base {
+    margin-bottom: 0;
+  }
+}
