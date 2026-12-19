@@ -18,7 +18,6 @@ import ReviewsSection from './ReviewsSection';
 import StudyMaterialSection from './StudyMaterialSection';
 import TestSeriesSection from './TestSeriesSection';
 import UpdatesBar from './UpdatesBar';
-import Welcome from './Welcome';
 import { useRiseIn } from '../hooks/useRiseIn';
 import { usePauseOffscreen } from '../hooks/usePauseOffscreen';
 
@@ -31,7 +30,6 @@ export default function LandingPage() {
   const showCourses = useCallback(() => setPlan('course'), []);
   return (
     <>
-      <Welcome />
       <Navbar />
       <main id="al-top" className="al-main" ref={mainRef}>
         <HeroSection />

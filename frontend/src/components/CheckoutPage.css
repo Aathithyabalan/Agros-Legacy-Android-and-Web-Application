@@ -364,9 +364,10 @@
   font-size: 16px;
 }
 
-.al-pay-send small {
+.al-pay-demo {
+  margin-top: 4px;
   font-size: 13px;
-  color: var(--al-on-deep);
+  color: var(--al-soft);
 }
 
 .al-pay-send i {

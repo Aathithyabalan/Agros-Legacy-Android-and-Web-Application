@@ -38,6 +38,8 @@ export default function App() {
     <ViewerProvider>
       <ChatProvider>
         <IconSprite />
+        {/* not over the order page, which has its own flower, nor the admin's preview */}
+        {!previewId && name !== 'success' && <Welcome />}
         {page ? <Suspense fallback={<Welcome wait />}>{page}</Suspense> : <LandingPage />}
         {/* not over a test, and not over the policy it links to */}
         {!examId && !previewId && name !== 'privacy' && <ConsentCard />}

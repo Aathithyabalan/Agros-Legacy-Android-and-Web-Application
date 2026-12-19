@@ -3,8 +3,8 @@ import './Welcome.css';
 
 const PETALS = 12;
 
-// The sunflower loader (al-hi-*), all in CSS. On the home page it opens and lifts away by itself; with "wait" it stands
-// for a page that is still being fetched, and shows only when that takes a moment.
+// The sunflower loader (al-hi-*), all in CSS. Over a page that opens it makes one whole turn and then fades by itself;
+// with "wait" it stands underneath for a page that is still being fetched.
 export default function Welcome({ wait }) {
   return (
     <div className={wait ? 'al-hi al-hi-wait' : 'al-hi'} aria-hidden="true">

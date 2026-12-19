@@ -166,11 +166,11 @@ function Checkout({ exam: index, plan: asked }) {
                 <path d="M8.8 8.2c.3-.3.8-.3 1 .1l.9 1.9-.8 1c.8 1.6 1.8 2.6 3.4 3.3l.9-.9 1.9.9c.2.9-.6 1.9-1.6 2-3 .2-7-3.6-6.6-6.7.1-.700.500-1.200.9-1.600z" />
               </svg>
             </span>
-            <span><b>{sent ? 'Code sent. Send again' : 'Send code on WhatsApp'}</b><small>{sent ? 'Demo: type any 6 digits' : contact.mobile.length === 10 ? `To +91 ${contact.mobile}` : 'A 6 digit code to your number'}</small></span>
+            <span><b>{sent ? 'Code sent. Send again' : 'Send code on WhatsApp'}</b></span>
             <i aria-hidden="true">→</i>
           </button>
           {sent && (
-            <AuthField name="code" value={otp} error={errors.code} onChange={typeCode} onBlur={() => {}} />
+            <><AuthField name="code" value={otp} error={errors.code} onChange={typeCode} onBlur={() => {}} /><p className="al-pay-demo">Demo: type any 6 digits</p></>
           )}
           <label className="al-pay-agree">
             <input id="al-pay-agree" type="checkbox" className="al-check" checked={agreed} aria-invalid={unticked} onChange={() => { setAgreed(!agreed); setUnticked(false); }} />
