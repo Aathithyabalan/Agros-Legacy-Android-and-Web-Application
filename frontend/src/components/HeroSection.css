@@ -98,12 +98,12 @@
 }
 
 .al-hero-copy .al-btn:first-child {
-  background: var(--al-orange);
+  background: var(--al-navy);
   color: #fff;
 }
 
 .al-hero-copy .al-btn:first-child:hover {
-  background: var(--al-orange-dark);
+  background: color-mix(in srgb, var(--al-navy) 82%, #000);
 }
 
 .al-hero-alt {

@@ -25,7 +25,7 @@ All colours are in `frontend/src/styles/theme.css`. Use the names, never a new h
 | `--al-blue` | `#9ad3ef` | Blue card |
 | `--al-peach` | `#ffb3a0` | Peach card |
 | `--al-mint`, `--al-sky`, `--al-mist` | `#d9f5e3`, `#cfeaf7`, `#eef4f0` | Pale backgrounds |
-| `--al-orange` | `#d1470b` | **Only** the main button of the first screen and discount badges |
+| `--al-orange` | `#d1470b` | Discount badges only |
 
 - The page and the footer are white.
 - Cards in one row each take a different card colour. A button on a coloured card uses that card's colour.

@@ -22,7 +22,7 @@ export const ARTICLES = [
     title: 'Read the leaf: 4 signs of low nutrients',
     tag: 'Soil science',
     picture: 'images/rice-field.jpg',
-    intro: '',
+    intro: 'Old leaf or new leaf? See which nutrient is missing.',
     body: [
       { p: 'Leaves can show you which nutrient is low. First look at where the problem starts: on old leaves or on new leaves.' },
       { h: 'Nitrogen' },
@@ -41,7 +41,7 @@ export const ARTICLES = [
     title: 'Kharif, Rabi and Zaid made easy',
     tag: 'Agronomy',
     picture: 'images/stubble.jpg',
-    intro: '',
+    intro: 'The three crop seasons, their months and their crops.',
     body: [
       { p: 'India has three main crop seasons. Questions on them are common, so learn the months and two or three crops for each.' },
       { h: 'Kharif' },
@@ -58,7 +58,7 @@ export const ARTICLES = [
     title: 'What to do in the last 7 days',
     tag: 'Study plan',
     picture: 'images/plough.jpg',
-    intro: '',
+    intro: 'A day by day plan for your last week before the exam.',
     body: [
       { p: 'The last week is for revision. Do not start big new topics now.' },
       { h: 'Days 1 to 3' },

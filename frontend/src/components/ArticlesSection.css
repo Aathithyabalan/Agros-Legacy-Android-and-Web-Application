@@ -1,107 +1,143 @@
 /* ArticlesSection.css: scoped to .al-article-* (the articles). Colours and sizes come from styles/theme.css. */
 
-.al-article-list {
+.al-article-wrap {
   display: grid;
-  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
-  gap: clamp(24px,3.4vw,56px);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding: 0 clamp(8px, 1.4vw, 22px);
 }
 
-.al-article-main {
-  display: block;
+/* The photo has the outline of a leaf: two sharp corners and two round ones */
+.al-article-leaf {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
   width: 100%;
-  padding: 0;
-  align-self: start;
+  overflow: hidden;
+  border-radius: 48% 0;
+  background: var(--al-mist);
 }
 
-.al-article-main img {
+.al-article-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(230px,44svh,360px);
+  height: 100%;
   object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 20px;
+  opacity: 0;
+  transform: scale(1.14);
+  transition: opacity .5s, transform .8s;
 }
 
-.al-article-main b {
-  display: block;
-  font-size: clamp(27px,2.7vw,40px);
-  line-height: 1.12;
-  letter-spacing: -.02em;
-  font-weight: 600;
+.al-article-photo.al-is-shown {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.al-article-main p {
-  margin: 10px 0 0;
-  color: var(--al-soft);
-  max-width: 34em;
+.al-article-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.al-article-tag {
+.al-article-list li + li {
+  border-top: 1px solid var(--al-line);
+}
+
+.al-article-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  width: 100%;
+  padding: 22px 0;
+  text-align: left;
+}
+
+.al-article-row > span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Outlined numbers that fill with colour */
+.al-article-row em {
+  flex: none;
+  width: 1.5em;
+  font-size: clamp(34px, 4.4vw, 68px);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--al-green-soft);
+  transition: color .3s;
+}
+
+.al-article-row.al-is-chosen em {
+  color: var(--al-leaf);
+  -webkit-text-stroke-color: var(--al-leaf);
+}
+
+.al-article-row small {
   display: block;
   font-size: 15px;
   font-weight: 600;
   color: var(--al-leaf);
-  margin-bottom: 6px;
 }
 
-.al-article-more button {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 148px;
-  gap: 22px;
-  align-items: center;
-  width: 100%;
-  padding: 20px 0;
-  border-top: 1px solid var(--al-line);
-}
-
-.al-article-more button:first-child {
-  padding-top: 0;
-  border: 0;
-}
-
-.al-article-more img {
-  width: 148px;
-  height: 108px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.al-article-more b {
-  font-size: 22px;
-  line-height: 1.22;
-  font-weight: 600;
-  letter-spacing: -.01em;
-}
-
-.al-article-more small {
+.al-article-row b {
   display: block;
-  font-size: 15px;
-  color: var(--al-soft);
+  font-size: clamp(21px, 2.3vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.al-article-intro {
+  display: block;
   margin-top: 6px;
+  color: var(--al-soft);
 }
 
-.al-article-list button:hover b {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  text-decoration-color: var(--al-leaf);
+.al-article-row img {
+  display: none;
 }
 
+.al-article-row i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--al-mist);
+  font-style: normal;
+  transition: background .3s, transform .3s;
+}
+
+.al-article-row.al-is-chosen i {
+  background: var(--al-sun);
+  transform: rotate(-45deg);
+}
+
+/* On a phone each headline carries its own small photo */
 @media (max-width: 860px) {
-  .al-article-list {
-    grid-template-columns: minmax(0,1fr);
+  .al-article-wrap {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@media (max-width: 600px) {
-  .al-article-more button {
-    grid-template-columns: minmax(0,1fr) 104px;
-    gap: 16px;
+  .al-article-leaf,
+  .al-article-row em,
+  .al-article-row i,
+  .al-article-intro {
+    display: none;
   }
-  .al-article-more img {
-    width: 104px;
-    height: 88px;
-  }
-  .al-article-more b {
-    font-size: 19px;
+
+  .al-article-row img {
+    display: block;
+    flex: none;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 48% 0;
   }
 }

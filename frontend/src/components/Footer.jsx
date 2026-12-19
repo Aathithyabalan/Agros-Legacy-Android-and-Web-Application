@@ -1,7 +1,7 @@
 import React from 'react';
 import Icon from './Icon';
 import PhotoCredits from './PhotoCredits';
-import { useChat } from '../context/ChatContext';
+import { assetUrl } from '../utils/assetUrl';
 import './Footer.css';
 
 const COLUMNS = [
@@ -17,14 +17,19 @@ const FooterLink = ({ label, href }) => (href.startsWith('#')
 
 // The footer (al-foot-*)
 export default function Footer() {
-  const { openChat } = useChat();
   return (
     <footer className="al-foot">
-      <div className="al-foot-top"><p>Study a little every day. We will help you reach your agriculture job.</p><button type="button" className="al-btn" onClick={openChat}><Icon name="chat-circle-dots" />Chat with us</button></div>
-      <div className="al-foot-cols">
-        {COLUMNS.map(({ title, links }) => <div key={title}><b>{title}</b>{links.map(([label, href]) => <FooterLink key={label} label={label} href={href} />)}</div>)}
+      <div className="al-foot-main">
+        <div className="al-foot-brand">
+          <img src={assetUrl('images/logo-wide.png')} width="2033" height="438" alt="Agros Legacy" />
+          <p>Study a little every day. <em>We will help you reach your agriculture job.</em></p>
+        </div>
+        <div className="al-foot-cols">
+          {COLUMNS.map(({ title, links }) => <div key={title}><b>{title}</b>{links.map(([label, href]) => <FooterLink key={label} label={label} href={href} />)}</div>)}
+        </div>
       </div>
       <div className="al-foot-base"><span>© 2026 Agros Legacy</span><PhotoCredits /><a href="#al-top">Back to top<Icon name="arrow-up" /></a></div>
+      <p className="al-foot-word" aria-hidden="true">AGROS LEGACY</p>
     </footer>
   );
 }
