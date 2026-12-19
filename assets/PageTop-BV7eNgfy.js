@@ -1,0 +1,1 @@
+import{j as a,a as e}from"./index-Di0db2FR.js";function t({children:s}){return a.jsxs("header",{className:"al-top",children:[a.jsx("a",{href:e(""),target:"_top",children:a.jsx("img",{src:e("images/logo-wide.png"),width:"2033",height:"438",alt:"Agros Legacy home"})}),a.jsx("nav",{"aria-label":"Page links",children:s})]})}export{t as P};
