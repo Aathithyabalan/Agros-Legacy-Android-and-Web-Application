@@ -21,7 +21,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: start;
-  padding-bottom: calc(max(13.75vw,105px) + 16px);
+  padding-bottom: calc(max(13.75vw,105px) + 48px);
 }
 
 .al-end h2 {
@@ -42,14 +42,31 @@
   color: var(--al-soft);
 }
 
-.al-end .al-btn {
+.al-end-two {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 22px;
+}
+
+.al-end .al-btn {
   background: var(--al-deep);
   color: #fff;
 }
 
 .al-end .al-btn:hover {
   background: var(--al-leaf);
+}
+
+.al-end .al-end-buy {
+  background: #fff;
+  color: var(--al-deep);
+  box-shadow: inset 0 0 0 1.5px var(--al-deep);
+}
+
+.al-end .al-end-buy:hover {
+  background: var(--al-mint);
 }
 
 .al-end :focus-visible {
@@ -68,5 +85,27 @@
 @media (max-width: 600px) {
   .al-end h2 {
     font-size: 34px;
+  }
+}
+
+/* On a wide screen the words and the buttons take more of the width */
+@media (min-width: 861px) {
+  .al-end>div {
+    padding-bottom: 11vw;
+  }
+  .al-end h2 {
+    font-size: 4vw;
+    white-space: nowrap;
+  }
+  .al-end h2 br {
+    display: none;
+  }
+  .al-end .al-end-sub {
+    max-width: none;
+    font-size: clamp(20px, 1.9vw, 32px);
+  }
+  .al-end .al-btn {
+    min-width: 260px;
+    font-size: 20px;
   }
 }

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import FileLink from './FileLink';
 import FileRow from './FileRow';
 import Icon from './Icon';
@@ -61,6 +61,11 @@ export default function HeroPhone({ phoneRef }) {
   const [pane, setPane] = useState(0);
   const reduced = useReducedMotion();
   const desktop = useMediaQuery('(min-width: 861px)');
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   const onScroll = () => {
     const track = trackRef.current;
@@ -81,7 +86,7 @@ export default function HeroPhone({ phoneRef }) {
         </div>
         {desktop ? (
           <div className="al-phone-exam">
-            <iframe className="al-phone-live" aria-label="Sample test" src={examLiveLink(SAMPLE_EXAM_ID)} allow="fullscreen 'none'" />
+            {settled && <iframe className="al-phone-live" aria-label="Sample test" src={examLiveLink(SAMPLE_EXAM_ID)} allow="fullscreen 'none'" />}
           </div>
         ) : (
           <>

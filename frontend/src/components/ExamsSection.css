@@ -34,7 +34,6 @@
   left: 0;
   width: 100%;
   object-fit: fill;
-  filter: blur(10px) saturate(1.08);
   scale: 1.06;
 }
 

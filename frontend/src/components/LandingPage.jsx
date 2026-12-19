@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import ArticlesSection from './ArticlesSection';
 import ChatSupport from './ChatSupport';
 import ClosingSection from './ClosingSection';
@@ -17,15 +17,18 @@ import ReviewsSection from './ReviewsSection';
 import StudyMaterialSection from './StudyMaterialSection';
 import TestSeriesSection from './TestSeriesSection';
 import UpdatesBar from './UpdatesBar';
+import { usePauseOffscreen } from '../hooks/usePauseOffscreen';
 
 // The home page, section by section in the order they are shown
 export default function LandingPage() {
+  const mainRef = useRef(null);
+  usePauseOffscreen(mainRef);
   const [plan, setPlan] = useState('series');
   const showCourses = useCallback(() => setPlan('course'), []);
   return (
     <>
       <Navbar />
-      <main id="al-top" className="al-main">
+      <main id="al-top" className="al-main" ref={mainRef}>
         <HeroSection />
         <UpdatesBar />
         <OffersSection onShowCourses={showCourses} />

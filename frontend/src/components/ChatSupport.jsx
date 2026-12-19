@@ -6,6 +6,9 @@ import { CHAT_WELCOME, QUICK_QUESTIONS, replyTo } from './chatContent';
 import './ChatSupport.css';
 
 const REPLY_DELAY = 450;
+const SAYINGS = ['Hi! Need help?', 'Ask me your doubt', 'Try a free test today'];
+const SAY_FIRST = 2500;
+const SAY_EVERY = 6000;
 
 // The help chat (al-chat-*): the button in the corner and the chat box. The answers are ready-made (chatContent.js).
 export default function ChatSupport() {
@@ -16,6 +19,15 @@ export default function ChatSupport() {
   const inputRef = useRef(null);
   const wasOpen = useRef(false);
   const timers = useRef([]);
+  // What the robot says in its small bubble: -1 before the first saying, null once the bubble is closed
+  const [say, setSay] = useState(-1);
+  const talking = !open && say !== null;
+
+  useEffect(() => {
+    if (!talking) return undefined;
+    const timer = setTimeout(() => setSay((n) => (n + 1) % SAYINGS.length), say < 0 ? SAY_FIRST : SAY_EVERY);
+    return () => clearTimeout(timer);
+  }, [talking, say]);
 
   useEffect(() => {
     if (open) {
@@ -47,6 +59,12 @@ export default function ChatSupport() {
   return (
     <>
       <button type="button" className="al-btn" id="al-chat-launch" hidden={open} onClick={openChat}><ChatBot className="al-chat-face" />Ask a question</button>
+      {talking && say >= 0 && (
+        <div className="al-chat-say">
+          <button type="button" onClick={openChat}>{SAYINGS[say]}</button>
+          <button type="button" aria-label="Close message" onClick={() => setSay(null)}><Icon name="x" /></button>
+        </div>
+      )}
       <div id="al-chat-box" role="dialog" aria-labelledby="al-chat-title" hidden={!open} onKeyDown={(e) => { if (e.key === 'Escape') closeChat(); }}>
         <div className="al-chat-bar">
           <div className="al-chat-who"><ChatBot className="al-chat-avatar" /><div><b id="al-chat-title">Agros Legacy chat</b><small>Demo with ready answers</small></div></div>

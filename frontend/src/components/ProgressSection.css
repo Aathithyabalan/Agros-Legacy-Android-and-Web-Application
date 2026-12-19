@@ -625,9 +625,6 @@ input#al-prog-days::-moz-range-thumb {
   .al-prog-crown {
     animation: al-crown 2.6s ease-in-out infinite;
   }
-  .al-prog-first .al-avatar {
-    animation: al-halo 2.6s ease-in-out infinite;
-  }
   .al-prog-rank::before {
     animation: al-beams 9s ease-in-out infinite alternate;
     transform-origin: 50% 0;
@@ -639,11 +636,6 @@ input#al-prog-days::-moz-range-thumb {
     50% {
       translate: 0 -5px;
       rotate: -4deg;
-    }
-  }
-  @keyframes al-halo {
-    50% {
-      box-shadow: 0 0 0 10px #ffcf3f1a,0 0 36px #ffcf3faa;
     }
   }
   @keyframes al-beams {

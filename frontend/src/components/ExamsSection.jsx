@@ -28,7 +28,7 @@ export default function ExamsSection() {
             onMouseEnter={canHover ? () => setActive(i) : undefined}
             onFocus={() => setActive(i)}
           >
-            <img className="al-exam-blur" src={assetUrl(picture)} alt="" loading="lazy" />
+            <img className="al-exam-blur" src={assetUrl(picture.replace('.webp', '-blur.webp'))} alt="" loading="lazy" />
             <img className="al-exam-core" src={assetUrl(picture)} alt="" loading="lazy" />
             <b aria-hidden="true">{name}</b>
             <em aria-hidden="true">{text}</em>

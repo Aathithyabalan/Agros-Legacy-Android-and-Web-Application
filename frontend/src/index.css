@@ -349,3 +349,14 @@ html:has(.al-root) {
   --al-tone: var(--al-peach);
   --al-tone-pale: #ffebe6;
 }
+
+/* A section that is off screen stands still (hooks/usePauseOffscreen.js) */
+.al-main[data-moving] *,
+.al-main[data-moving] *::before,
+.al-main[data-moving] *::after,
+.al-main>[data-off],
+.al-main>[data-off] *,
+.al-main>[data-off] *::before,
+.al-main>[data-off] *::after {
+  animation-play-state: paused !important;
+}

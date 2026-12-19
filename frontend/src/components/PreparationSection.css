@@ -236,7 +236,6 @@
   stroke: var(--al-glow2);
   stroke-width: 3.5;
   stroke-dasharray: 14 86;
-  filter: drop-shadow(0 0 4px var(--al-glow)) drop-shadow(0 0 10px #6ff0a8aa);
 }
 
 .al-prep-wires .al-prep-wire-end {
@@ -250,26 +249,6 @@
   }
   to {
     stroke-dashoffset: -100;
-  }
-}
-
-@keyframes al-land {
-  0%,78%,100% {
-    border-color: #fff;
-    box-shadow: 0 12px 32px #0000002e;
-  }
-  90% {
-    border-color: var(--al-glow);
-    box-shadow: 0 0 0 3px var(--al-glow-mint),0 0 36px #6ff0a873;
-  }
-}
-
-@keyframes al-emit {
-  0% {
-    box-shadow: 0 0 0 2px #6ff0a8aa,0 0 0 10px #6ff0a826,0 0 70px #6ff0a84d;
-  }
-  60%,100% {
-    box-shadow: 0 0 0 2px #6ff0a866,0 0 0 22px #6ff0a800,0 0 50px #6ff0a826;
   }
 }
 
@@ -303,14 +282,11 @@
   .al-prep .al-prep-hub>img {
     transition: opacity .8s,scale .9s cubic-bezier(.2,.8,.2,1);
   }
-  .al-prep.al-is-in .al-prep-hub>img {
-    animation: al-emit 2.8s ease-out infinite;
-  }
   .al-prep.al-is-in .al-prep-wires .al-prep-pulse {
     animation: al-flow 2.8s linear infinite;
   }
   .al-prep.al-is-in .al-prep-hub li {
-    animation: al-rise .6s cubic-bezier(.2,.8,.2,1) backwards,al-land 2.8s linear infinite;
+    animation: al-rise .6s cubic-bezier(.2,.8,.2,1) backwards;
   }
   .al-prep h2::before {
     animation: al-barslide 3s linear infinite;

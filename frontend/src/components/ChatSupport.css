@@ -11,7 +11,8 @@
   height: 68px;
   padding: 0;
   font-size: 0; /* only the face is seen; the words stay for screen readers */
-  box-shadow: 0 0 0 1.5px var(--al-deep),0 8px 24px #04291e33;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--al-line),0 8px 24px #04291e2e;
 }
 
 #al-chat-launch:hover {
@@ -19,11 +20,10 @@
 }
 
 #al-chat-launch .al-chat-face {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   max-width: none;
   margin: 0;
-  filter: drop-shadow(0 3px 5px #0005);
 }
 
 .al-chat-who {
@@ -204,5 +204,47 @@
   #al-chat-box {
     right: 12px;
     bottom: 12px;
+  }
+}
+
+/* The small bubble in which the robot speaks, beside its button */
+.al-chat-say {
+  position: fixed;
+  right: 100px;
+  bottom: 32px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  border-radius: 14px 14px 4px 14px;
+  background: #fff;
+  color: var(--al-ink);
+  box-shadow: 0 0 0 1px var(--al-line),0 6px 18px #04291e26;
+}
+
+.al-chat-say button {
+  min-height: 44px;
+  padding: 0 4px 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.al-chat-say button+button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  color: var(--al-soft);
+}
+
+.al-chat-say .al-icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 600px) {
+  .al-chat-say {
+    right: 92px;
+    bottom: 26px;
   }
 }
