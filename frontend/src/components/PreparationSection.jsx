@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { useRevealOnce } from '../hooks/useRevealOnce';
 import { hubWires } from '../utils/hubWires';
-import { SAMPLE_EXAM_ID, examLiveLink } from '../utils/examLink';
+import { assetUrl } from '../utils/assetUrl';
 import './PreparationSection.css';
 
 const PARTS = [
@@ -17,7 +17,8 @@ const REVEAL = { waiting: ' al-is-pre', shown: ' al-is-in' };
 
 const boxOf = (el) => ({ l: el.offsetLeft, t: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight });
 
-// Everything that comes with a course (al-prep-*): a laptop running the real test, joined by lines to six cards
+// Everything that comes with a course (al-prep-*): a tablet showing the real test, joined by lines to six cards.
+// The test on it is a picture, not the running app: a second copy of the app made this section stutter.
 export default function PreparationSection() {
   const sectionRef = useRef(null);
   const hubRef = useRef(null);
@@ -40,7 +41,6 @@ export default function PreparationSection() {
           {wires.map(({ d, x, y }, i) => (
             <React.Fragment key={PARTS[i].title}>
               <path className="al-prep-wire" d={d} />
-              <path className="al-prep-pulse" pathLength="100" d={d} />
               <circle className="al-prep-wire-end" cx={x} cy={y} r="4" />
             </React.Fragment>
           ))}
@@ -48,10 +48,9 @@ export default function PreparationSection() {
         <div className="al-prep-screen">
           <div className="al-prep-lid">
             <div className="al-prep-view">
-              <iframe className="al-prep-live" aria-label="Sample test on a laptop" src={examLiveLink(SAMPLE_EXAM_ID)} loading="lazy" allow="fullscreen 'none'" />
+              <img className="al-prep-live" src={assetUrl('images/prep-exam.webp')} width="1024" height="768" alt="A sample test on a tablet" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div className="al-prep-base" />
         </div>
         <ul role="list">
           {PARTS.map(({ icon, title, text }) => <li key={title}><span><Icon name={icon} /></span><p><b>{title}</b>{text}</p></li>)}

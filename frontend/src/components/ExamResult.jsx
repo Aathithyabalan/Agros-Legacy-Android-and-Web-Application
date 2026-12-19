@@ -12,6 +12,7 @@ import { stateOf } from '../utils/examSession';
 import { rankOf, sampleMarks } from '../utils/examRank';
 import { rankingLink } from '../utils/pageLink';
 import { VIOLATIONS } from '../utils/violations';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import './ExamResult.css';
 
 const FILTERS = {
@@ -40,6 +41,8 @@ const TONES = ['sun', 'blue', 'green', 'peach'];
 // The result (al-result-*): marks, what the answers marked for review were worth, subjects, and every answer explained
 export default function ExamResult({ paper, session, onAgain }) {
   const [filter, setFilter] = useState('all');
+  const [picking, setPicking] = useState(false); // the list of filters on a phone
+  const phone = useMediaQuery('(max-width: 720px)');
   const [tab, setTab] = useState('result');
   const [at, setAt] = useState(0); // the question open in the solutions
   const [view, setView] = useState('one'); // solutions one at a time, or 'all' of them down the page
@@ -238,9 +241,16 @@ export default function ExamResult({ paper, session, onAgain }) {
                 <button type="button" aria-pressed={view === 'all'} onClick={() => setView('all')}>All questions</button>
               </p>
               {!navOpen && <button type="button" className="al-result-reopen" onClick={() => setNavigator(true)}><NavigatorSign />Question navigator</button>}
-              <div role="group" aria-label="Show">
-                {Object.entries(FILTERS).map(([key, { label, has }]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}<b>{items.filter(has).length}</b></button>)}
-              </div>
+              {phone ? (
+                <div className="al-result-drop" onKeyDown={(e) => { if (e.key === 'Escape') setPicking(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPicking(false); }}>
+                  <button type="button" aria-expanded={picking} onClick={() => setPicking(!picking)}><span>Show: {FILTERS[filter].label}<b>{items.filter(FILTERS[filter].has).length}</b></span><Icon name="caret-right" /></button>
+                  {picking && <div role="group" aria-label="Show">{Object.entries(FILTERS).map(([key, { label, has }]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => { setFilter(key); setPicking(false); }}>{label}<b>{items.filter(has).length}</b></button>)}</div>}
+                </div>
+              ) : (
+                <div role="group" aria-label="Show">
+                  {Object.entries(FILTERS).map(([key, { label, has }]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}<b>{items.filter(has).length}</b></button>)}
+                </div>
+              )}
             </div>
             {current == null && <p className="al-result-none">Nothing here.</p>}
             {(view === 'all' ? list : current == null ? [] : [current]).map((i) => (

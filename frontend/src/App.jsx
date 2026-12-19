@@ -3,6 +3,7 @@ import IconSprite from './components/IconSprite';
 import LandingPage from './components/LandingPage';
 import AuthPage from './components/AuthPage';
 import ConsentCard from './components/ConsentCard';
+import Welcome from './components/Welcome';
 import { ChatProvider } from './context/ChatContext';
 import { ViewerProvider } from './context/ViewerContext';
 import { readExamId, readPreviewId } from './utils/examLink';
@@ -37,7 +38,7 @@ export default function App() {
     <ViewerProvider>
       <ChatProvider>
         <IconSprite />
-        {page ? <Suspense fallback={null}>{page}</Suspense> : <LandingPage />}
+        {page ? <Suspense fallback={<Welcome wait />}>{page}</Suspense> : <LandingPage />}
         {/* not over a test, and not over the policy it links to */}
         {!examId && !previewId && name !== 'privacy' && <ConsentCard />}
       </ChatProvider>

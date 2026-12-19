@@ -49,7 +49,7 @@ export default function SectionMenu({ sections, current, onPick, ending }) {
             return (
               <li key={id}>
                 <button type="button" className={`al-tone-${tone}`} disabled={over} aria-current={id === current ? 'true' : undefined} onClick={() => pick(id)}>
-                  <b>{name}</b><span>{answered}/{count}{time ? '' : ' answered'}</span>{time && <em><Icon name={over ? 'check-circle' : 'timer'} />{over ? 'Time over' : time}</em>}
+                  <b>{name}</b><span>{answered == null ? `${count} questions` : `${answered}/${count}${time ? '' : ' answered'}`}</span>{time && <em><Icon name={over ? 'check-circle' : 'timer'} />{over ? 'Time over' : time}</em>}
                 </button>
               </li>
             );

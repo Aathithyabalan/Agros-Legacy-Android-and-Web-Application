@@ -1154,17 +1154,6 @@
   font-weight: 600;
 }
 
-@media (max-width: 760px) {
-  .al-result-head > div {
-    flex-wrap: nowrap;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  .al-result-head > div > button {
-    flex: none;
-  }
-}
 
 /* A tablet has no room for two cards side by side here: each takes the whole width */
 @media (max-width: 1100px) {
@@ -1275,4 +1264,44 @@
   .al-result-trail li {
     font-size: 10.5px;
   }
+}
+
+/* On a phone the filters are one button with our own list under it */
+.al-result-head > .al-result-drop {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.al-result-head .al-result-drop > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid #c3d5cb;
+  background: #fff;
+}
+
+.al-result-head .al-result-drop > button .al-icon {
+  rotate: 90deg;
+}
+
+.al-result-head .al-result-drop > button[aria-expanded=true] .al-icon {
+  rotate: -90deg;
+}
+
+.al-result-head .al-result-drop > div {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px solid #c3d5cb;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 30px #06402f2e;
 }

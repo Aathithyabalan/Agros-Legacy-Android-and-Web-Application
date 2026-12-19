@@ -334,8 +334,8 @@
 @media (max-width: 600px) {
   .al-rev-wall {
     height: auto;
-    -webkit-mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
-    mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+    -webkit-mask: none;
+    mask: none;
   }
 
   .al-rev-col {
@@ -355,7 +355,7 @@
 
   .al-rev-wall .al-rev-card {
     flex: none;
-    width: min(78vw, 310px);
+    width: min(88vw, 370px);
     margin: 0 14px 0 0;
   }
 }
@@ -385,5 +385,52 @@
   .al-rev-wall .al-rev-card {
     width: auto;
     margin: 0 0 14px;
+  }
+}
+
+/* The photo card keeps its computer layout on a phone: the picture on one side, the words on the other */
+@media (max-width: 600px) {
+  .al-rev-wall .al-rev-photo-card {
+    gap: 0;
+  }
+
+  .al-rev-wall .al-rev-photo-card .al-rev-photo-top {
+    flex: 0 0 42%;
+    align-self: stretch;
+    height: auto;
+    min-height: 240px;
+    padding: 16px 12px;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .al-rev-wall .al-rev-photo-card .al-rev-photo-top img {
+    right: 0;
+    height: auto;
+    width: 100%;
+    max-height: 68%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .al-rev-wall .al-rev-photo-card .al-rev-say {
+    flex: 1;
+    min-width: 0;
+    margin: 8px 8px 8px 0;
+    padding: 14px;
+  }
+
+  .al-rev-wall blockquote {
+    font-size: 17px;
+  }
+
+  .al-rev-wall .al-rev-quote-mark {
+    width: 36px;
+    height: 29px;
+  }
+
+  .al-rev-wall .al-rev-stars svg {
+    width: 16px;
+    height: 16px;
   }
 }

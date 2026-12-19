@@ -114,6 +114,7 @@
 @media (max-width: 600px) {
   .al-end-two {
     flex-wrap: nowrap;
+    width: 100%;
     gap: 8px;
   }
 

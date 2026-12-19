@@ -52,3 +52,35 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Phones */
+@media (max-width: 600px) {
+  .al-viol {
+    margin-top: 12px;
+  }
+
+  .al-viol h2 {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .al-viol ul {
+    gap: 8px;
+  }
+
+  .al-viol-card {
+    gap: 4px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  .al-viol-card b {
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+
+  .al-viol-card small {
+    font-size: 11px;
+  }
+}

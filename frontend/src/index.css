@@ -351,9 +351,6 @@ html:has(.al-root) {
 }
 
 /* A section that is off screen stands still (hooks/usePauseOffscreen.js) */
-.al-main[data-moving] *,
-.al-main[data-moving] *::before,
-.al-main[data-moving] *::after,
 .al-main>[data-off],
 .al-main>[data-off] *,
 .al-main>[data-off] *::before,
@@ -361,23 +358,14 @@ html:has(.al-root) {
   animation-play-state: paused !important;
 }
 
-/* On a phone each part of a section rises into place as it is scrolled to. The scroll itself drives it (no script), and
-   only its place and see-through change, so it stays smooth. Browsers without this simply show everything.
-   It must keep running while the page moves, unlike the decorations paused above. */
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .al-main > :not(:first-child) > * {
-      animation: al-come linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 170px;
-      animation-play-state: running !important;
-    }
-  }
+/* On a phone each part of a section rises into place as it is scrolled to (hooks/useRiseIn.js) */
+.al-main [data-rise] {
+  opacity: 0;
+  translate: 0 44px;
+  transition: opacity .55s ease-out, translate .7s cubic-bezier(.2,.8,.2,1);
+}
 
-  @keyframes al-come {
-    from {
-      opacity: 0;
-      translate: 0 26px;
-    }
-  }
+.al-main [data-rise][data-in] {
+  opacity: 1;
+  translate: none;
 }

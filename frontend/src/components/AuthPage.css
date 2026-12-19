@@ -433,3 +433,23 @@
     display: none;
   }
 }
+
+/* The lower part takes the whole width and stands apart from the plant: the same light blue field as on a computer,
+   with the form on a white card */
+@media (max-width: 860px) {
+  .al-auth .al-auth-right {
+    justify-self: stretch;
+    width: 100%;
+    padding: 12px 12px 14px;
+    border-radius: 28px 28px 0 0;
+    background: var(--al-sky);
+  }
+
+  .al-auth .al-auth-form {
+    width: 100%;
+    max-width: 480px;
+    padding: 16px;
+    border-radius: 22px;
+    background: #fff;
+  }
+}

@@ -154,7 +154,7 @@ function Running({ paper, session, left, total, each, act, live }) {
           <div className={`al-tip al-test-desk${session.shots > 0 ? ' al-test-counted' : ''}`} data-tip="Screenshots"><dt><span aria-hidden="true">SS:</span><span className="al-sr-only">Screenshots</span></dt><dd>{session.shots ?? 0}</dd></div>
           <div className={`al-tip al-test-desk${session.clicks > 0 ? ' al-test-counted' : ''}`} data-tip="Right clicks"><dt><span aria-hidden="true">RC:</span><span className="al-sr-only">Right clicks</span></dt><dd>{session.clicks ?? 0}</dd></div>
         </dl>}
-        {canFullscreen() && !full && <button type="button" className="al-test-full al-tip" aria-label="Go to full screen" data-tip="Go to full screen" onClick={enterFullscreen}><Icon name="corners-out" /></button>}
+        {!phone && canFullscreen() && !full && <button type="button" className="al-test-full al-tip" aria-label="Go to full screen" data-tip="Go to full screen" onClick={enterFullscreen}><Icon name="corners-out" /></button>}
         <p className={`al-test-time${total <= LAST_MINUTES ? ' al-test-ending' : ''}`} role="timer"><span>{timed ? 'Total time' : 'Time left'}</span><b>{timeText(total)}</b></p>
         {phone && <button type="button" className="al-test-end" aria-label="Finish section" onClick={finishSection}>Finish</button>}
         <button type="button" className="al-test-submit" onClick={submit}>Submit<span> test</span></button>
@@ -187,8 +187,10 @@ export default function ExamRoom({ paper, keep = true, live = false }) {
   const stage = running ? 'running' : session ? 'done' : 'ready';
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [stage]);
   useEffect(() => { if (stage !== 'running') leaveFullscreen(); }, [stage]);
+  // A phone is not put into full screen: the exam there will run inside the Android app
+  const small = useMediaQuery('(max-width: 720px)');
   const begin = () => {
-    enterFullscreen();
+    if (!small) enterFullscreen();
     start();
   };
 

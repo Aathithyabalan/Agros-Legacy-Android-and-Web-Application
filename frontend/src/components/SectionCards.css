@@ -67,3 +67,42 @@
   margin: 0;
   font-weight: 600;
 }
+
+/* Phones: two in a row, small */
+@media (max-width: 600px) {
+  .al-sect {
+    margin-top: 12px;
+  }
+
+  .al-sect h2 {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .al-sect ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .al-sect-card {
+    border-radius: 14px;
+  }
+
+  .al-sect-head {
+    padding: 7px 10px;
+  }
+
+  .al-sect-head small {
+    font-size: 11px;
+  }
+
+  .al-sect-head b {
+    font-size: 13px;
+  }
+
+  .al-sect-card dl {
+    gap: 2px;
+    padding: 7px 10px 9px;
+    font-size: 12px;
+  }
+}

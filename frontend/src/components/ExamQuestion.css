@@ -863,14 +863,6 @@
     overflow: visible;
   }
 
-  .al-ask-subjects {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  .al-ask-subjects button {
-    flex: none;
-  }
 }
 
 /* Room for the time, Right or Wrong and the marks in one line at 320px */

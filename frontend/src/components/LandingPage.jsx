@@ -18,16 +18,20 @@ import ReviewsSection from './ReviewsSection';
 import StudyMaterialSection from './StudyMaterialSection';
 import TestSeriesSection from './TestSeriesSection';
 import UpdatesBar from './UpdatesBar';
+import Welcome from './Welcome';
+import { useRiseIn } from '../hooks/useRiseIn';
 import { usePauseOffscreen } from '../hooks/usePauseOffscreen';
 
 // The home page, section by section in the order they are shown
 export default function LandingPage() {
   const mainRef = useRef(null);
   usePauseOffscreen(mainRef);
+  useRiseIn(mainRef);
   const [plan, setPlan] = useState('series');
   const showCourses = useCallback(() => setPlan('course'), []);
   return (
     <>
+      <Welcome />
       <Navbar />
       <main id="al-top" className="al-main" ref={mainRef}>
         <HeroSection />

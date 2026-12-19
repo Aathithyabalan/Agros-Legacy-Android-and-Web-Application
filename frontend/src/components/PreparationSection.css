@@ -219,24 +219,8 @@
   stroke-width: 2;
 }
 
-.al-prep-wires .al-prep-pulse {
-  stroke: var(--al-glow2);
-  stroke-width: 3.5;
-  stroke-dasharray: 14 86;
-}
-
 .al-prep-wires .al-prep-wire-end {
   fill: var(--al-glow);
-  filter: drop-shadow(0 0 6px var(--al-glow));
-}
-
-@keyframes al-flow {
-  from {
-    stroke-dashoffset: 14;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -262,49 +246,9 @@
   .al-prep.al-is-in li:nth-child(6) {
     animation-delay: .35s;
   }
-  .al-prep.al-is-in .al-prep-wires .al-prep-pulse {
-    animation: al-flow 2.8s linear infinite;
-  }
-  .al-prep.al-is-in .al-prep-hub li {
-    animation: al-rise .6s cubic-bezier(.2,.8,.2,1) backwards;
-  }
-  .al-prep h2::before {
-    animation: al-barslide 3s linear infinite;
-  }
-  .al-prep-hub li>span {
-    animation: al-bob 3.6s ease-in-out infinite;
-  }
-  .al-prep-hub li:nth-child(2)>span {
-    animation-delay: -.6s;
-  }
-  .al-prep-hub li:nth-child(3)>span {
-    animation-delay: -1.2s;
-  }
-  .al-prep-hub li:nth-child(4)>span {
-    animation-delay: -1.8s;
-  }
-  .al-prep-hub li:nth-child(5)>span {
-    animation-delay: -2.4s;
-  }
-  .al-prep-hub li:nth-child(6)>span {
-    animation-delay: -3s;
-  }
-  @keyframes al-bob {
-    50% {
-      translate: 0 -5px;
-    }
-  }
-  @keyframes al-barslide {
-    to {
-      background-position: -200% 0;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .al-prep-wires .al-prep-pulse {
-    display: none;
-  }
   .al-prep-hub li,
   .al-prep-hub li>span {
     transition: none;
@@ -537,8 +481,7 @@
   -webkit-text-stroke-color: #ffffff66;
 }
 
-/* In the middle: a laptop running the real test. The test is drawn at the size of a computer screen
-   (1280 x 780) and shrunk to the laptop, so it is exactly what a student sees. */
+/* In the middle: a tablet showing the real test, pictured at the size of a tablet screen (1024 x 768) */
 .al-prep-screen {
   position: relative;
   z-index: 1;
@@ -550,8 +493,8 @@
 
 .al-prep-lid {
   position: relative;
-  padding: 18px 11px 11px;
-  border-radius: 18px 18px 0 0;
+  padding: 16px;
+  border-radius: 28px;
   background: #0d1512;
   box-shadow: inset 0 0 0 2px #8c9a94, 0 0 60px #6ff0a840;
 }
@@ -570,8 +513,8 @@
 }
 
 .al-prep-view {
-  width: 520px;
-  height: 317px;
+  aspect-ratio: 4 / 3;
+  width: 480px;
   overflow: hidden;
   border-radius: 3px;
   background: #fff;
@@ -579,53 +522,21 @@
 
 .al-prep-live {
   display: block;
-  width: 1280px;
-  height: 780px;
-  max-width: none;
-  border: 0;
-  scale: calc(520 / 1280);
-  transform-origin: 0 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* The keyboard half, seen from the front, wider than the screen */
-.al-prep-base {
-  position: relative;
-  height: 17px;
-  margin-inline: -34px;
-  border-radius: 2px 2px 18px 18px / 2px 2px 14px 14px;
-  background: linear-gradient(#f4f7f6 0 3px, #cbd5d1 4px 10px, #86968f);
-  box-shadow: 0 18px 28px #00000066;
-}
-
-.al-prep-base::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 96px;
-  height: 7px;
-  border-radius: 0 0 10px 10px;
-  background: #92a29a;
-  translate: -50% 0;
-}
-
 @media (min-width: 1121px) and (max-width: 1279px) {
   .al-prep-view {
-    width: 430px;
-    height: 262px;
-  }
-  .al-prep-live {
-    scale: calc(430 / 1280);
+    width: 390px;
   }
 }
 
 @media (min-width: 1500px) and (min-height: 800px) {
   .al-prep-view {
-    width: 660px;
-    height: 402px;
-  }
-  .al-prep-live {
-    scale: calc(660 / 1280);
+    width: 540px;
   }
 }
 
@@ -638,16 +549,9 @@
 
 @media (max-width: 660px) {
   .al-prep-view {
-    width: 260px;
-    height: 158px;
+    width: 270px;
   }
-  .al-prep-live {
-    scale: calc(260 / 1280);
   }
-  .al-prep-base {
-    margin-inline: -16px;
-  }
-}
 
 /* On a computer the section is exactly as tall as the window below the menu bar */
 @media (min-width: 1121px) and (max-height: 950px) {
@@ -705,4 +609,68 @@
 /* Room for the week of dots under the words */
 .al-prep .al-prep-hub li:nth-child(5) {
   padding-bottom: 26px;
+}
+
+/* A phone has its own layout: the tablet, then the six parts as small tiles, two in a row, with no lines between */
+@media (max-width: 600px) {
+  .al-prep-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-left: 0;
+  }
+
+  .al-prep-wires {
+    display: none;
+  }
+
+  .al-prep-screen {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .al-prep-lid {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .al-prep-view {
+    width: 100%;
+  }
+
+  .al-prep .al-prep-hub li:nth-child(n) {
+    display: block;
+    width: auto;
+    padding: 14px 12px;
+    border: 0;
+    border-radius: 18px;
+    background: #ffffff12;
+    color: #cfe8dc;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .al-prep .al-prep-hub li:nth-child(n)::before,
+  .al-prep .al-prep-hub li:nth-child(n)::after {
+    display: none;
+  }
+
+  .al-prep .al-prep-hub li:nth-child(n) > span {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--al-t);
+    color: var(--al-k);
+  }
+
+  .al-prep .al-prep-hub li:nth-child(6) > span {
+    background: var(--al-sun);
+    color: var(--al-ink);
+  }
+
+  .al-prep .al-prep-hub li:nth-child(n) b {
+    margin-bottom: 4px;
+    font-size: 15px;
+    color: #fff;
+  }
 }

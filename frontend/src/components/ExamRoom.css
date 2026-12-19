@@ -490,3 +490,33 @@
     display: none;
   }
 }
+
+/* On a phone the title and the counts share the first row, and the time, Finish and Submit the second.
+   The navigator opens over nearly the whole height. */
+@media (max-width: 720px) {
+  .al-test-top {
+    row-gap: 6px;
+  }
+
+  .al-test-top::after {
+    content: '';
+    flex-basis: 100%;
+  }
+
+  .al-test-top .al-test-name {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .al-test-top .al-test-name p {
+    font-size: 15px;
+  }
+
+  .al-test-top .al-test-log {
+    order: 0;
+  }
+
+  .al-test-drawer {
+    height: calc(100dvh - 8px);
+  }
+}

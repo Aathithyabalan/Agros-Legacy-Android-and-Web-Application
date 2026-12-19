@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import Icon from './Icon';
 import MathText from './MathText';
+import SectionMenu from './SectionMenu';
 import QuestionMaterial, { Passage } from './QuestionMaterial';
 import { isPicked, nearestOpen } from '../utils/examSession';
 import { assetUrl } from '../utils/assetUrl';
@@ -132,11 +133,18 @@ export function ExamSolution({ paper, index, pick, outcome, marked, seconds, bef
   const right = [].concat(question.answer);
   const chosen = pick == null ? [] : [].concat(pick);
   const unit = question.unit ?? '';
+  const phone = useMediaQuery('(max-width: 720px)'); // there the sections are one button with a list, as in the test
+  const toSection = (id) => onGo(paper.questions.findIndex((q) => q.subject === id));
 
   return (
     <section id={`al-result-q${index + 1}`} tabIndex={-1} className={`al-ask al-ask-solution${full ? ' al-ask-full' : ''}`} aria-label={`Solution of question ${index + 1}`}>
       <div className="al-ask-card">
-        {!full && (
+        {!full && phone && (
+          <div className="al-ask-tabs">
+            <SectionMenu current={question.subject} onPick={toSection} sections={paper.subjects.map(({ id, name, tone }) => ({ id, name, tone, count: paper.questions.filter((q) => q.subject === id).length, answered: null }))} />
+          </div>
+        )}
+        {!full && !phone && (
           <nav className="al-ask-tabs al-ask-subjects" aria-label="Sections">
             {paper.subjects.map(({ id, name, tone }) => (
               <button key={id} type="button" className={`al-tone-${tone}`} aria-current={id === question.subject ? 'true' : undefined} onClick={() => onGo(paper.questions.findIndex((q) => q.subject === id))}>{name}</button>

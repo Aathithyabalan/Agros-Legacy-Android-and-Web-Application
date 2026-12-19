@@ -56,3 +56,20 @@
     padding-block: 6px 12px;
   }
 }
+
+/* Phones: a shorter bar */
+@media (max-width: 600px) {
+  .al-top {
+    min-height: 56px;
+  }
+
+  .al-top img {
+    height: 30px;
+  }
+
+  .al-top nav a {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
