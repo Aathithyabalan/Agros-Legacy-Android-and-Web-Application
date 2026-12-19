@@ -22,14 +22,16 @@ function StatePicker({ id, value, invalid, onPick }) {
   );
 }
 
+// Digits only, ten at most. A number pasted with +91 in front loses the 91.
+const tenDigits = (text) => {
+  const digits = text.replace(/\D/g, '');
+  return (digits.length > 10 && digits.startsWith('91') ? digits.slice(2) : digits).slice(0, 10);
+};
+
 // A number typed into one box for each digit. One real input lies over the boxes, so typing,
 // pasting, deleting and the phone's own code filling all work as in any field.
 function DigitCells({ count, value = '', onDigits, ...input }) {
-  const type = (text) => {
-    let digits = text.replace(/\D/g, '');
-    if (count === 10 && digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2); // pasted with +91
-    onDigits(digits.slice(0, count));
-  };
+  const type = (text) => onDigits(text.replace(/\D/g, '').slice(0, count));
   const toEnd = (e) => e.target.setSelectionRange(e.target.value.length, e.target.value.length);
   return (
     <div className={`al-inp-cells al-inp-cells-${count}`}>
@@ -50,12 +52,12 @@ export default function AuthField({ name, value, error, onChange, onBlur }) {
       <label htmlFor={id}>{label}</label>
       {name === 'state' ? <StatePicker id={id} value={value} invalid={!!error} onPick={(state) => onChange(name, state)} /> : cells ? (
         <div className="al-inp-row">
-          {name === 'mobile' && <b aria-hidden="true">+91</b>}
           <DigitCells {...rest} count={cells} id={id} name={name} value={value} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onDigits={(digits) => onChange(name, digits)} onBlur={() => onBlur(name)} />
         </div>
       ) : (
         <div className="al-inp-box">
-          <input {...rest} id={id} name={name} type={secret && shown ? 'text' : type} value={value} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onChange={(e) => onChange(name, e.target.value)} onBlur={() => onBlur(name)} />
+          {name === 'mobile' && <b aria-hidden="true">+91</b>}
+          <input {...rest} id={id} name={name} type={secret && shown ? 'text' : type} value={value} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onChange={(e) => onChange(name, name === 'mobile' ? tenDigits(e.target.value) : e.target.value)} onBlur={() => onBlur(name)} />
           {secret && <button type="button" aria-pressed={shown} aria-label="Show password" onClick={() => setShown(!shown)}>{shown ? 'Hide' : 'Show'}</button>}
         </div>
       )}

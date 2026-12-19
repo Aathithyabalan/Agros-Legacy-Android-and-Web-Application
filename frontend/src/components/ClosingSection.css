@@ -109,3 +109,25 @@
     font-size: 20px;
   }
 }
+
+/* The two buttons share one row on a phone too */
+@media (max-width: 600px) {
+  .al-end-two {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .al-end .al-end-two .al-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 350px) {
+  .al-end .al-end-two .al-btn {
+    font-size: 13px;
+  }
+}

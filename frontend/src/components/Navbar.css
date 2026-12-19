@@ -182,3 +182,68 @@
     border: 0;
   }
 }
+
+/* "Pages": a short list of our own under the button. In the menu of a tablet and a phone it stands open, at the top */
+.al-nav-pages {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.al-nav-pages > button {
+  min-height: 44px;
+  font-weight: inherit;
+}
+
+.al-nav-pages > div {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  display: none;
+  min-width: 190px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--al-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 34px #04291e1f;
+}
+
+.al-nav-pages.al-is-shown > div {
+  display: block;
+}
+
+@media (max-width: 1120px) {
+  .al-nav-links {
+    max-height: calc(100svh - 90px);
+    overflow-y: auto;
+  }
+
+  .al-nav-pages {
+    display: block;
+    flex: none;
+    order: -1;
+    border-bottom: 1px solid var(--al-line);
+  }
+
+  .al-nav-pages > button {
+    display: none;
+  }
+
+  .al-nav-pages > div {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .al-nav-pages > div a {
+    min-height: 44px;
+    border: 0;
+    font-size: 17px;
+    color: var(--al-leaf);
+  }
+}

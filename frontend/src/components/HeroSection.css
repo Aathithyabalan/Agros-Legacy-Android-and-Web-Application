@@ -366,7 +366,7 @@
   }
   .al-hero-copy {
     padding: 66px 18px 0;
-    height: 560px;
+    height: 610px;
   }
   .al-hero-copy h1 {
     font-size: 37px;
@@ -378,8 +378,7 @@
     display: none;
   }
   .al-hero-stand {
-    width: calc(100% - 28px);
-    margin: 0 14px;
+    display: none;
   }
   .al-hero-two {
     flex-wrap: nowrap;
@@ -409,5 +408,73 @@
   .al-hero-copy .al-hero-two .al-btn {
     flex: none;
     width: 100%;
+  }
+}
+
+/* On a phone everything in the first screen is centred: the words, the buttons (the main one in our green) and the two
+   officers. The officers stand at 80.8% across their picture, so the picture is shifted to bring that point to the
+   middle, and is tall enough to still reach the right edge. */
+@media (max-width: 600px) {
+  .al-hero {
+    overflow: clip;
+  }
+
+  .al-hero-copy {
+    height: calc(230px + max(400px, 118vw));
+    text-align: center;
+  }
+
+  .al-hero-copy p {
+    margin-inline: auto;
+  }
+
+  .al-hero-two {
+    justify-content: center;
+  }
+
+  .al-hero-copy .al-btn:first-child {
+    background: var(--al-deep);
+  }
+
+  .al-hero-copy .al-btn:first-child:hover {
+    background: var(--al-leaf);
+  }
+
+  .al-hero-people {
+    inset: 230px auto auto 50%;
+    width: auto;
+    max-width: none;
+    height: max(400px, 118vw);
+    translate: -80.8% 0;
+  }
+}
+
+/* At 320px the buttons are one under the other, so the officers start lower */
+@media (max-width: 350px) {
+  .al-hero-copy {
+    height: calc(290px + max(400px, 118vw));
+  }
+
+  .al-hero-people {
+    top: 290px;
+  }
+}
+
+/* The first time the page opens on a phone, the first screen arrives piece by piece */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .al-hero-copy > * {
+    animation: al-rise .7s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+
+  .al-hero-copy > p {
+    animation-delay: .1s;
+  }
+
+  .al-hero-copy > .al-hero-two {
+    animation-delay: .2s;
+  }
+
+  .al-hero-people {
+    animation: al-rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards;
   }
 }

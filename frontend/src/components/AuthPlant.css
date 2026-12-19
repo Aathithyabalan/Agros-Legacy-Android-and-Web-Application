@@ -115,10 +115,8 @@
 }
 
 /* The top piece of stem runs up into the flower, also while it is still a small bud */
-@media (min-width: 861px) {
-  .al-grow-row:last-child::before {
-    top: -9vh;
-  }
+.al-grow-row:last-child::before {
+  top: -9vh;
 }
 
 .al-grow-leaf {
@@ -274,74 +272,45 @@
   fill: var(--al-deep);
 }
 
-/* On a phone the plant lies down: a vine across the top, with the flower at its end */
+/* On a phone it is the same standing plant, made smaller to fit the top part of the screen */
 @media (max-width: 860px) {
   .al-grow {
-    flex-direction: row-reverse;
-    justify-content: center;
-    flex: none;
-    width: min(440px, 100%);
+    max-width: 440px;
   }
 
   .al-grow-flower {
-    flex: none;
-    width: 76px;
-    height: 76px;
-    margin: 0 0 0 -6px;
-  }
-
-  .al-grow-stem {
-    flex: 1;
-    flex-direction: row;
-    min-width: 0;
+    width: clamp(64px, 12vh, 120px);
+    height: clamp(64px, 12vh, 120px);
+    margin-top: 8px;
+    margin-bottom: -8px;
   }
 
   .al-grow-row,
-  .al-grow-row:nth-child(even),
   .al-grow-row:last-child {
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    min-width: 0;
-    padding: 0 1px;
-  }
-
-  .al-grow-row::before {
-    inset: calc(50% - 3px) 0 auto;
-    width: auto;
-    height: 6px;
-    mask: none;
+    flex: 0 1 54px;
+    min-height: 0;
+    padding-top: 1px;
   }
 
   .al-grow-leaf,
   .al-grow-row:nth-child(even) .al-grow-leaf {
-    width: 100%;
-    min-width: 0;
-    height: 52px;
-    padding: 4px;
-    font-size: 13px;
-    text-align: center;
+    gap: 5px;
+    width: min(170px, 100%);
+    max-height: 54px;
+    padding: 0 22px;
+    font-size: 11.5px;
   }
 
-  .al-grow-veins,
-  .al-grow-leaf i,
+  .al-grow-leaf i {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
   .al-grow-base {
-    display: none;
-  }
-
-  /* Four leaves have no room for names: each shows its number */
-  .al-grow-row:first-child:nth-last-child(4) .al-grow-leaf i,
-  .al-grow-row:first-child:nth-last-child(4) ~ .al-grow-row .al-grow-leaf i {
-    display: grid;
-  }
-
-  .al-grow-row:first-child:nth-last-child(4) .al-grow-leaf span,
-  .al-grow-row:first-child:nth-last-child(4) ~ .al-grow-row .al-grow-leaf span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    width: 150px;
+    height: 38px;
+    margin: -8px 0 0;
   }
 }
 
@@ -360,11 +329,11 @@
 }
 
 /* The lowest piece of stem runs down into the soil */
-@media (min-width: 861px) {
-  .al-grow-row:first-child::before {
-    bottom: -40px;
-  }
+.al-grow-row:first-child::before {
+  bottom: -40px;
+}
 
+@media (min-width: 861px) {
   .al-grow-base {
     margin-bottom: 0;
   }

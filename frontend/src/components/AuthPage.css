@@ -382,3 +382,54 @@
     padding-bottom: 0;
   }
 }
+
+/* On a phone the plant stands in the top part of the screen, as on a computer, and the form has the rest */
+@media (max-width: 860px) {
+  .al-auth {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .al-auth .al-auth-main {
+    grid-template-rows: 40% minmax(0, 1fr);
+    row-gap: 0;
+    align-content: stretch;
+    padding: 0;
+  }
+
+  .al-auth .al-auth-left {
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* The way home stands in the corner, so that the plant gets the whole height */
+  .al-auth-head {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    left: 0;
+    width: auto;
+  }
+
+  .al-auth-home {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .al-auth-right {
+    justify-content: flex-start;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .al-auth .al-auth-form {
+    margin-block: auto;
+    padding: 10px 0 16px;
+    gap: 12px;
+  }
+
+  .al-auth-logo {
+    display: none;
+  }
+}

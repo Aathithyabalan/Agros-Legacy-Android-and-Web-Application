@@ -3,10 +3,17 @@ import AuthField from './AuthField';
 import AuthPlant from './AuthPlant';
 import GoogleSign from './GoogleSign';
 import { STEPS, WAYS } from './authContent';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { assetUrl } from '../utils/assetUrl';
 import { CHECKS } from '../utils/authForm';
 import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import './AuthPage.css';
+
+// A phone shows one or two fields at a time, so that each screen fits under the plant
+const partsOf = (fields) => {
+  const size = fields.includes('secret') ? 1 : 2; // log in: the email, then the password
+  return Array.from({ length: Math.ceil(fields.length / size) }, (_, i) => fields.slice(i * size, (i + 1) * size));
+};
 
 // Log in and sign up (al-auth-*). There is no server yet: no message is sent and no account is saved, and the page says so.
 export default function AuthPage({ page }) {
@@ -19,12 +26,18 @@ export default function AuthPage({ page }) {
   const [done, setDone] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [unticked, setUnticked] = useState(false);
+  const [part, setPart] = useState(0);
+  const small = useMediaQuery('(max-width: 860px)');
 
   const login = WAYS[way];
   const coding = !signup && step === 1;
   const now = signup ? STEPS[step] : { fields: coding ? ['code'] : login.first, button: coding ? 'Log in' : login.send, to: coding ? login.to : undefined };
   const title = signup ? 'Sign up' : 'Log in';
-  const asks = signup && step === 0; // a new student agrees once, on the first step
+  const parts = small ? partsOf(now.fields) : [now.fields];
+  const at = Math.min(part, parts.length - 1);
+  const fields = parts[at];
+  const last = at === parts.length - 1;
+  const asks = signup && step === 0 && last; // a new student agrees once, before the first code is sent
 
   // True, with the box pointed out, when it still has to be ticked
   const stopped = () => {
@@ -52,6 +65,7 @@ export default function AuthPage({ page }) {
   const blur = (name) => { if (values[name]) setErrors((e) => ({ ...e, [name]: check(name, values[name]) })); };
   const go = (next) => {
     setStep(next);
+    setPart(0);
     setErrors({});
     setDone('');
     setValues((v) => ({ ...v, code: '' }));
@@ -64,10 +78,11 @@ export default function AuthPage({ page }) {
   };
   const submit = (e) => {
     e.preventDefault();
-    const found = Object.fromEntries(now.fields.map((name) => [name, check(name, values[name] ?? '')]).filter(([, text]) => text));
+    const found = Object.fromEntries(fields.map((name) => [name, check(name, values[name] ?? '')]).filter(([, text]) => text));
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) document.getElementById(`al-inp-${first}`).focus();
+    else if (!last) setPart(at + 1);
     else if (stopped()) return;
     else if (signup && step < STEPS.length - 1) go(step + 1);
     else if (!signup && !coding && login.to) go(1);
@@ -103,7 +118,7 @@ export default function AuthPage({ page }) {
               <button type="button" aria-pressed={!signup} onClick={() => show('login')}>Log in</button>
               <button type="button" aria-pressed={signup} onClick={() => show('register')}>Sign up</button>
             </div>
-            {(!signup || step === 0) && <button type="button" className="al-auth-google" onClick={() => { if (!stopped()) setDone('google'); }}><GoogleSign />Continue with Google</button>}
+            {at === 0 && (!signup || step === 0) && <button type="button" className="al-auth-google" onClick={() => { if (!stopped()) setDone('google'); }}><GoogleSign />Continue with Google</button>}
             {!signup && (
               <div className={`al-auth-switch al-auth-ways al-is-${way}`} role="group" aria-label="Log in with">
                 {Object.entries(WAYS).map(([key, { tab }]) => <button key={key} type="button" aria-pressed={key === way} onClick={() => { setWay(key); go(0); }}>{tab}</button>)}
@@ -111,7 +126,8 @@ export default function AuthPage({ page }) {
             )}
             {signup && <p className="al-auth-step">Step {step + 1} of {STEPS.length}: <b>{now.title}</b></p>}
             {now.to && <p className="al-auth-told">Code for {now.to === 'mobile' ? `+91 ${values.mobile}` : values.email}. This is a demo: nothing is sent, so type {now.to === 'mobile' ? 'any digits' : 'any 6 digits'}. <button type="button" onClick={() => go(step - 1)}>Change</button></p>}
-            {now.fields.map((name) => <AuthField key={`${way}-${step}-${name}`} name={name} value={values[name] ?? ''} error={errors[name]} onChange={change} onBlur={blur} />)}
+            {at > 0 && <p className="al-auth-told"><button type="button" onClick={() => setPart(at - 1)}>← Back</button></p>}
+            {fields.map((name) => <AuthField key={`${way}-${step}-${name}`} name={name} value={values[name] ?? ''} error={errors[name]} onChange={change} onBlur={blur} />)}
             {asks && (
               <label className="al-auth-agree">
                 <input id="al-auth-agree" type="checkbox" className="al-check" checked={agreed} aria-invalid={unticked} onChange={() => { setAgreed(!agreed); setUnticked(false); }} />
@@ -119,7 +135,7 @@ export default function AuthPage({ page }) {
               </label>
             )}
             {asks && unticked && <p className="al-auth-untick" role="alert">Tick the box to continue.</p>}
-            <button type="submit" className="al-btn al-auth-go">{now.button}</button>
+            <button type="submit" className="al-btn al-auth-go">{last ? now.button : 'Next'}</button>
             <p className="al-auth-note" role="status">{done && <>{done === 'google' ? 'Google is not connected yet.' : 'This is a demo, so nothing was saved.'} <a href={examLink(SAMPLE_EXAM_ID)}>Try a free test</a></>}</p>
           </form>
         </div>

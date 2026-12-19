@@ -196,7 +196,7 @@ function Checkout({ exam: index, plan: asked }) {
             </dl>
             <p className="al-pay-total"><span>You pay</span>{saved > 0 && <em className="al-pay-saved">You save {inr(saved)}</em>}<b key={total}>{inr(total)}</b></p>
           </div>
-          <button type="submit" className={ready ? 'al-btn al-pay-go al-is-ready' : 'al-btn al-pay-go'} aria-label={`Pay ${inr(total)} for ${exam.name} ${noun}`}>Pay {inr(total)} →</button>
+          <div className="al-pay-bar"><button type="submit" className={ready ? 'al-btn al-pay-go al-is-ready' : 'al-btn al-pay-go'} aria-label={`Pay ${inr(total)} for ${exam.name} ${noun}`}>Pay {inr(total)} →</button></div>
           <p className="al-pay-safe"><Icon name="check-circle" />UPI, cards and net banking through Razorpay</p>
           <p className="al-pay-demo">Demo: Razorpay is not connected yet, so no money is taken.</p>
           </div>

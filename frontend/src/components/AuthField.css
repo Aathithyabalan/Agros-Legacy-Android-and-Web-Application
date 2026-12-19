@@ -51,23 +51,22 @@
   color: var(--al-leaf);
 }
 
-/* One box for each digit */
+/* The country code in front of the number */
+.al-inp-box b {
+  flex: none;
+  padding: 0 0 0 14px;
+  font-weight: 600;
+}
+
+.al-inp-mobile .al-inp-box input {
+  padding-left: 10px;
+}
+
+/* The code: one box for each digit */
 .al-inp-row {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.al-inp-row b {
-  display: grid;
-  flex: none;
-  place-items: center;
-  height: 50px;
-  padding: 0 8px;
-  border: 1.5px solid #c3d5cb;
-  border-radius: 10px;
-  background: var(--al-line);
-  font-weight: 600;
 }
 
 .al-inp-cells {
@@ -183,7 +182,6 @@
 }
 
 @media (max-height: 720px) {
-  .al-inp-row b,
   .al-inp-cell {
     height: 44px;
   }

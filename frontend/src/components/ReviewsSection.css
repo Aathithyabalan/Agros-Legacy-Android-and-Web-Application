@@ -329,3 +329,61 @@
   font-size: 15px;
   line-height: 1.2;
 }
+
+/* On a phone the reviews roll sideways, in one row */
+@media (max-width: 600px) {
+  .al-rev-wall {
+    height: auto;
+    -webkit-mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+    mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+  }
+
+  .al-rev-col {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .al-rev-col > div {
+    display: flex;
+    width: max-content;
+    animation-name: al-rev-across;
+  }
+
+  .al-rev-col > div > .al-twin {
+    display: flex;
+  }
+
+  .al-rev-wall .al-rev-card {
+    flex: none;
+    width: min(78vw, 310px);
+    margin: 0 14px 0 0;
+  }
+}
+
+@keyframes al-rev-across {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* With less motion nothing rolls, so the cards stand one under the other */
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .al-rev-wall {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .al-rev-col > div {
+    flex-direction: column;
+    width: auto;
+  }
+
+  .al-rev-col > div > .al-twin {
+    display: none;
+  }
+
+  .al-rev-wall .al-rev-card {
+    width: auto;
+    margin: 0 0 14px;
+  }
+}

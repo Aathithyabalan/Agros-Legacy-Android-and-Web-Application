@@ -7,6 +7,9 @@ const base = () => import.meta.env?.BASE_URL ?? '/';
 export const examLink = (id) => `${base()}?exam=${encodeURIComponent(id)}`;
 export const examTryLink = (id) => `${examLink(id)}&try=1`;
 export const examLiveLink = (id) => `${examTryLink(id)}&start=1`;
+//   &try=1&result=1                 a finished sample attempt, to show the result page without writing the test
+export const examResultLink = (id) => `${examTryLink(id)}&result=1`;
+export const isSampleResult = (search) => isTry(search) && new URLSearchParams(search).get('result') === '1';
 export const readExamId = (search) => new URLSearchParams(search).get('exam');
 export const readPreviewId = (search) => new URLSearchParams(search).get('preview');
 export const isTry = (search) => new URLSearchParams(search).get('try') === '1';

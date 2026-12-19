@@ -2,7 +2,7 @@ export const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 
 
 export const FIELDS = {
   name: { label: 'Your name', autoComplete: 'name' },
-  mobile: { label: 'WhatsApp number', type: 'tel', autoComplete: 'tel-national', cells: 10 },
+  mobile: { label: 'WhatsApp number', type: 'tel', autoComplete: 'tel-national', inputMode: 'numeric' },
   email: { label: 'Email', type: 'email', autoComplete: 'email' },
   password: { label: 'Make a password', type: 'password', autoComplete: 'new-password' },
   secret: { label: 'Password', type: 'password', autoComplete: 'current-password' },

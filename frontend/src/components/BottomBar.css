@@ -1,0 +1,73 @@
+/* BottomBar.css: scoped to .al-dock* (the bar at the foot of a phone). Colours come from styles/theme.css. */
+
+.al-dock,
+.al-dock-space {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .al-dock-space {
+    display: block;
+    height: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  /* A green field floating over the page, with the robot rising out of its middle */
+  .al-dock {
+    position: fixed;
+    z-index: 19;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    height: 66px;
+    padding: 0 4px 8px;
+    border-radius: 26px;
+    background: var(--al-deep);
+    color: #fff;
+    box-shadow: 0 10px 30px #04291e40;
+  }
+
+  .al-dock > a,
+  .al-dock > button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 48px;
+    justify-content: flex-end;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .al-dock .al-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--al-sun);
+  }
+
+  .al-dock-chat > span {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border: 5px solid #fff;
+    border-radius: 50% 50% 50% 16px;
+    background: var(--al-mint);
+  }
+
+  .al-dock-face {
+    width: 42px;
+    height: 42px;
+  }
+
+  .al-dock :focus-visible {
+    outline-color: var(--al-sun);
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .al-dock {
+    animation: al-rise .6s .4s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+}

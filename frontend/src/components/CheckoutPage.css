@@ -769,3 +769,19 @@
     animation: none !important;
   }
 }
+
+/* In one column the form is long: Pay stays at the foot of the screen, so that it is always in view */
+@media (max-width: 860px) {
+  .al-pay {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .al-pay-bar {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1.5px solid #c3d5cb;
+    background: #fff;
+  }
+}

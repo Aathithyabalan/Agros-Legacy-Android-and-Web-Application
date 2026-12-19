@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react';
 import ArticlesSection from './ArticlesSection';
+import BottomBar from './BottomBar';
 import ChatSupport from './ChatSupport';
 import ClosingSection from './ClosingSection';
 import ContentViewer from './ContentViewer';
@@ -45,6 +46,7 @@ export default function LandingPage() {
         <FaqSection />
       </main>
       <Footer />
+      <BottomBar />
       <ChatSupport />
       <ContentViewer />
     </>

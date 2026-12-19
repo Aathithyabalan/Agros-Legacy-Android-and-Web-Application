@@ -3,6 +3,7 @@ import Icon from './Icon';
 import PhotoCredits from './PhotoCredits';
 import { assetUrl } from '../utils/assetUrl';
 import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
+import { privacyLink } from '../utils/pageLink';
 import './Footer.css';
 
 const COLUMNS = [
@@ -29,7 +30,7 @@ export default function Footer() {
           {COLUMNS.map(({ title, links }) => <div key={title}><b>{title}</b>{links.map(([label, href]) => <FooterLink key={label} label={label} href={href} />)}</div>)}
         </div>
       </div>
-      <div className="al-foot-base"><span>© 2026 Agros Legacy</span><PhotoCredits /><a href="#al-top">Back to top<Icon name="arrow-up" /></a></div>
+      <div className="al-foot-base"><span>© 2026 Agros Legacy</span><a href={privacyLink()}>Privacy policy</a><PhotoCredits /><a href="#al-top">Back to top<Icon name="arrow-up" /></a></div>
       <p className="al-foot-word" aria-hidden="true">AGROS LEGACY</p>
     </footer>
   );

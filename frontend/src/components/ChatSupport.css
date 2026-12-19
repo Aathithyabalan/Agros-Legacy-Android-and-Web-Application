@@ -248,3 +248,11 @@
     bottom: 26px;
   }
 }
+
+/* On a phone the robot lives in the bar at the foot (BottomBar.jsx), so it does not float */
+@media (max-width: 600px) {
+  #al-chat-launch,
+  .al-chat-say {
+    display: none;
+  }
+}

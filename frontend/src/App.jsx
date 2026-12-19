@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import IconSprite from './components/IconSprite';
 import LandingPage from './components/LandingPage';
 import AuthPage from './components/AuthPage';
+import ConsentCard from './components/ConsentCard';
 import { ChatProvider } from './context/ChatContext';
 import { ViewerProvider } from './context/ViewerContext';
 import { readExamId, readPreviewId } from './utils/examLink';
@@ -14,6 +15,7 @@ const ArticlePage = lazy(() => import('./components/ArticlePage'));
 const RankingPage = lazy(() => import('./components/RankingPage'));
 const CheckoutPage = lazy(() => import('./components/CheckoutPage'));
 const SuccessPage = lazy(() => import('./components/SuccessPage'));
+const PrivacyPage = lazy(() => import('./components/PrivacyPage'));
 
 // /?page=...
 const PAGES = {
@@ -22,6 +24,7 @@ const PAGES = {
   ranking: <RankingPage />,
   checkout: <CheckoutPage />,
   success: <SuccessPage />,
+  privacy: <PrivacyPage />,
 };
 
 export default function App() {
@@ -35,6 +38,8 @@ export default function App() {
       <ChatProvider>
         <IconSprite />
         {page ? <Suspense fallback={null}>{page}</Suspense> : <LandingPage />}
+        {/* not over a test, and not over the policy it links to */}
+        {!examId && !previewId && name !== 'privacy' && <ConsentCard />}
       </ChatProvider>
     </ViewerProvider>
   );

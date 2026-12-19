@@ -3,7 +3,7 @@ import PageTop from './PageTop';
 import { EXAM_PLANS, PLANS } from './planContent';
 import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
 import { inr } from '../utils/money';
-import { loadOrder } from '../utils/order';
+import { loadOrder, makeOrder } from '../utils/order';
 import { rankingLink } from '../utils/pageLink';
 import { assetUrl } from '../utils/assetUrl';
 import './SuccessPage.css';
@@ -68,8 +68,13 @@ const Confetti = () => (
 const stillPlease = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // The page after checkout (al-paid-*). It shows the order kept on this device; no money is taken yet, and it says so.
+// /?page=success&demo=1 shows the page with a made-up order, without going through the checkout
+const demoOrder = () => (new URLSearchParams(window.location.search).get('demo') === '1'
+  ? makeOrder({ exam: 0, plan: 'series', price: EXAM_PLANS[0].series.price, code: '', contact: { name: 'Student', email: 'student@example.com', mobile: '9000000000', state: 'Tamil Nadu' }, now: Date.now() })
+  : null);
+
 export default function SuccessPage() {
-  const [order] = useState(loadOrder);
+  const [order] = useState(() => demoOrder() ?? loadOrder());
   const exam = order && EXAM_PLANS[order.exam];
   const plan = order && PLANS[order.plan];
   const [waiting, setWaiting] = useState(() => !stillPlease());
