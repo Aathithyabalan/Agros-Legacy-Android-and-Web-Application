@@ -67,6 +67,28 @@
   flex-direction: column;
 }
 
+/* The real test: 390px wide like a phone, then scaled to the 318px of this screen */
+.al-phone-screen.al-phone-full {
+  padding-bottom: 20px;
+}
+
+.al-phone-exam {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+  margin: 12px -20px 0;
+}
+
+.al-phone-live {
+  display: block;
+  width: 390px;
+  height: calc(100cqh * 390 / 318);
+  border: 0;
+  scale: calc(318 / 390);
+  transform-origin: 0 0;
+}
+
 .al-phone-title {
   display: flex;
   justify-content: space-between;
@@ -367,13 +389,14 @@
 @media (min-width: 861px) {
   .al-phone {
     zoom: .84;
+    height: 696px;
   }
 }
 
 @media (min-width: 861px) and (max-height: 620px) {
   .al-phone {
     zoom: .585;
-    height: 616px;
+    height: 646px;
   }
 }
 

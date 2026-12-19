@@ -75,7 +75,7 @@ export default function ExamResult({ paper, session, onAgain }) {
 
   return (
     <main className="al-result">
-      <header className="al-result-top"><a href={assetUrl('')}><img src={assetUrl('images/logo-wide.png')} width="2033" height="438" alt="Agros Legacy home" /></a></header>
+      <header className="al-result-top"><a href={assetUrl('')} target="_top"><img src={assetUrl('images/logo-wide.png')} width="2033" height="438" alt="Agros Legacy home" /></a></header>
 
       <div className="al-result-hero">
         <div>

@@ -30,7 +30,7 @@ function PaletteDrawer({ onClose, children }) {
 
 // left: the seconds of the open section, or of the whole test when it has one time for all; total: of the whole test
 // each: the seconds that every section has left, when they have their own time
-function Running({ paper, session, left, total, each, act }) {
+function Running({ paper, session, left, total, each, act, live }) {
   const [size, setSize] = useState(1);
   const [open, setOpen] = useState(null); // 'palette' (phone) or 'submit'
   const [notice, setNotice] = useState(null); // { text, ms }: what the student just did, told for a few seconds
@@ -49,13 +49,14 @@ function Running({ paper, session, left, total, each, act }) {
 
   // Switching tabs and leaving full screen are counted, and the student is told about it
   useEffect(() => {
+    if (live) return undefined; // the phone on the home page: looking at another tab is nothing to report there
     const onChange = () => {
       if (document.hidden) act({ type: 'away' });
       else setNotice({ text: 'You left the test. This was counted, and the clock kept running.', ms: 6000 });
     };
     document.addEventListener('visibilitychange', onChange);
     return () => document.removeEventListener('visibilitychange', onChange);
-  }, [act]);
+  }, [act, live]);
   useEffect(() => {
     if (!notice) return undefined;
     const timer = setTimeout(() => setNotice(null), notice.ms);
@@ -126,10 +127,10 @@ function Running({ paper, session, left, total, each, act }) {
           {paper.picture && <img src={assetUrl(paper.picture)} alt="" />}
           <p>{paper.title}</p>
         </div>
-        <dl className="al-test-log">
+        {!live && <dl className="al-test-log">
           <div className={`al-tip${session.away > 0 ? ' al-test-counted' : ''}`} data-tip="Tab switches"><dt><span aria-hidden="true">TS:</span><span className="al-sr-only">Tab switches</span></dt><dd>{session.away}</dd></div>
           {canFullscreen() && <div className={`al-tip${session.exits > 0 ? ' al-test-counted' : ''}`} data-tip="Full screen exits"><dt><span aria-hidden="true">FSE:</span><span className="al-sr-only">Full screen exits</span></dt><dd>{session.exits ?? 0}</dd></div>}
-        </dl>
+        </dl>}
         {canFullscreen() && !full && <button type="button" className="al-test-full al-tip" aria-label="Go to full screen" data-tip="Go to full screen" onClick={enterFullscreen}><Icon name="corners-out" /></button>}
         <p className={`al-test-time${total <= LAST_MINUTES ? ' al-test-ending' : ''}`} role="timer"><span>{timed ? 'Total time' : 'Time left'}</span><b>{timeText(total)}</b></p>
         {phone && <button type="button" className="al-test-end" aria-label="Finish section" onClick={finishSection}>Finish</button>}
@@ -151,8 +152,9 @@ function Running({ paper, session, left, total, each, act }) {
 
 // A test from instructions to result (al-test-*). The attempt is kept on this device (hooks/useExamSession.js),
 // but not with keep={false}, for a preview.
-export default function ExamRoom({ paper, keep = true }) {
-  const { session, running, left, total, each, act, start, reset } = useExamSession(paper, keep);
+// With live it opens at the first question, and Try again starts over at once.
+export default function ExamRoom({ paper, keep = true, live = false }) {
+  const { session, running, left, total, each, act, start, reset } = useExamSession(paper, keep, live);
 
   useEffect(() => {
     const before = document.title;
@@ -168,6 +170,6 @@ export default function ExamRoom({ paper, keep = true }) {
   };
 
   if (stage === 'ready') return <ExamReady paper={paper} onStart={begin} />;
-  if (stage === 'done') return <ExamResult paper={paper} session={session} onAgain={reset} />;
-  return <Running paper={paper} session={session} left={left} total={total} each={each} act={act} />;
+  if (stage === 'done') return <ExamResult paper={paper} session={session} onAgain={live ? start : reset} />;
+  return <Running paper={paper} session={session} left={left} total={total} each={each} act={act} live={live} />;
 }

@@ -32,11 +32,11 @@
 }
 
 .al-foot {
-  background: #fff url(/images/footer-bg.webp) 50% 100%/100% auto no-repeat;
+  background: #fff url(/images/footer-bg.webp) 50% 100%/max(100%,760px) auto no-repeat;
   color: var(--al-ink);
   border-top: 1px solid var(--al-line);
   overflow: clip;
-  padding: clamp(28px,4vw,56px) calc(var(--al-pad) + clamp(8px,1.4vw,22px)) max(25.5vw,130px);
+  padding: clamp(28px,4vw,56px) calc(var(--al-pad) + clamp(8px,1.4vw,22px)) max(15.5vw,120px);
 }
 
 .al-foot :focus-visible {

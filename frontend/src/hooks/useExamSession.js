@@ -17,8 +17,10 @@ const save = (paper, session) => {
 // An attempt at a test, kept on this device: a reload carries on where it stopped and the clock keeps running meanwhile.
 // When the server exists, it must keep the clock and the answers; this hook is the place to connect it.
 // With keep = false (a preview) nothing is read or written, so it never touches the attempt of a student on this device.
-export function useExamSession(paper, keep = true) {
+// With live = true the attempt is running from the first moment (only used together with keep = false).
+export function useExamSession(paper, keep = true, live = false) {
   const [session, setSession] = useState(() => {
+    if (live) return startSession(paper, Date.now());
     const saved = keep ? load(paper) : null;
     return saved && examReducer(saved, { type: 'tick' }, Date.now());
   });

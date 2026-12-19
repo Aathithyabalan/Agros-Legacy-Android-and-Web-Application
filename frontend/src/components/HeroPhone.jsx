@@ -4,8 +4,9 @@ import FileRow from './FileRow';
 import Icon from './Icon';
 import PracticeTest from './PracticeTest';
 import { KINDS, MATERIAL, infoOf, pictureOf } from './studyContent';
-import { useReducedMotion } from '../hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotion } from '../hooks/useMediaQuery';
 import { assetUrl } from '../utils/assetUrl';
+import { SAMPLE_EXAM_ID, examLiveLink } from '../utils/examLink';
 import './HeroPhone.css';
 
 const TABS = [{ label: 'Test', icon: 'exam' }, ...Object.values(KINDS)];
@@ -53,11 +54,13 @@ const PANES = [
   { label: 'Images', content: <ImagePane /> },
 ];
 
-// The phone in the hero (al-phone-*): five screens to swipe through, or to pick from the tabs under them
+// The phone in the hero (al-phone-*). On a desktop it shows only the real test, full screen as an exam is: a small window
+// of its own, as wide as a phone and scaled into this one. Below that, five screens to swipe or pick from the tabs.
 export default function HeroPhone({ phoneRef }) {
   const trackRef = useRef(null);
   const [pane, setPane] = useState(0);
   const reduced = useReducedMotion();
+  const desktop = useMediaQuery('(min-width: 861px)');
 
   const onScroll = () => {
     const track = trackRef.current;
@@ -67,7 +70,7 @@ export default function HeroPhone({ phoneRef }) {
 
   return (
     <div className="al-phone" id="al-try" role="group" aria-label="Try the app" ref={phoneRef}>
-      <div className="al-phone-screen">
+      <div className={`al-phone-screen${desktop ? ' al-phone-full' : ''}`}>
         <div className="al-phone-stat" aria-hidden="true">
           <span>9:41</span><i />
           <svg viewBox="0 0 24 12">
@@ -76,16 +79,24 @@ export default function HeroPhone({ phoneRef }) {
             <path d="M22.500 4v4" stroke="#0b2e23" strokeWidth="1.600" />
           </svg>
         </div>
-        <div className="al-phone-track" ref={trackRef} onScroll={onScroll}>
-          {PANES.map(({ label, content }, i) => (
-            <div key={label} className="al-phone-pane" aria-label={label} inert={i === pane ? undefined : ''}>{content}</div>
-          ))}
-        </div>
-        <div className="al-phone-tabs">
-          {TABS.map(({ label, icon }, i) => (
-            <button key={label} type="button" aria-pressed={i === pane} onClick={() => show(i)}><Icon name={icon} />{label}</button>
-          ))}
-        </div>
+        {desktop ? (
+          <div className="al-phone-exam">
+            <iframe className="al-phone-live" aria-label="Sample test" src={examLiveLink(SAMPLE_EXAM_ID)} allow="fullscreen 'none'" />
+          </div>
+        ) : (
+          <>
+          <div className="al-phone-track" ref={trackRef} onScroll={onScroll}>
+            {PANES.map(({ label, content }, i) => (
+              <div key={label} className="al-phone-pane" aria-label={label} inert={i === pane ? undefined : ''}>{content}</div>
+            ))}
+          </div>
+          <div className="al-phone-tabs">
+            {TABS.map(({ label, icon }, i) => (
+              <button key={label} type="button" aria-pressed={i === pane} onClick={() => show(i)}><Icon name={icon} />{label}</button>
+            ))}
+          </div>
+          </>
+        )}
       </div>
     </div>
   );

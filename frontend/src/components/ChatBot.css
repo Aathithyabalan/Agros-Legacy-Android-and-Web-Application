@@ -1,0 +1,77 @@
+/* ChatBot.css: scoped to .al-bot* (the robot of the chat, ChatBot.jsx). Colours come from styles/theme.css. */
+
+.al-bot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.al-bot-light {
+  stop-color: var(--al-green-soft);
+}
+
+.al-bot-leaf {
+  stop-color: var(--al-leaf);
+}
+
+.al-bot-deep {
+  stop-color: var(--al-deep);
+}
+
+.al-bot-cream {
+  stop-color: #ffe9a3;
+}
+
+.al-bot-sun {
+  stop-color: var(--al-sun);
+}
+
+.al-bot-gold {
+  stop-color: #d99a12;
+}
+
+.al-bot-ground {
+  fill: #04291e2e;
+}
+
+.al-bot-visor {
+  fill: #06241a;
+  stroke: #ffffffb3;
+  stroke-width: 1.3;
+}
+
+.al-bot-eyes {
+  fill: #fff3d1;
+}
+
+.al-bot-smile {
+  stroke: var(--al-sun);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.al-bot-stem {
+  stroke: var(--al-deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.al-bot-sprout {
+  fill: #3fb06f;
+  stroke: var(--al-deep);
+  stroke-width: .6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-bot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: al-bot-blink 5s infinite;
+  }
+  @keyframes al-bot-blink {
+    95% {
+      scale: 1 .12;
+    }
+  }
+}
