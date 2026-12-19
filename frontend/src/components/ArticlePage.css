@@ -421,3 +421,14 @@
     white-space: nowrap;
   }
 }
+
+/* An article comes in with a short fade */
+@media (prefers-reduced-motion: no-preference) {
+  .al-read {
+    animation: al-read-in .25s ease-out;
+  }
+
+  @keyframes al-read-in {
+    from { opacity: 0; }
+  }
+}

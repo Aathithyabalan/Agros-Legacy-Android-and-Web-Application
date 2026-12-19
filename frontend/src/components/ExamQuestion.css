@@ -873,3 +873,20 @@
     white-space: nowrap;
   }
 }
+
+/* A new question is at its top at once, not after a slide */
+.al-ask-body {
+  scroll-behavior: auto;
+}
+
+/* Phones: a press shows at once, and nothing moves on its own */
+@media (max-width: 720px) {
+  .al-ask-option,
+  .al-ask-bar button {
+    transition: none;
+  }
+
+  .al-ask-bar .al-icon {
+    animation: none !important;
+  }
+}

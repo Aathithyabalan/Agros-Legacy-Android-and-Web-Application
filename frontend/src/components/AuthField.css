@@ -158,12 +158,6 @@
   background: var(--al-mint);
 }
 
-/* District and PIN code share a row */
-.al-inp.al-inp-district,
-.al-inp.al-inp-pincode {
-  grid-column: span 1;
-}
-
 @media (min-width: 861px) {
   .al-inp.al-inp-email:has(+ .al-inp-password),
   .al-inp.al-inp-password {

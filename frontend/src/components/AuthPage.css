@@ -391,7 +391,7 @@
   }
 
   .al-auth .al-auth-main {
-    grid-template-rows: 40% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(50%, auto);
     row-gap: 0;
     align-content: stretch;
     padding: 0;
@@ -451,5 +451,36 @@
     padding: 16px;
     border-radius: 22px;
     background: #fff;
+  }
+}
+
+/* Phones: half for the farm and half for the form, a white sheet that stands on the bottom edge */
+@media (max-width: 860px) {
+  .al-auth .al-auth-right {
+    position: relative;
+    margin-top: -22px;
+    padding: 0 16px;
+    border-radius: 24px 24px 0 0;
+    background: #fff;
+  }
+
+  .al-auth .al-auth-form {
+    gap: 8px;
+    padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+    border-radius: 0;
+  }
+
+  .al-auth .al-auth-switch,
+  .al-auth .al-auth-ways,
+  .al-auth .al-auth-go {
+    margin-block: 0;
+  }
+
+  .al-auth .al-auth-google {
+    min-height: 44px;
+  }
+
+  .al-auth .al-auth-go {
+    min-height: 48px;
   }
 }

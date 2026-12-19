@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import PageTop from './PageTop';
 import SectionCards from './SectionCards';
 import ViolationCards from './ViolationCards';
@@ -61,7 +60,6 @@ export default function ExamReady({ paper, onStart }) {
   const [agreed, setAgreed] = useState(false);
   const { title, minutes, questions, marks, picture } = paper;
   const timed = isTimedBySection(paper);
-  const small = useMediaQuery('(max-width: 720px)'); // no full screen there, so no rule about it
   const facts = [
     { value: questions.length, text: 'Questions' },
     { value: minutes, text: 'Minutes' },
@@ -94,7 +92,7 @@ export default function ExamReady({ paper, onStart }) {
               <div>
                 <h2>{head}</h2>
                 <ul>
-                  {rules.filter((rule) => !(small && rule.head === 'The test fills the screen')).map((rule) => <li key={rule.head}><span aria-hidden="true">{rule.look}</span><b>{rule.head}</b><p>{rule.text}</p></li>)}
+                  {rules.map((rule) => <li key={rule.head}><span aria-hidden="true">{rule.look}</span><b>{rule.head}</b><p>{rule.text}</p></li>)}
                 </ul>
               </div>
             </li>

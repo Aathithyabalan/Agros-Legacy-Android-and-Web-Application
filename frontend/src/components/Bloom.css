@@ -1,0 +1,152 @@
+/* Bloom.css: scoped to .al-bloom* (the sunflower that grows, on the loader and the order page). */
+
+.al-bloom-back .al-bloom-petal {
+  fill: #f2a900;
+}
+
+.al-bloom-front .al-bloom-petal {
+  fill: var(--al-sun);
+}
+
+.al-bloom-head {
+  fill: #6b4226;
+}
+
+.al-bloom-seed {
+  fill: #c98a3d;
+}
+
+/* The seed falls into the soil */
+.al-bloom-drop {
+  fill: var(--al-sun);
+  animation: al-bloom-drop calc(.6s * var(--al-k, 1)) ease-in both;
+}
+
+.al-bloom-soil {
+  fill: #6b4226;
+}
+
+.al-bloom-stem {
+  fill: none;
+  stroke: var(--al-leaf);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100 200;
+  animation: al-bloom-draw calc(1s * var(--al-k, 1)) calc(.6s * var(--al-k, 1)) ease-out both;
+}
+
+.al-bloom-leaf {
+  fill: var(--al-leaf);
+  transform-box: view-box;
+  transform-origin: 60px 112px;
+  animation: al-bloom-grow calc(.6s * var(--al-k, 1)) calc(1.1s * var(--al-k, 1)) cubic-bezier(.2, 1.6, .4, 1) both;
+}
+
+.al-bloom-leaf + .al-bloom-leaf {
+  transform-origin: 62px 92px;
+  animation-delay: calc(1.35s * var(--al-k, 1));
+}
+
+/* The bud, then the petals one by one, then the seeds */
+.al-bloom .al-bloom-head {
+  transform-box: view-box;
+  transform-origin: 60px 46px;
+  animation: al-bloom-grow calc(.5s * var(--al-k, 1)) calc(1.6s * var(--al-k, 1)) cubic-bezier(.2, 1.6, .4, 1) both;
+}
+
+.al-bloom .al-bloom-petal {
+  transform-box: view-box;
+  transform-origin: 60px 36px;
+  animation: al-bloom-grow calc(.5s * var(--al-k, 1)) cubic-bezier(.2, 1.8, .4, 1) both;
+}
+
+.al-bloom .al-bloom-seed {
+  animation: al-bloom-show calc(.3s * var(--al-k, 1)) both;
+}
+
+.al-bloom .al-bloom-back > :nth-child(1) .al-bloom-petal { animation-delay: calc(1.90s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(1) .al-bloom-petal { animation-delay: calc(2.30s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(2) .al-bloom-petal { animation-delay: calc(1.95s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(2) .al-bloom-petal { animation-delay: calc(2.35s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(3) .al-bloom-petal { animation-delay: calc(2.00s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(3) .al-bloom-petal { animation-delay: calc(2.40s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(4) .al-bloom-petal { animation-delay: calc(2.05s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(4) .al-bloom-petal { animation-delay: calc(2.45s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(5) .al-bloom-petal { animation-delay: calc(2.10s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(5) .al-bloom-petal { animation-delay: calc(2.50s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(6) .al-bloom-petal { animation-delay: calc(2.15s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(6) .al-bloom-petal { animation-delay: calc(2.55s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(7) .al-bloom-petal { animation-delay: calc(2.20s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(7) .al-bloom-petal { animation-delay: calc(2.60s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(8) .al-bloom-petal { animation-delay: calc(2.25s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(8) .al-bloom-petal { animation-delay: calc(2.65s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(9) .al-bloom-petal { animation-delay: calc(2.30s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(9) .al-bloom-petal { animation-delay: calc(2.70s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(10) .al-bloom-petal { animation-delay: calc(2.35s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(10) .al-bloom-petal { animation-delay: calc(2.75s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(11) .al-bloom-petal { animation-delay: calc(2.40s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(11) .al-bloom-petal { animation-delay: calc(2.80s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(12) .al-bloom-petal { animation-delay: calc(2.45s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(12) .al-bloom-petal { animation-delay: calc(2.85s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(13) .al-bloom-petal { animation-delay: calc(2.50s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(13) .al-bloom-petal { animation-delay: calc(2.90s * var(--al-k, 1)); }
+.al-bloom .al-bloom-back > :nth-child(14) .al-bloom-petal { animation-delay: calc(2.55s * var(--al-k, 1)); }
+.al-bloom .al-bloom-front > :nth-child(14) .al-bloom-petal { animation-delay: calc(2.95s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+0) { animation-delay: calc(2.90s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+1) { animation-delay: calc(2.99s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+2) { animation-delay: calc(3.08s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+3) { animation-delay: calc(3.17s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+4) { animation-delay: calc(3.26s * var(--al-k, 1)); }
+.al-bloom .al-bloom-seed:nth-of-type(6n+5) { animation-delay: calc(3.35s * var(--al-k, 1)); }
+
+.al-bloom-plant {
+  transform-box: view-box;
+  transform-origin: 60px 140px;
+  animation: al-bloom-sway 2.4s calc(3s * var(--al-k, 1)) ease-in-out infinite;
+}
+
+.al-bloom-glow {
+  fill: #ffffffa6;
+  transform-box: view-box;
+  transform-origin: 60px 46px;
+  animation: al-bloom-grow calc(1s * var(--al-k, 1)) calc(2.2s * var(--al-k, 1)) ease-out both;
+}
+
+.al-bloom-spark {
+  fill: var(--al-sun);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: al-bloom-twinkle 1s calc(3s * var(--al-k, 1)) ease-in-out infinite both;
+}
+
+.al-bloom-spark:nth-of-type(odd) {
+  animation-delay: calc(3.4s * var(--al-k, 1));
+}
+
+@keyframes al-bloom-drop {
+  from { transform: translateY(-130px); }
+  80% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes al-bloom-show {
+  from { opacity: 0; }
+}
+
+@keyframes al-bloom-sway {
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes al-bloom-twinkle {
+  0%, 100% { opacity: 0; transform: scale(.3); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes al-bloom-draw {
+  from { stroke-dashoffset: 100; }
+}
+
+@keyframes al-bloom-grow {
+  from { transform: scale(0); }
+}

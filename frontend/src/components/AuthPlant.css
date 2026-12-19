@@ -384,3 +384,16 @@
     background: var(--al-sun);
   }
 }
+
+/* Phones: the farm scene (FarmScene.jsx) takes the place of the plant */
+@media (max-width: 860px) {
+  .al-grow {
+    max-width: none;
+  }
+
+  .al-grow-flower,
+  .al-grow-stem,
+  .al-grow-base {
+    display: none;
+  }
+}

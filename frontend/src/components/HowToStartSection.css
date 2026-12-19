@@ -199,10 +199,6 @@
   color: var(--al-soft);
 }
 
-.al-how-sheet .al-clock {
-  color: var(--al-ink);
-}
-
 .al-how-hopts {
   display: grid;
   gap: 8px;

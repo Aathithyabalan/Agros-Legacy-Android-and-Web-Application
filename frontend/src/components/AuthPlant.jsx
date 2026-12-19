@@ -1,4 +1,5 @@
 import React from 'react';
+import FarmScene from './FarmScene';
 import './AuthPlant.css';
 
 const PETALS = 14;
@@ -11,6 +12,7 @@ export default function AuthPlant({ label, leaves, grown }) {
   const petal = (i, kind) => `al-grow-petal al-grow-${kind}${i < open ? ' al-is-open' : ''}`;
   return (
     <div className="al-grow">
+      <FarmScene grown={grown} />
       <svg className={open === PETALS ? 'al-grow-flower al-is-full' : 'al-grow-flower'} viewBox="0 0 140 140" aria-hidden="true">
         <g transform="translate(70 70)">
           {Array.from({ length: PETALS }, (_, i) => (

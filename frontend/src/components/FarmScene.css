@@ -1,0 +1,164 @@
+/* FarmScene.css: scoped to .al-farm* (the farm on the phone log in and sign up). Colours come from styles/theme.css. */
+
+.al-farm {
+  display: none;
+}
+
+.al-farm svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.al-farm-sky { fill: var(--al-sky); }
+.al-farm-disc,
+.al-farm-halo,
+.al-farm-hub,
+.al-farm-turban,
+.al-farm-lamp { fill: var(--al-sun); }
+.al-farm-halo { opacity: .25; }
+.al-farm-cloud,
+.al-farm-wall { fill: #fff; }
+.al-farm-cloud-far { opacity: .7; }
+.al-farm-mount { fill: color-mix(in srgb, var(--al-blue) 70%, var(--al-green-soft)); }
+.al-farm-hill,
+.al-farm-sprout { fill: var(--al-green-soft); }
+.al-farm-grass { fill: color-mix(in srgb, var(--al-leaf) 70%, var(--al-green-soft)); }
+.al-farm-crown,
+.al-farm-hood,
+.al-farm-guard { fill: var(--al-deep); }
+.al-farm-trunk,
+.al-farm-door,
+.al-farm-roof { fill: var(--al-soil-deep); }
+.al-farm-soil { fill: var(--al-soil); }
+.al-farm-tyre,
+.al-farm-tread,
+.al-farm-chassis { fill: var(--al-ink); }
+.al-farm-rim { fill: var(--al-mist); }
+.al-farm-farmer { fill: #fff; }
+.al-farm-face { fill: var(--al-peach); }
+
+.al-farm-bird,
+.al-farm-rows,
+.al-farm-furrows,
+.al-farm-plough,
+.al-farm-pipe,
+.al-farm-seat,
+.al-farm-arm,
+.al-farm-wheelbar,
+.al-farm-stripe,
+.al-farm-grill,
+.al-farm-spoke,
+.al-farm-sprout {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.al-farm-bird { stroke: var(--al-ink); stroke-width: 2; }
+.al-farm-rows { stroke: var(--al-green-soft); stroke-width: 3; }
+.al-farm-furrows { stroke: var(--al-soil-deep); stroke-width: 6; }
+.al-farm-plough { stroke: var(--al-ink); stroke-width: 5; }
+.al-farm-pipe,
+.al-farm-seat { stroke: var(--al-ink); stroke-width: 6; }
+.al-farm-arm { stroke: #fff; stroke-width: 6; }
+.al-farm-wheelbar { stroke: var(--al-ink); stroke-width: 4; }
+.al-farm-stripe { stroke: var(--al-sun); stroke-width: 4; }
+.al-farm-grill { stroke: var(--al-mint); stroke-width: 2.5; }
+.al-farm-spoke { stroke: var(--al-soft); stroke-width: 2; }
+.al-farm-sprout { stroke: var(--al-green-soft); stroke-width: 2.5; }
+.al-farm-smoke circle { fill: #fff; opacity: 0; }
+.al-farm-dust circle { fill: var(--al-soil-light); opacity: 0; }
+
+/* Where the sun, the tractor and the seedlings are */
+.al-farm-sun,
+.al-farm-drive { transition: transform 1.3s cubic-bezier(.45, 0, .35, 1); }
+
+.al-farm-at-0 .al-farm-sun { transform: translateY(70px); }
+.al-farm-at-1 .al-farm-sun { transform: translateY(56px); }
+.al-farm-at-2 .al-farm-sun { transform: translateY(42px); }
+.al-farm-at-3 .al-farm-sun { transform: translateY(28px); }
+.al-farm-at-4 .al-farm-sun { transform: translateY(14px); }
+.al-farm-at-5 .al-farm-sun { transform: translateY(2px); }
+.al-farm-at-6 .al-farm-sun { transform: translateY(-10px); }
+.al-farm-at-7 .al-farm-sun { transform: translateY(-22px); }
+.al-farm-at-8 .al-farm-sun { transform: translateY(-34px); }
+.al-farm-at-1 .al-farm-drive { transform: translateX(22px); }
+.al-farm-at-2 .al-farm-drive { transform: translateX(44px); }
+.al-farm-at-3 .al-farm-drive { transform: translateX(66px); }
+.al-farm-at-4 .al-farm-drive { transform: translateX(88px); }
+.al-farm-at-5 .al-farm-drive { transform: translateX(110px); }
+.al-farm-at-6 .al-farm-drive { transform: translateX(132px); }
+.al-farm-at-7 .al-farm-drive { transform: translateX(154px); }
+.al-farm-at-8 .al-farm-drive { transform: translateX(176px); }
+
+.al-farm-sprout {
+  transform: scale(0);
+  transition: transform .5s .6s cubic-bezier(.2, 1.8, .4, 1);
+}
+
+.al-farm-sprout.al-is-up { transform: scale(1); }
+
+@media (max-width: 860px) {
+  .al-farm {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-farm-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: al-farm-spin .9s linear infinite paused;
+  }
+
+  /* The engine always shakes a little and puffs; driving makes both quicker */
+  .al-farm-body { animation: al-farm-shake .35s ease-in-out infinite; }
+  .al-farm-smoke circle { animation: al-farm-puff 2.4s ease-out infinite; }
+  .al-farm-smoke circle:nth-child(2) { animation-delay: -.6s; }
+  .al-farm-smoke circle:nth-child(3) { animation-delay: -1.2s; }
+  .al-farm-smoke circle:nth-child(4) { animation-delay: -1.8s; }
+  .al-farm-cloud { animation: al-farm-drift 14s ease-in-out infinite alternate; }
+  .al-farm-cloud-far { animation-duration: 22s; animation-direction: alternate-reverse; }
+  .al-farm-birds { animation: al-farm-fly 16s linear infinite; }
+  .al-farm-bird { transform-box: fill-box; transform-origin: center; animation: al-farm-flap .5s ease-in-out infinite alternate; }
+  .al-farm-halo { transform-box: fill-box; transform-origin: center; animation: al-farm-glow 3s ease-in-out infinite alternate; }
+
+  .al-farm.al-is-driving .al-farm-wheel { animation-play-state: running; }
+  .al-farm.al-is-driving .al-farm-body { animation-duration: .18s; }
+  .al-farm.al-is-driving .al-farm-smoke circle { animation-duration: 1.2s; }
+  .al-farm.al-is-driving .al-farm-dust circle { animation: al-farm-dust .7s ease-out infinite; }
+  .al-farm.al-is-driving .al-farm-dust circle:nth-child(2) { animation-delay: -.25s; }
+  .al-farm.al-is-driving .al-farm-dust circle:nth-child(3) { animation-delay: -.45s; }
+  .al-farm.al-is-cheering .al-farm-drive > :not(.al-farm-dust) { translate: 0 -5px; }
+  .al-farm.al-is-cheering .al-farm-bird { animation-duration: .18s; }
+  .al-farm-drive > * { transition: translate .25s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-farm-sun,
+  .al-farm-drive,
+  .al-farm-sprout { transition: none; }
+}
+
+@keyframes al-farm-spin { to { transform: rotate(360deg); } }
+@keyframes al-farm-shake { 50% { transform: translateY(-1.2px); } }
+@keyframes al-farm-puff {
+  from { opacity: .9; transform: translate(0, 0) scale(.5); }
+  to { opacity: 0; transform: translate(-34px, -46px) scale(2.1); }
+}
+@keyframes al-farm-dust {
+  from { opacity: .9; transform: translate(0, 0) scale(.4); }
+  to { opacity: 0; transform: translate(-26px, -14px) scale(1.5); }
+}
+@keyframes al-farm-drift { to { transform: translateX(34px); } }
+@keyframes al-farm-fly {
+  from { transform: translateX(-170px); }
+  to { transform: translateX(250px); }
+}
+@keyframes al-farm-flap { to { transform: scaleY(.35); } }
+@keyframes al-farm-glow { to { transform: scale(1.12); } }

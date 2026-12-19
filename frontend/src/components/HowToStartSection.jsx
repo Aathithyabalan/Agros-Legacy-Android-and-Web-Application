@@ -1,19 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Icon from './Icon';
 import { assetUrl } from '../utils/assetUrl';
-import { clockText } from '../utils/practiceScore';
-import { SAMPLE_EXAM_ID, examLink } from '../utils/examLink';
+import { inr } from '../utils/money';
+import { checkoutLink } from '../utils/pageLink';
+import { EXAM_PLANS, PLANS } from './planContent';
 import './HowToStartSection.css';
 
+// How to buy, in three steps. The exams and prices are those of the price cards further down.
 const STEPS = [
-  { title: 'Choose your exam', text: 'Check the syllabus, number of questions and marks. Then join.' },
-  { title: 'Write the test', text: 'The test has a timer, just like the real exam.' },
-  { title: 'Check your answers', text: 'See what you got wrong and read why.' },
+  { title: 'Choose your exam', text: 'Pick the exam you are preparing for.' },
+  { title: 'Choose your plan', text: 'Take the test series or the full course.' },
+  { title: 'Pay and start', text: 'Pay online. Then your tests open.' },
 ];
-const EXAMS = ['TNPSC AO', 'ICAR JRF', 'IBPS AFO', 'NABARD'];
-const CROPS = ['Wheat', 'Rice', 'Mustard', 'Gram'];
-const RIGHT = 'Rice';
-const SECONDS = 600;
+const EXAMS = EXAM_PLANS.map((exam) => exam.name);
 const NEXT_STEP_DELAY = 480; // long enough to see the choice before the next step opens
 
 const KEYS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -28,8 +26,7 @@ const Choices = ({ options, picked, onPick }) => (
 export default function HowToStartSection() {
   const [step, setStep] = useState(0);
   const [exam, setExam] = useState(null);
-  const [crop, setCrop] = useState(null);
-  const [left, setLeft] = useState(SECONDS);
+  const [plan, setPlan] = useState(null);
   const waitRef = useRef(0);
   const focusRef = useRef(null); // 'pane' or 'tab': what gets the focus once the step is open
   const tabRefs = useRef([]);
@@ -38,7 +35,6 @@ export default function HowToStartSection() {
   const go = (next, focus = null) => {
     clearTimeout(waitRef.current);
     focusRef.current = focus;
-    if (next === 1) setLeft(SECONDS);
     setStep(next);
   };
   const goSoon = (next) => {
@@ -54,12 +50,6 @@ export default function HowToStartSection() {
     if (target) (target === 'pane' ? paneRefs : tabRefs).current[step].focus({ preventScroll: true });
   }, [step]);
 
-  useEffect(() => {
-    if (step !== 1) return undefined;
-    const timer = setInterval(() => { if (!document.hidden) setLeft((s) => Math.max(0, s - 1)); }, 1000);
-    return () => clearInterval(timer);
-  }, [step]);
-
   const onKeyDown = (e, i) => {
     let next;
     if (e.key === 'Home') next = 0;
@@ -70,9 +60,12 @@ export default function HowToStartSection() {
     go(next, 'tab');
   };
 
-  const right = crop === RIGHT;
-  let resultTitle = 'Here is the answer';
-  if (crop) resultTitle = right ? 'Well done, that is right' : 'Not this time. See why';
+  // Until something is picked, the first exam and its test series are shown
+  const index = Math.max(0, EXAMS.indexOf(exam));
+  const chosen = EXAM_PLANS[index];
+  const key = plan ?? 'series';
+  const { noun } = PLANS[key];
+  const offers = Object.keys(PLANS).map((id) => ({ id, label: `${PLANS[id].tab}: ${inr(chosen[id].price)}` }));
 
   const pane = (i) => ({
     className: `al-how-pane${i === step ? ' al-is-on' : ''}`,
@@ -120,19 +113,19 @@ export default function HowToStartSection() {
           <div {...pane(1)}>
             <img src={assetUrl('images/write.jpg')} width="1400" height="817" alt="Student writing a test at a desk" loading="lazy" />
             <div className="al-how-sheet">
-              <div className="al-how-sheet-top"><span>{exam ?? 'Sample question'}</span><span className="al-clock"><Icon name="timer" /><span>{clockText(left)}</span></span></div>
-              <h3>Which crop is sown in the Kharif season?</h3>
-              <Choices options={CROPS} picked={crop} onPick={(name) => { setCrop(name); goSoon(2); }} />
+              <div className="al-how-sheet-top"><span>{chosen.name}</span><span>{chosen.tests} full tests</span></div>
+              <h3>What do you want to buy?</h3>
+              <Choices options={offers.map((o) => o.label)} picked={offers.find((o) => o.id === plan)?.label} onPick={(label) => { setPlan(offers.find((o) => o.label === label).id); goSoon(2); }} />
             </div>
           </div>
           <div {...pane(2)}>
             <img className="al-how-img-study" src={assetUrl('images/study.jpg')} width="1400" height="728" alt="Student learning with a laptop and notebook" loading="lazy" />
             <div className="al-how-sheet">
-              <h3>{resultTitle}</h3>
-              <div className={`al-how-res al-tone-${right ? 'g' : 'y'}`}><span>Your answer</span><b>{crop ?? 'Not answered'}</b></div>
-              <div className="al-how-res al-tone-g"><span>Correct answer</span><b>{RIGHT}</b></div>
-              <p className="al-how-why">Rice is sown around June, when the monsoon starts. Wheat, mustard and gram are winter crops.</p>
-              <div className="al-how-acts"><button type="button" className="al-btn" onClick={() => { setCrop(null); go(1, 'pane'); }}>Try again</button><a className="al-btn" href={examLink(SAMPLE_EXAM_ID)}>Take a sample exam</a></div>
+              <h3>Ready to pay</h3>
+              <div className="al-how-res al-tone-y"><span>You are buying</span><b>{chosen.name} {noun}</b></div>
+              <div className="al-how-res al-tone-g"><span>Price</span><b>{inr(chosen[key].price)}</b></div>
+              <p className="al-how-why">Pay by UPI, card, net banking or wallet. This is a demo for now, so no money is taken.</p>
+              <div className="al-how-acts"><button type="button" className="al-btn" onClick={() => go(0, 'pane')}>Change</button><a className="al-btn" href={checkoutLink(index, key)}>Buy {noun}</a></div>
             </div>
           </div>
         </div>

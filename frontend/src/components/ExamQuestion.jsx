@@ -47,7 +47,7 @@ const Bookmark = () => <svg className="al-ask-sign" viewBox="0 0 24 24" aria-hid
 // The open question in one card (children, the section tabs, on top of it) and the buttons in another:
 // the open question with its answers and the four buttons of every government computer exam (al-ask-*)
 //   onFinishSection  null on a phone, where this button is in the header
-export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFinishSection, navigator, textSize, children }) {
+export default function ExamQuestion({ paper, session, act, onEnd, onFinishSection, navigator, textSize, children }) {
   const index = session.at;
   const before = nearestOpen(session, -1);
   const after = nearestOpen(session, 1);
@@ -74,11 +74,8 @@ export default function ExamQuestion({ paper, session, act, onEnd, onMark, onFin
     if (after < 0) onEnd();
     else act({ type: 'go', index: after });
   };
-  // The student stays on the question
-  const toggleMark = () => {
-    act({ type: 'mark', on: !marked });
-    if (!marked) onMark(index);
-  };
+  // The student stays on the question. The button and the navigator show the mark, so no message is needed.
+  const toggleMark = () => act({ type: 'mark', on: !marked });
 
   // At the top of the question; on a tablet in the footer, with the other buttons
   const clear = <button type="button" className="al-ask-clear" aria-label="Clear response" disabled={pick == null} onClick={() => act({ type: 'clear' })}>{phone ? 'Clear' : 'Clear Response'}</button>;

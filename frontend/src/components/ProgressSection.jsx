@@ -6,9 +6,9 @@ import './ProgressSection.css';
 
 // Sample ranks and marks: real ones come from the server
 const PODIUM = [
-  { place: 2, look: 'second', initials: 'MS', name: 'Meera S.', marks: '97.8%' },
-  { place: 1, look: 'first', initials: 'KR', name: 'Karthik R.', marks: '98.2%' },
-  { place: 3, look: 'third', initials: 'AK', name: 'Aravind K.', marks: '97.5%' },
+  { place: 1, look: 'first', label: '1st', initials: 'KR', name: 'Karthik R.', marks: '98.2%' },
+  { place: 2, look: 'second', label: '2nd', initials: 'MS', name: 'Meera S.', marks: '97.8%' },
+  { place: 3, look: 'third', label: '3rd', initials: 'AK', name: 'Aravind K.', marks: '97.5%' },
 ];
 const NEXT_RANKS = [
   { place: 4, initials: 'NP', name: 'Nithya P.', marks: '96.9%' },
@@ -32,11 +32,14 @@ const RankTile = () => (
   <div className="al-prog-tile al-prog-rank">
     <div className="al-prog-rank-head"><Icon name="trophy" /><div><h3>Top students</h3><p>Best marks across all students</p></div><span className="al-prog-pill">This month</span></div>
     <div className="al-prog-podium">
-      {PODIUM.map(({ place, look, initials, name, marks }) => (
+      {PODIUM.map(({ place, look, label, initials, name, marks }) => (
         <div key={place} className={`al-prog-place al-prog-${look}`}>
-          {place === 1 && <svg className="al-prog-crown" aria-hidden="true"><use href="#al-i-crown" /></svg>}
-          <span className="al-avatar">{initials}</span><b>{name}</b><em>{marks}</em>
-          <div className="al-prog-block"><i>{place}</i></div>
+          <span className="al-prog-face">
+            {place === 1 && <svg className="al-prog-crown" aria-hidden="true"><use href="#al-i-crown" /></svg>}
+            <span className="al-avatar">{initials}</span>
+          </span>
+          <div><i>{label}</i><b>{name}</b></div>
+          <em>{marks}</em>
         </div>
       ))}
     </div>
@@ -76,7 +79,7 @@ const AnalyticsTile = () => (
   </div>
 );
 
-// "See your progress" (al-prog-*): four tiles. The podium, bars and chart rise in when the section scrolls into view.
+// "See your progress" (al-prog-*): four tiles. The top three, bars and chart rise in when the section scrolls into view.
 export default function ProgressSection() {
   const sectionRef = useRef(null);
   const reveal = useRevealOnce(sectionRef, 0.15);

@@ -28,6 +28,22 @@ function PaletteDrawer({ onClose, children }) {
   );
 }
 
+// A phone must stay in full screen: while it is out of it the test is covered. Browsers allow full screen only straight
+// after a press, so the student presses to go back. The clock keeps running.
+function FullscreenGate() {
+  const ref = useRef(null);
+  const show = () => { if (ref.current && !ref.current.open) ref.current.showModal(); };
+  useEffect(show, []);
+  return (
+    <dialog className="al-test-gate" aria-labelledby="al-test-gate-title" ref={ref} onCancel={(e) => e.preventDefault()} onClose={show}>
+      <Icon name="corners-out" />
+      <h2 id="al-test-gate-title">Full screen is needed</h2>
+      <p>The test is written in full screen. The clock is still running.</p>
+      <button type="button" onClick={enterFullscreen}>Go back to the test</button>
+    </dialog>
+  );
+}
+
 // left: the seconds of the open section, or of the whole test when it has one time for all; total: of the whole test
 // each: the seconds that every section has left, when they have their own time
 function Running({ paper, session, left, total, each, act, live }) {
@@ -160,7 +176,7 @@ function Running({ paper, session, left, total, each, act, live }) {
         <button type="button" className="al-test-submit" onClick={submit}>Submit<span> test</span></button>
       </header>
       <main className="al-test-main">
-        <ExamQuestion paper={paper} session={session} act={act} onEnd={submit} onMark={(i) => setNotice({ text: `Question ${i + 1} is marked for review.`, ms: 2500 })} onFinishSection={phone ? null : finishSection} navigator={openNavigator} textSize={!narrow && textSize}>{tabs}</ExamQuestion>
+        <ExamQuestion paper={paper} session={session} act={act} onEnd={submit} onFinishSection={phone ? null : finishSection} navigator={openNavigator} textSize={!narrow && textSize}>{tabs}</ExamQuestion>
       </main>
       {sideOpen && <aside className="al-test-side" aria-label="Question navigator">{palette}</aside>}
       <p className="al-test-note" role="status">
@@ -168,6 +184,7 @@ function Running({ paper, session, left, total, each, act, live }) {
         {!notice && ending && left > lastSeconds - 8 && (timed ? 'One minute left in this section.' : 'Five minutes left.')}
       </p>
       {narrow && open === 'palette' && <PaletteDrawer onClose={() => setOpen((o) => (o === 'palette' ? null : o))}>{palette}</PaletteDrawer>}
+      {phone && !live && !full && canFullscreen() && <FullscreenGate />}
       {open === 'submit' && <ExamFinish paper={paper} states={states} time={timeText(total)} onClose={close} onFinish={() => act({ type: 'finish' })} />}
     </div>
   );
@@ -187,10 +204,8 @@ export default function ExamRoom({ paper, keep = true, live = false }) {
   const stage = running ? 'running' : session ? 'done' : 'ready';
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [stage]);
   useEffect(() => { if (stage !== 'running') leaveFullscreen(); }, [stage]);
-  // A phone is not put into full screen: the exam there will run inside the Android app
-  const small = useMediaQuery('(max-width: 720px)');
   const begin = () => {
-    if (!small) enterFullscreen();
+    enterFullscreen();
     start();
   };
 

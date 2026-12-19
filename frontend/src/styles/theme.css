@@ -9,6 +9,9 @@
   --al-line: #e0eae4;       /* borders */
 
   /* Green: the main colour. Dark green for buttons and selected items, leaf for hover, links and ticks */
+  --al-soil: #8a5a34;
+  --al-soil-deep: #6b4226;
+  --al-soil-light: #c99b6d;
   --al-deep: #06402f;
   --al-leaf: #0a7d52;
   --al-on-deep: #bfe0d1;    /* quieter text on dark green */

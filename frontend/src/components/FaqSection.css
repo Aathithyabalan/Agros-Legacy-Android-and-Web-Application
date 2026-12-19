@@ -270,30 +270,18 @@
   .al-faq.al-is-stop .al-faq-bars i.al-is-on::after {
     animation: none;
   }
-  .al-faq-answer span {
-    display: inline-block;
-    animation: al-word .55s cubic-bezier(.2,.8,.2,1) backwards;
-    animation-delay: calc(var(--al-i)*32ms);
-  }
   .al-faq-num span.al-faq-num-roll {
-    animation: al-numroll .6s cubic-bezier(.2,.8,.2,1);
+    animation: al-numroll .7s ease-out;
   }
   @keyframes al-fill {
     to {
       transform: scaleX(1);
     }
   }
-  @keyframes al-word {
-    from {
-      opacity: 0;
-      translate: 0 .45em;
-      filter: blur(4px);
-    }
-  }
   @keyframes al-numroll {
     from {
       opacity: 0;
-      translate: 0 24%;
+      translate: 0 12%;
     }
   }
 }
@@ -318,7 +306,7 @@
   --al-ac: var(--al-navy);
   background: var(--al-c) radial-gradient(color-mix(in srgb,var(--al-on) 9%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;
   color: var(--al-on);
-  transition: background-color .45s,color .3s;
+  transition: background-color .8s ease,color .8s ease;
 }
 
 .al-faq-panel[data-c="1"] {
@@ -386,32 +374,6 @@
   overflow: hidden;
 }
 
-/* The words of an answer come in one after another */
-.al-faq-answer span:nth-child(1) { --al-i: 0; }
-.al-faq-answer span:nth-child(2) { --al-i: 1; }
-.al-faq-answer span:nth-child(3) { --al-i: 2; }
-.al-faq-answer span:nth-child(4) { --al-i: 3; }
-.al-faq-answer span:nth-child(5) { --al-i: 4; }
-.al-faq-answer span:nth-child(6) { --al-i: 5; }
-.al-faq-answer span:nth-child(7) { --al-i: 6; }
-.al-faq-answer span:nth-child(8) { --al-i: 7; }
-.al-faq-answer span:nth-child(9) { --al-i: 8; }
-.al-faq-answer span:nth-child(10) { --al-i: 9; }
-.al-faq-answer span:nth-child(11) { --al-i: 10; }
-.al-faq-answer span:nth-child(12) { --al-i: 11; }
-.al-faq-answer span:nth-child(13) { --al-i: 12; }
-.al-faq-answer span:nth-child(14) { --al-i: 13; }
-.al-faq-answer span:nth-child(15) { --al-i: 14; }
-.al-faq-answer span:nth-child(16) { --al-i: 15; }
-.al-faq-answer span:nth-child(17) { --al-i: 16; }
-.al-faq-answer span:nth-child(18) { --al-i: 17; }
-.al-faq-answer span:nth-child(19) { --al-i: 18; }
-.al-faq-answer span:nth-child(20) { --al-i: 19; }
-.al-faq-answer span:nth-child(21) { --al-i: 20; }
-.al-faq-answer span:nth-child(22) { --al-i: 21; }
-.al-faq-answer span:nth-child(23) { --al-i: 22; }
-.al-faq-answer span:nth-child(24) { --al-i: 23; }
-
 /* On a computer the whole section fits the window */
 @media (min-width: 861px) and (max-height: 900px) {
   .al-faq-side h2 {
@@ -431,5 +393,34 @@
   .al-faq .al-faq-panel {
     top: 80px;
     min-height: clamp(380px, calc(100svh - 190px), 460px);
+  }
+}
+
+.al-faq-answer {
+  display: grid;
+}
+
+.al-faq-answer p {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+  transition: opacity .35s ease, translate .35s ease, visibility .35s;
+}
+
+/* the old answer leaves first, then the new one comes, so the two are never read over each other */
+.al-faq-answer p.al-is-shown {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition: opacity .6s .25s ease, translate .6s .25s cubic-bezier(.2,.8,.2,1), visibility .6s .25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-faq-answer p,
+  .al-faq-answer p.al-is-shown {
+    transition: none;
   }
 }

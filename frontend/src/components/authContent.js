@@ -7,10 +7,7 @@ export const FIELDS = {
   password: { label: 'Make a password', type: 'password', autoComplete: 'new-password' },
   secret: { label: 'Password', type: 'password', autoComplete: 'current-password' },
   code: { label: '6 digit code', autoComplete: 'one-time-code', inputMode: 'numeric', cells: 6 },
-  address: { label: 'Address', autoComplete: 'street-address' },
   state: { label: 'State' },
-  district: { label: 'District', autoComplete: 'address-level2' },
-  pincode: { label: 'PIN code', autoComplete: 'postal-code', inputMode: 'numeric', maxLength: 6 },
 };
 
 // The ways to log in. "first" is asked for before a code is sent, to the place named in "to".
@@ -25,5 +22,5 @@ export const STEPS = [
   { title: 'About you', fields: ['name', 'mobile', 'email', 'password'], button: 'Send code on WhatsApp' },
   { title: 'Confirm WhatsApp', fields: ['code'], button: 'Confirm number', to: 'mobile' },
   { title: 'Confirm email', fields: ['code'], button: 'Confirm email', to: 'email' },
-  { title: 'Where you live', fields: ['address', 'state', 'district', 'pincode'], button: 'Finish sign up' },
+  { title: 'Where you live', fields: ['state'], button: 'Finish sign up' },
 ];

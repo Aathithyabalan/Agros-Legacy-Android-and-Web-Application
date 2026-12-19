@@ -1,50 +1,25 @@
-/* Welcome.css: scoped to .al-hi* (the sunflower loader). Colours come from styles/theme.css. */
+/* Welcome.css: scoped to .al-hi* (the loader). Colours come from styles/theme.css. */
 
 .al-hi {
+  --al-k: .4;
   position: fixed;
   z-index: 40;
   inset: 0;
   display: grid;
   place-content: center;
-  background: #fff;
+  background: var(--al-mint);
   pointer-events: none;
-  animation: al-hi-away .3s 1.35s ease-in forwards;
+  animation: al-hi-away .25s 1.6s ease-in forwards;
 }
 
 .al-hi svg {
-  width: 120px;
-  height: 120px;
-  overflow: visible;
-  animation: al-hi-spin 1.3s cubic-bezier(.45,0,.35,1) both;
+  width: min(300px, 76vw);
+  height: auto;
 }
 
-.al-hi path {
-  fill: var(--al-sun);
-}
-
-.al-hi-head {
-  fill: var(--al-ink);
-}
-
-.al-hi-seeds {
-  fill: none;
-  stroke: var(--al-sun);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 0 6;
-}
-
-/* A page still on its way: the flower goes on turning until it arrives */
+/* A page still on its way: the grown flower stays until it arrives */
 .al-hi-wait {
   animation: none;
-}
-
-.al-hi-wait svg {
-  animation: al-hi-spin 1.3s linear infinite;
-}
-
-@keyframes al-hi-spin {
-  to { rotate: 360deg; }
 }
 
 @keyframes al-hi-away {

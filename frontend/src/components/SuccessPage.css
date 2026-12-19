@@ -68,22 +68,6 @@
   font-size: 14px;
 }
 
-.al-paid-back .al-paid-petal {
-  fill: #f2a900;
-}
-
-.al-paid-front .al-paid-petal {
-  fill: var(--al-sun);
-}
-
-.al-paid-head {
-  fill: #6b4226;
-}
-
-.al-paid-seed {
-  fill: #c98a3d;
-}
-
 /* The receipt is a ticket: a coloured head, the details, and the total torn off below */
 .al-paid-slip {
   margin-top: 0; /* every section has a top margin in index.css */
@@ -227,133 +211,6 @@
   height: auto;
 }
 
-/* The seed falls into the soil */
-.al-paid-drop {
-  fill: var(--al-sun);
-  animation: al-paid-drop .6s ease-in both;
-}
-
-.al-paid-soil {
-  fill: #6b4226;
-}
-
-.al-paid-stem {
-  fill: none;
-  stroke: var(--al-leaf);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 100 200;
-  animation: al-paid-draw 1s .6s ease-out both;
-}
-
-.al-paid-leaf {
-  fill: var(--al-leaf);
-  transform-box: view-box;
-  transform-origin: 60px 112px;
-  animation: al-paid-grow .6s 1.1s cubic-bezier(.2, 1.6, .4, 1) both;
-}
-
-.al-paid-leaf + .al-paid-leaf {
-  transform-origin: 62px 92px;
-  animation-delay: 1.35s;
-}
-
-/* The bud, then the petals one by one, then the seeds */
-.al-paid-intro .al-paid-head {
-  transform-box: view-box;
-  transform-origin: 60px 46px;
-  animation: al-paid-grow .5s 1.6s cubic-bezier(.2, 1.6, .4, 1) both;
-}
-
-.al-paid-intro .al-paid-petal {
-  transform-box: view-box;
-  transform-origin: 60px 36px;
-  animation: al-paid-grow .5s cubic-bezier(.2, 1.8, .4, 1) both;
-}
-
-.al-paid-intro .al-paid-seed {
-  animation: al-paid-show .3s both;
-}
-
-.al-paid-intro .al-paid-back > :nth-child(1) .al-paid-petal { animation-delay: 1.90s; }
-.al-paid-intro .al-paid-front > :nth-child(1) .al-paid-petal { animation-delay: 2.30s; }
-.al-paid-intro .al-paid-back > :nth-child(2) .al-paid-petal { animation-delay: 1.95s; }
-.al-paid-intro .al-paid-front > :nth-child(2) .al-paid-petal { animation-delay: 2.35s; }
-.al-paid-intro .al-paid-back > :nth-child(3) .al-paid-petal { animation-delay: 2.00s; }
-.al-paid-intro .al-paid-front > :nth-child(3) .al-paid-petal { animation-delay: 2.40s; }
-.al-paid-intro .al-paid-back > :nth-child(4) .al-paid-petal { animation-delay: 2.05s; }
-.al-paid-intro .al-paid-front > :nth-child(4) .al-paid-petal { animation-delay: 2.45s; }
-.al-paid-intro .al-paid-back > :nth-child(5) .al-paid-petal { animation-delay: 2.10s; }
-.al-paid-intro .al-paid-front > :nth-child(5) .al-paid-petal { animation-delay: 2.50s; }
-.al-paid-intro .al-paid-back > :nth-child(6) .al-paid-petal { animation-delay: 2.15s; }
-.al-paid-intro .al-paid-front > :nth-child(6) .al-paid-petal { animation-delay: 2.55s; }
-.al-paid-intro .al-paid-back > :nth-child(7) .al-paid-petal { animation-delay: 2.20s; }
-.al-paid-intro .al-paid-front > :nth-child(7) .al-paid-petal { animation-delay: 2.60s; }
-.al-paid-intro .al-paid-back > :nth-child(8) .al-paid-petal { animation-delay: 2.25s; }
-.al-paid-intro .al-paid-front > :nth-child(8) .al-paid-petal { animation-delay: 2.65s; }
-.al-paid-intro .al-paid-back > :nth-child(9) .al-paid-petal { animation-delay: 2.30s; }
-.al-paid-intro .al-paid-front > :nth-child(9) .al-paid-petal { animation-delay: 2.70s; }
-.al-paid-intro .al-paid-back > :nth-child(10) .al-paid-petal { animation-delay: 2.35s; }
-.al-paid-intro .al-paid-front > :nth-child(10) .al-paid-petal { animation-delay: 2.75s; }
-.al-paid-intro .al-paid-back > :nth-child(11) .al-paid-petal { animation-delay: 2.40s; }
-.al-paid-intro .al-paid-front > :nth-child(11) .al-paid-petal { animation-delay: 2.80s; }
-.al-paid-intro .al-paid-back > :nth-child(12) .al-paid-petal { animation-delay: 2.45s; }
-.al-paid-intro .al-paid-front > :nth-child(12) .al-paid-petal { animation-delay: 2.85s; }
-.al-paid-intro .al-paid-back > :nth-child(13) .al-paid-petal { animation-delay: 2.50s; }
-.al-paid-intro .al-paid-front > :nth-child(13) .al-paid-petal { animation-delay: 2.90s; }
-.al-paid-intro .al-paid-back > :nth-child(14) .al-paid-petal { animation-delay: 2.55s; }
-.al-paid-intro .al-paid-front > :nth-child(14) .al-paid-petal { animation-delay: 2.95s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+0) { animation-delay: 2.90s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+1) { animation-delay: 2.99s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+2) { animation-delay: 3.08s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+3) { animation-delay: 3.17s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+4) { animation-delay: 3.26s; }
-.al-paid-intro .al-paid-seed:nth-of-type(6n+5) { animation-delay: 3.35s; }
-
-.al-paid-plant {
-  transform-box: view-box;
-  transform-origin: 60px 140px;
-  animation: al-paid-sway 2.4s 3s ease-in-out infinite;
-}
-
-.al-paid-glow {
-  fill: #ffffffa6;
-  transform-box: view-box;
-  transform-origin: 60px 46px;
-  animation: al-paid-grow 1s 2.2s ease-out both;
-}
-
-.al-paid-spark {
-  fill: var(--al-sun);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: al-paid-twinkle 1s 3s ease-in-out infinite both;
-}
-
-.al-paid-spark:nth-of-type(odd) {
-  animation-delay: 3.4s;
-}
-
-@keyframes al-paid-drop {
-  from { transform: translateY(-130px); }
-  80% { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes al-paid-show {
-  from { opacity: 0; }
-}
-
-@keyframes al-paid-sway {
-  25% { transform: rotate(3deg); }
-  75% { transform: rotate(-3deg); }
-}
-
-@keyframes al-paid-twinkle {
-  0%, 100% { opacity: 0; transform: scale(.3); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
 /* The bar that fills while the order is made ready */
 .al-paid-intro i {
   width: 220px;
@@ -398,14 +255,6 @@
 
 @keyframes al-paid-fall {
   to { transform: translate(40px, 110vh) rotate(760deg); }
-}
-
-@keyframes al-paid-draw {
-  from { stroke-dashoffset: 100; }
-}
-
-@keyframes al-paid-grow {
-  from { transform: scale(0); }
 }
 
 @keyframes al-paid-fill {

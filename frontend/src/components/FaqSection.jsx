@@ -43,9 +43,10 @@ export default function FaqSection() {
       <div className="al-faq-panel" data-c={current % PANEL_COLOURS} ref={panelRef}>
         <p className="al-faq-eyebrow">Common questions</p>
         <div className="al-faq-num" aria-hidden="true"><span key={current} className="al-faq-num-roll">{two(current)}</span><small>/ {two(FAQS.length - 1)}</small></div>
-        <p className="al-faq-answer" id="al-faq-answer" aria-live="polite">
-          {FAQS[current].answer.split(' ').map((word, i) => <React.Fragment key={`${current} ${i}`}>{i > 0 && ' '}<span>{word}</span></React.Fragment>)}
-        </p>
+        {/* all the answers lie on one another: the card keeps one height, and one answer fades into the next */}
+        <div className="al-faq-answer" id="al-faq-answer" aria-live="polite">
+          {FAQS.map(({ question, answer }, i) => <p key={question} className={i === current ? 'al-is-shown' : undefined}>{answer}</p>)}
+        </div>
         <div className="al-faq-controls">
           <div className="al-faq-bars" aria-hidden="true" onAnimationEnd={() => { if (!halted) show(current + 1); }}>
             {FAQS.map(({ question }, i) => <i key={question} className={barClass(i)} />)}

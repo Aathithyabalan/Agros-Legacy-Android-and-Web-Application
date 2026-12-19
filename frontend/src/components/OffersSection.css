@@ -250,3 +250,73 @@
     white-space: nowrap;
   }
 }
+
+/* Phones: a short card, the words on the left and the picture down the right side */
+@media (max-width: 600px) {
+  .al-offer {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 104px;
+    grid-template-rows: auto;
+    border-radius: 16px;
+  }
+
+  .al-offer > div {
+    align-self: center;
+    padding: 12px 8px 12px 14px;
+  }
+
+  .al-offer span {
+    font-size: 11px;
+  }
+
+  .al-offer h2 {
+    margin: 2px 0;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .al-offer p {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .al-offer .al-btn {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .al-offer .al-offer-code b,
+  .al-offer .al-offer-code em {
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .al-offer .al-offer-code {
+    min-height: 36px;
+  }
+
+  .al-offer img {
+    order: 0;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .al-offer .al-offer-shots {
+    order: 0;
+  }
+
+  .al-offer .al-offer-shots img {
+    top: 14px;
+    left: 12px;
+    width: 100px;
+    border-width: 3px;
+    border-radius: 14px;
+    clip-path: none;
+  }
+
+  .al-offer .al-offer-shots img + img {
+    display: none;
+  }
+}

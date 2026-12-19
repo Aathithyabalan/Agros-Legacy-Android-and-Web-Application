@@ -11,7 +11,7 @@ export default function ArticlesSection() {
   return (
     <section id="al-articles">
       <div className="al-section-head"><h2>Articles</h2><p>Short reads to help you study better.</p></div>
-      <div className="al-article-wrap">
+      <div className="al-article-wrap" data-rows>
         <div className="al-article-leaf" aria-hidden="true">
           {ARTICLES.map(({ title, picture }, i) => <img key={title} className={i === chosen ? 'al-article-photo al-is-shown' : 'al-article-photo'} src={assetUrl(picture)} alt="" loading="lazy" />)}
         </div>

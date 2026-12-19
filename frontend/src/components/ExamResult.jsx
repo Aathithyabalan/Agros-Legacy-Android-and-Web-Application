@@ -102,8 +102,15 @@ export default function ExamResult({ paper, session, onAgain }) {
       <PageTop><a href={rankingLink(paper.id)} target="_top">Ranking</a></PageTop>
 
       <div className="al-result-tabs" role="group" aria-label="Page">
-        <button type="button" aria-pressed={tab === 'result'} onClick={open('result')}>Result</button>
-        <button type="button" aria-pressed={tab === 'solutions'} onClick={open('solutions')}>Solutions</button>
+        {[
+          ['result', 'Result', 'chart-line-up', `${marksText(result.marks)} of ${result.max} marks`],
+          ['solutions', 'Solutions', 'check-circle', `${items.length} questions explained`],
+        ].map(([name, label, icon, detail]) => (
+          <button key={name} type="button" aria-pressed={tab === name} onClick={open(name)}>
+            <Icon name={icon} />
+            <span><b>{label}</b><small>{detail}</small></span>
+          </button>
+        ))}
       </div>
 
       {tab === 'result' && (

@@ -6,7 +6,7 @@ export function useRiseIn(ref) {
   useEffect(() => {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (still || !window.matchMedia?.('(max-width: 600px)').matches || !('IntersectionObserver' in window)) return undefined;
-    const parts = ref.current.querySelectorAll(':scope > :not(:first-child) > *');
+    const parts = ref.current.querySelectorAll(':scope > :not(:first-child) > :not([data-rows]), [data-rows] li');
     const watcher = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
       target.setAttribute('data-in', '');
